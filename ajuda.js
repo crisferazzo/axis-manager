@@ -475,7 +475,8 @@ item;total de itens|Quantos produtos diferentes estão nesta venda.
 senha|A senha é só sua. Não empreste: tudo o que for feito fica no seu nome.
 impresso|Mostra se este papel já foi impresso.
 escurece as|A hora em que a tela fica escura.
-clareia as|A hora em que a tela volta a ficar clara.`;
+clareia as|A hora em que a tela volta a ficar clara.
+mostrar mais|A lista mostra só o começo, para abrir rápido. Toque aqui para ver os próximos.|É como virar a página de um caderno. Para achar logo, digite o nome na busca.`;
 // ---------- cadastros e documentos: código | explicação | exemplo ----------
 const MODS=String.raw`pes|Mostra todas as pessoas cadastradas em um lugar só: clientes, fornecedores e funcionários.|É como a agenda de telefones da loja.
 for|Guarda os dados de quem vende mercadoria para a loja.|O depósito de cimento, a fábrica de tintas.
@@ -1309,14 +1310,14 @@ function achou(tp,v){
  return{t:v,tp:n,x:tp=='c'?`Escreva ou escolha aqui: ${v}. Se não souber, pode deixar como está e perguntar para o gerente.`:`Mostra “${v}” de cada linha desta lista.`,fb:1}}
 
 // ---------- descobre do que é o lugar tocado ----------
-const texto=e=>{const c=e.cloneNode(true);c.querySelectorAll('kbd,svg,.aj,select,option,input,textarea,.ml b,[hidden]').forEach(n=>n.remove());return c.textContent.replace(/\s+/g,' ').trim()};
+const texto=e=>{const c=e.cloneNode(true);c.querySelectorAll('kbd,svg,.aj,.gsel,select,option,input,textarea,.ml b,[hidden]').forEach(n=>n.remove());return c.textContent.replace(/\s+/g,' ').trim()};
 const rotuloL=l=>{const n=[...l.childNodes].find(c=>c.nodeType==3&&c.data.trim());return n?n.data.trim():texto(l)};
 const chaveB=b=>{const n=b.closest('#menu,#pe')||b.matches('.bt,.xis')?(b.getAttribute('aria-label')||texto(b)).replace(/, \d+$/,''):texto(b)||b.getAttribute('aria-label')||b.value||'';return'b:'+[b.dataset.a||'',b.dataset.v||'',n.slice(0,70)].join('|')};
 function chaveDe(e){if(!e?.closest)return null;
  const i=e.closest('[data-inf]');if(i)return i.dataset.inf;
  const ml=e.closest('.ml'),b=ml?ml.querySelector('button'):e.closest('button,[data-a]:not(tr)');
- if(b)return b.closest('th')?'o:'+texto(b):chaveB(b);
- const cp=e.closest('input,select,textarea'),l=e.closest('label')||cp?.labels?.[0];if(l&&rotuloL(l))return'c:'+rotuloL(l);
+ if(b&&!b.matches('.gsel'))return b.closest('th')?'o:'+texto(b):chaveB(b);
+ const cp=e.closest('input,select,textarea,.gsel'),l=e.closest('label')||cp?.labels?.[0];if(l&&rotuloL(l))return'c:'+rotuloL(l);
  const c=e.closest('td,th');if(c){const h=c.closest('table').tHead?.rows,t=h?.length&&h[h.length-1].cells[c.cellIndex];if(t&&texto(t))return'o:'+texto(t)}
  if(cp){const n=cp.getAttribute('aria-label')||cp.placeholder;if(n)return'c:'+n}
  for(let p=e;p&&p.id!='main'&&p.id!='dc';p=p.parentElement){const s=p.querySelector?.(':scope>small');if(s&&p.querySelector(':scope>b,:scope>strong,:scope>.cbv')&&texto(s))return'n:'+texto(s);const h=p.matches('h1,h2,h3')?p:p.matches('section,.qd,form,[role=dialog]')?p.querySelector('h1,h2,h3'):null;if(h)return chaveT(h)}
