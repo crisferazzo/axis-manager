@@ -306,7 +306,7 @@ codigo codigo de barras ou nome;passe o leitor ou digite o codigo;o que o client
 dt emissao;emissao|O dia em que o papel foi feito.
 dt movimento|O dia em que a mercadoria entrou ou saiu de verdade.
 chave nfe|O número comprido, de 44 algarismos, impresso na nota do fornecedor.
-movimenta duplicatas a pagar|Marque para criar as contas a pagar desta nota.
+movimenta duplicatas a pagar|Marque para criar as duplicatas a pagar desta nota.
 nao movimenta estoque|Marque só se a mercadoria não vai entrar no estoque.
 nao atualiza custos e preco de venda|Marque para manter o custo e o preço de antes.
 bc icms;bc icms sub;icms sub;icms desoneracao;ipi;ii;pis;cofins;% icms do frete;% ipi do frete;% icms do seguro;% ipi do seguro;% icms de outras;% ipi de outras|Imposto que vem escrito na nota do fornecedor. Copie o número igual.
@@ -677,11 +677,11 @@ lcv|Mostra quanto cada venda deu de lucro.`;
 // ---------- telas: código | nome | explicação | exemplo | passo a passo | nome no sistema antigo ----------
 const TELAS=String.raw`painel|Início|Mostra como está a loja agora: quanto vendeu, quanto tem para receber e o que precisa da sua atenção.|É como o painel do carro: com uma olhada você sabe se está tudo bem.|inicio|Painel do dono
 venda|Vender|Aqui você faz a venda: escolhe o cliente, põe os produtos e recebe.|É como passar as compras no caixa do mercado.|vender|Pré-venda
-conta|Receber|Aqui o cliente paga o que comprou fiado. Mostra quanto ele deve e o que já venceu.|É a caderneta do fiado, com a conta feita sozinha.|receber|Contas a receber
+conta|Receber|Aqui o cliente paga o que comprou fiado. Mostra quanto ele deve e o que já venceu.|É a caderneta do fiado, com a conta feita sozinha.|receber|Duplicatas a receber
 caixa|Caixa|Mostra o dinheiro da gaveta neste turno. Aqui você coloca troco, tira dinheiro e fecha o dia.|O sistema anota tudo o que entra e sai, como um caderninho.|fecharcaixa|Caixa Parcial, do turno
 dev|Devolução de venda|Aqui você registra a mercadoria que o cliente trouxe de volta.|Levou 5 sacos, usou 4 e devolveu 1.|devolver|Devolução de venda
-nota|Chegou mercadoria|Aqui você confere a nota do fornecedor. Quando termina, o produto entra no estoque e a conta a pagar é criada.|É conferir a entrega do caminhão com o papel na mão.|chegou|Nota de terceiros
-pagar|Pagar contas|Mostra as contas da loja: fornecedor, luz, aluguel. Aqui você anota uma conta nova e marca o que já pagou.|É a pilha de contas em cima da mesa, já em ordem de data.|pagar|Contas a pagar
+nota|Chegou mercadoria|Aqui você confere a nota do fornecedor. Quando termina, o produto entra no estoque e a duplicata a pagar é criada.|É conferir a entrega do caminhão com o papel na mão.|chegou|Nota de terceiros
+pagar|Duplicatas a pagar|Mostra as contas da loja: fornecedor, luz, aluguel. Aqui você anota uma conta nova e marca o que já pagou.|É a pilha de contas em cima da mesa, já em ordem de data.|pagar|Duplicatas a pagar
 estoque|Estoque|Mostra quanto tem de cada produto, o que está acabando e o que está com erro.|É olhar a prateleira sem sair do lugar.|verestoque|Estoque
 estoque.p|Saldos|Mostra quanto tem de cada produto agora.|É olhar a prateleira sem sair do lugar.|verestoque|Saldos e produtos
 estoque.m|Movimentos|Mostra cada entrada e cada saída de um produto. Serve para descobrir por que o saldo está errado.|É como o extrato do banco, só que da mercadoria.|movimentos|Movimentos do produto
@@ -877,7 +877,8 @@ vn|Escolhe esta nota para conferir.
 dnt|Mostra os dados da nota: número, data e fornecedor.
 sgp|Mostra o preço que o sistema sugere para cada produto, com base no novo custo.
 mant|Ajusta os preços para continuar ganhando a mesma margem de antes.
-lancar|Termina a conferência. O estoque aumenta e as contas a pagar são criadas.
+lancar|Termina a conferência. O estoque aumenta e as duplicatas a pagar são criadas.
+cferr|Use quando o custo que estava no cadastro é que estava errado. O custo passa a ser só o desta nota. Fica no histórico.
 acer|Registra uma perda, um uso na loja ou outra entrada e saída.
 facer|Grava esta entrada ou saída no estoque.
 esq:c|Abre a contagem: você conta a prateleira e o sistema acerta o saldo.
@@ -1083,7 +1084,7 @@ const GUIAS=String.raw`# vender|venda|Vender para um cliente|Do primeiro produto
 > Veja o preço e o saldo na linha dele.
 > Se o cliente quiser levar, toque em Vender na mesma linha.
 # receber|receber|Receber de um cliente que comprou fiado|Ele pode pagar tudo ou só uma parte.|Deve R$ 150,00 e trouxe R$ 50,00: a dívida cai para R$ 100,00.|ir|conta
-> *No menu, toque em Receber.|[data-a=ir][data-v=conta]
+> *No menu, toque em Duplicatas a receber (no Balcão, Receber).|[data-a=ir][data-v=conta]
 > Procure o nome do cliente e toque nele.|#cf
 > Confira o que está marcado na lista. É isso que vai ser pago.
 > Escreva quanto ele pagou. Vai pagar tudo? Toque em Valor total.|#main [data-a=tudo]
@@ -1092,7 +1093,7 @@ const GUIAS=String.raw`# vender|venda|Vender para um cliente|Do primeiro produto
 ! Quero tirar os juros|Marque "Dispensar juros" antes de receber.
 ! Recebi errado|Abra a aba Extrato, ache o pagamento e toque em Estornar. Diga o motivo e a dívida volta como era.
 # parcelar|receber|Dividir uma dívida em parcelas|Quando o cliente não consegue pagar tudo de uma vez.|Devia R$ 300,00 hoje e combinou 3 vezes de R$ 100,00.|ir|conta
-> Em Receber, escolha o cliente.|#cf
+> Em Duplicatas a receber, escolha o cliente.|#cf
 > Marque as contas que entram no acordo.
 > Toque em Reparcelar selecionadas.|#main [data-a=rep]
 > Escolha em quantas vezes e o dia da primeira parcela.
@@ -1140,7 +1141,7 @@ const GUIAS=String.raw`# vender|venda|Vender para um cliente|Do primeiro produto
 > Toque em Salvar.|#main [data-a=ksalva]
 ! Não tenho todos os dados|Só o nome já serve para começar. O resto você completa outro dia.
 # limite|clientes|Mudar o limite de fiado de um cliente|Quanto ele pode dever para a loja.|Limite R$ 500,00: quando a dívida chega lá, a próxima venda fiada pede liberação.|ir|conta|1
-> Em Receber, escolha o cliente.|#cf
+> Em Duplicatas a receber, escolha o cliente.|#cf
 > Abra a aba Crédito.|#main [data-a=ab][data-v=credito]
 > Mude o Limite de crédito e os Dias de atraso permitidos.
 > Confira o valor na tela. Ele já vale para a próxima venda.
@@ -1194,7 +1195,7 @@ const GUIAS=String.raw`# vender|venda|Vender para um cliente|Do primeiro produto
 > Escolha o produto e o tipo: Perda ou quebra, Uso na loja, Outra saída.
 > Escreva a quantidade e o motivo.
 > Veja o Saldo depois e toque em Lançar.|#dc [data-a=facer]
-# chegou|compras|Chegou mercadoria: dar entrada na nota|O produto entra no estoque e a conta a pagar é criada.|É conferir a entrega do caminhão com o papel na mão.|ir|nota|1
+# chegou|compras|Chegou mercadoria: dar entrada na nota|O produto entra no estoque e a duplicata a pagar é criada.|É conferir a entrega do caminhão com o papel na mão.|ir|nota|1
 > *No menu, toque em Chegou mercadoria.|[data-a=ir][data-v=nota]
 > Tem o arquivo da nota? Toque em Abrir arquivo XML. Ele vem no email do fornecedor.|#main [data-a=simu]
 > Só tem o papel? Toque em Digitar uma nota.|#main [data-a=axnota]
@@ -1202,7 +1203,7 @@ const GUIAS=String.raw`# vender|venda|Vender para um cliente|Do primeiro produto
 > Confira quantas unidades vêm em cada embalagem. A coluna Entra mostra quanto vai para o estoque.
 > Olhe o preço. Se o custo subiu, toque em Manter as margens de antes.|#main [data-a=mant]
 > Toque em Lançar nota.|#main [data-a=lancar]
-! O botão Lançar nota está apagado|Ainda falta ligar algum produto, ou existe um aviso para conferir na lista.
+! O botão Lançar nota está apagado|Ainda falta ligar algum produto, ou existe um aviso para conferir na lista. Se a quantidade está certa e o custo antigo é que estava errado, a gerência toca em O custo antigo está errado.
 ! Lancei errado|Abra a nota e toque em Estornar. Ela volta para a conferência.
 # oquecomprar|compras|Saber o que comprar|A lista dos produtos que estão acabando.|É a lista do mercado feita sozinha.|rel|rep|1
 > *Abra Estoque e toque em Ver o que comprar.|#main [data-a=rel]
@@ -1210,13 +1211,13 @@ const GUIAS=String.raw`# vender|venda|Vender para um cliente|Do primeiro produto
 > Baixe a planilha ou imprima para mandar ao fornecedor.|#main [data-a=rcsv]
 ! Um produto não aparece|Só entram os que têm Reposição (mínimo) no cadastro. E quem está com saldo negativo precisa ser contado antes.
 # novaconta|pagar|Anotar uma conta da loja|Luz, água, aluguel, salário.|Anote no dia em que ela chega. O sistema lembra você antes de vencer.|novac||1
-> *No menu, toque em Pagar contas.|[data-a=ir][data-v=pagar]
+> *No menu, toque em Duplicatas a pagar.|[data-a=ir][data-v=pagar]
 > *Toque em Lançar conta.|#main [data-a=novac]
 > Escreva o nome da conta, o valor e o dia de pagar.
 > É igual todo mês? Em Repetir todo mês, escolha quantas vezes.
 > Toque em Lançar.
 # pagar|pagar|Marcar que uma conta foi paga|O sistema anota. O pagamento em si você faz no banco.||ir|pagar|1
-> *No menu, toque em Pagar contas.|[data-a=ir][data-v=pagar]
+> *No menu, toque em Duplicatas a pagar.|[data-a=ir][data-v=pagar]
 > Ache a conta e toque em Pagar, na mesma linha.|#main [data-a=pag1]
 > Teve juros ou desconto? Escreva o valor.
 > Escolha de onde o dinheiro saiu: banco ou caixa.
@@ -1314,8 +1315,8 @@ const GUIAS=String.raw`# vender|venda|Vender para um cliente|Do primeiro produto
 # engano|problemas|Fiz uma coisa errada. E agora?|Calma: quase tudo tem volta.|Nada se perde. O sistema guarda o que era antes, e quem mudou.|vhj|
 > Apareceu Desfazer embaixo da tela? Toque nele. É o jeito mais rápido.
 > Foi uma venda? Abra Vendas feitas, toque nela e use Reabrir para corrigir.|[data-a=vhj]
-> Foi um pagamento de cliente? Em Receber, aba Extrato, toque em Estornar.
-> Foi uma conta da loja? Em Pagar contas, aba Pagas, toque em Estornar.
+> Foi um pagamento de cliente? Em Duplicatas a receber, aba Extrato, toque em Estornar.
+> Foi uma conta da loja? Em Duplicatas a pagar, aba Pagas, toque em Estornar.
 > Foi no estoque? Em Estoque, aba Movimentos, toque em Estornar.
 # apagado|problemas|Um botão está apagado e não funciona|Falta alguma coisa antes dele.|É como a porta do elevador: só abre quando ele chega no andar.|aut|
 > Olhe se ficou algum campo em branco na tela.
