@@ -695,7 +695,7 @@ aut|Ajuda|Aqui você aprende sozinho, no seu tempo, sem precisar ligar para ning
 mapa|Todas as funções|Abre a lista com tudo o que o sistema faz. Use quando não achar alguma coisa no menu.|É como o índice no fim de um livro.|acharfuncao|
 vhj|Vendas feitas|Mostra as vendas que já foram feitas. Daqui você corrige, cancela ou recebe uma devolução.||corrigir|Reabrir, corrigir ou cancelar venda
 prod|Preço e estoque|Procure um produto para saber o preço e quanto tem, sem abrir uma venda.|Quando o cliente pergunta "quanto custa?".|verpreco|Consulta produto
-ia|Assistente|Escreva o que você quer, com as suas palavras, e o assistente ajuda.|"O João pagou 100 reais."|usarajuda|
+ia|Assistente|Pergunte sobre a loja com as suas palavras. Ele procura nos dados e responde.|"Quanto o João me deve?"|usaria|
 menu|Mais funções|Mostra tudo o que dá para fazer nesta parte da loja. O menu mostra só o que se usa todo dia.||acharfuncao|
 apa|Aparência|Aqui você deixa o sistema do seu jeito: cor, tamanho da letra, ícones, gráficos e tabelas.|É como arrumar a sua mesa: cada pessoa gosta de um jeito.|aparencia|`;
 // ---------- quadros, abas e títulos ----------
@@ -819,7 +819,17 @@ espaco entre os quadros|A distância entre um quadro e o outro.
 icone de informacao|Escolha se o (i) aparece sempre ou só quando você passa o mouse.
 levar o meu visual para outro aparelho|Copie um código aqui e cole no outro computador. O visual fica igual.
 vendas de hoje|É só um exemplo, para você ver como fica a tela.
-adicionar pessoa|Aqui você dá acesso ao sistema para uma pessoa da equipe.|É como dar uma chave da loja: cada um tem a sua.|novousuario`;
+adicionar pessoa|Aqui você dá acesso ao sistema para uma pessoa da equipe.|É como dar uma chave da loja: cada um tem a sua.|novousuario
+Copiar|Copia este texto, para colar no WhatsApp ou em outro lugar.
+Mais curto|Mostra a mesma resposta com menos palavras.
+Ver inteira|Volta a mostrar a resposta completa.
+Detalhar|Pede a mesma resposta com mais detalhes.
+Por que assim?|Mostra de onde vieram os números desta resposta.
+Está errada|Anota que esta resposta está errada e por quê.
+logo da loja|O desenho da marca da sua loja, que fica no alto da tela para toda a equipe.|É como a placa na frente da loja.
+ficou boa|Veja como a logo vai aparecer no tema claro e no escuro, antes de usar.
+icones do menu|Os desenhos do menu podem ser de vidro colorido ou simples.|Com cor, fica mais fácil achar cada área.
+efeito de vidro|Deixa o menu e as janelas parecendo vidro, com o fundo desfocado.|Computador antigo e lento? Escolha "Sem vidro".`;
 // ---------- botões: ação ou ação:valor | explicação | exemplo ----------
 const BOTOES=String.raw`ir|Abre esta parte do sistema.
 fecha|Fecha esta janela. Nada é gravado.
@@ -843,7 +853,7 @@ concluir|Grava a venda. O estoque baixa e o dinheiro entra no caixa.
 pedir|Manda um pedido para o gerente aprovar esta venda.
 kfic|Abre a ficha completa deste cadastro.
 vpara|Começa uma venda nova já com este cliente.
-perg|Pede para o assistente resumir isto para você.
+perg|Faz esta pergunta ao assistente. A resposta aparece aqui mesmo.
 rep|Junta as contas marcadas e divide em novas parcelas.|Devia tudo hoje, e combinou pagar em 3 vezes.
 tudo|Põe no campo o valor total da dívida, sem precisar digitar.
 receber|Grava o pagamento do cliente. A dívida diminui e o dinheiro entra no caixa.
@@ -990,7 +1000,24 @@ avex|Mostra o movimento de novo, para você ver como ficou.
 avcop|Copia um código com o seu visual, para usar em outro aparelho.
 avcol|Cole o código que você copiou no outro aparelho.
 avarq|Escolha um arquivo de letra do seu computador. Ele fica guardado só aqui.
-fmapa|Fecha esta lista e volta para a tela em que você estava.`;
+fmapa|Fecha esta lista e volta para a tela em que você estava.
+iajb|Abre as opções do assistente: começar outra conversa, ver as guardadas e escolher o jeito de responder.
+iajm|Escolhe como o assistente responde: mais curto, mais detalhado e qual inteligência usar.
+iajm:0|Volta para as opções do assistente.
+iaamp|Aumenta ou diminui o espaço da conversa. Nada se perde.
+ianova|Começa uma conversa nova. A atual fica guardada até você sair do sistema.
+iaaba|Muda o que aparece no assistente.
+iaaba:h|Mostra as conversas que você já teve com o assistente.
+iaaba:g|Mostra quanto o assistente já gastou neste mês e o limite.|É como olhar a conta de luz antes de ela chegar.
+iaaba:c|Volta para a conversa.
+iapara|Para a resposta no meio. O que já apareceu continua na tela.
+iaj|Muda o jeito de o assistente responder. Vale a partir da próxima pergunta.
+iaha|Abre esta conversa de novo, para você continuar de onde parou.
+iahp|Apaga a conversa. Nenhum dado da loja muda.
+lgarq|Abre os arquivos do seu computador para você escolher a logo da loja.|Serve PNG, SVG ou PDF.
+lgusa|Coloca esta logo no alto da tela de toda a equipe.
+lgnao|Não usa esta e deixa você escolher outra.
+lgtira|Tira a logo da loja do alto da tela. Dá para colocar de novo depois.`;
 // ---------- passo a passo ----------
 // # código | assunto | título | resumo | comparação | ação que abre a tela | valor | 1 = só na Gestão
 // > passo | onde fica na tela (* na frente: abrir a tela já faz este passo)      ! dúvida | resposta
@@ -1245,6 +1272,14 @@ const GUIAS=String.raw`# vender|venda|Vender para um cliente|Do primeiro produto
 > Toque em "O que é isto?", no alto da tela, e depois em qualquer coisa.|#oque
 > Está escrevendo em um campo? Aperte a tecla F1.
 > Quer mais? Dentro da explicação, toque em Ver passo a passo.
+# usaria|aparelho|Perguntar ao assistente|Você escreve e ele procura a resposta nos dados da loja.|É como perguntar para um funcionário que conhece todos os papéis.|ia|
+> *Toque em Assistente. O campo de escrever aparece embaixo, no meio da tela.|#perg
+> Escreva a pergunta do seu jeito, como em uma mensagem, ou toque em uma pergunta pronta.
+> Aperte Enter ou toque na seta.|#iaenv
+> Leia a resposta. Para saber de onde veio o número, toque em Por que assim?
+> Para fechar, toque no X ou fora da conversa. Ela continua lá quando você voltar.
+! Não achei o Assistente|Ele só aparece quando o dono da loja liga.
+! Ele pode mudar alguma coisa?|Não. Ele só consulta. Quem grava é sempre você.
 # seminternet|problemas|A internet caiu|O que fazer enquanto não volta.|É como o telefone sem sinal: não adianta falar, espere voltar.|ir|venda
 > Veja se outros sites abrem. Se não abrem, o problema é a internet.
 > Desligue o aparelho da internet da tomada, conte até 10 e ligue de novo.
@@ -1265,7 +1300,12 @@ const GUIAS=String.raw`# vender|venda|Vender para um cliente|Do primeiro produto
 # senha|problemas|Esqueci a senha|Ou o sistema não deixa entrar.||aut|
 > Veja se a tecla Caps Lock está ligada. Ela deixa todas as letras grandes.
 > Toque no desenho do olho para ver o que você escreveu.
-> Ainda não entrou? Peça para a direção da loja criar uma senha nova.`;
+> Ainda não entrou? Peça para a direção da loja criar uma senha nova.
+# logo|aparelho|Colocar a logo da loja|Ela aparece no alto da tela para toda a equipe.|É como pôr a placa na frente da loja.|apa|
+> Tenha o arquivo da logo no computador. Serve PNG, SVG ou PDF.
+> Em Aparência, toque em Logo da loja.
+> Toque em Colocar a logo da loja e escolha o arquivo.|[data-a=lgarq]
+> Olhe como ficou no claro e no escuro. Gostou? Toque em Usar esta logo.|[data-a=lgusa]`;
 
 const {A,I,AJ,MD,RL,DICA,ic,esc,$,abrir,fechar,fpop,avisa,tudo,chefe,trilha}=x;
 const S=new Proxy({},{get:(_,k)=>x.S()[k],set:(_,k,v)=>{x.S()[k]=v;return true}}), D=()=>x.D();

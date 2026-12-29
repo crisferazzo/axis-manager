@@ -1,0 +1,108 @@
+/* A cena da entrada do Axis Manager.
+   O símbolo é uma fita só, dobrada em M. O fundo é um passeio de câmera muito lento, bem perto dela, que volta ao começo sem emenda (VOLTA).
+   A cada tecla um brilho corre pela fita; conferindo a senha, os brilhos correm sem parar; na senha errada ela sacode e avermelha.
+   Na entrada nada muda de cena: a câmera segue o mesmo passeio, chega mais perto, a fita perde o foco e a cor dela se espalha
+   como luz atrás de um vidro fosco, até virar a cor de fundo do sistema, que aparece por baixo aos poucos (VEU).
+   A forma é geometria exata, a mesma da logo. A luz foi calculada antes e vem na imagem LUZ: em cima a frente da fita, embaixo o verso.
+   Tudo é desenhado pela placa de vídeo, sem biblioteca. Sem ela, a tela usa o símbolo parado (app/vidro.css). */
+window.AXIS_CENA=(()=>{'use strict';
+const LUZ='data:image/png;base64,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';
+/* H: a cor de fundo do sistema. L.x: quanto a cor já se espalhou; L.y: quanto a cena já deixou ver o sistema. A onda é larga, sem borda */
+const VEU=`uniform vec3 H;uniform vec2 L;
+float onda(float p,float x){return smoothstep(0.,1.,(p*2.1-x)/1.1);}
+vec4 veu(vec3 c,vec2 f){float x=clamp(f.x*.66+(1.-f.y)*.34,0.,1.),t=onda(L.x,x),a=1.-onda(L.y,x),lu=dot(H,vec3(.3,.59,.11));
+ vec3 m=mix(vec3(.60,.50,.97),vec3(1.,.66,.74),smoothstep(.1,.9,f.x))*mix(.22,1.,lu);c=(1.-t)*(1.-t)*c+2.*t*(1.-t)*m+t*t*H;return vec4(c*a,a);}`;
+const VF='attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
+const FF=`precision highp float;uniform vec2 S,C;uniform float D,K,E,G;${VEU}
+float grao(vec2 p){return fract(52.9829189*fract(dot(mod(p,1024.),vec2(.06711056,.00583715))));}
+void main(){vec2 g=vec2(gl_FragCoord.x,S.y*D-gl_FragCoord.y)/D,q=vec2(g.x-C.x,C.y-g.y),m=q/K;
+ vec3 s=mix(vec3(.052,.050,.072),vec3(.022,.021,.032),smoothstep(0.,1.,length((g-vec2(C.x,S.y*.5))/S)));
+ m*=1.5;vec2 e=vec2(.42,0.);s+=(mix(vec3(.42,.28,1.),vec3(1.,.2,.2),E)*exp(-dot(m+e,m+e)*1.5)*.095+vec3(1.,.27,.45)*exp(-dot(m-e,m-e)*1.5)*.075)*G;
+ gl_FragColor=veu(clamp(s+(grao(gl_FragCoord.xy)-.5)*.011,0.,1.),gl_FragCoord.xy/(S*D));}`;
+const VT=`attribute vec3 p;attribute vec2 n,t;uniform vec2 S,C,A;uniform float K,Y,I,Z,J,W,V;varying vec2 T;varying vec3 N,U,Q;
+void main(){float c=cos(Y),s=sin(Y),d=cos(I),f=sin(I);float o=t.x*.11,wa=sin(o+V)*.75+sin(o*1.7-V*2.)*.30,dw=(cos(o+V)*.75+cos(o*1.7-V*2.)*.51)*.11;vec2 nn=normalize(n+vec2(-n.y,n.x)*dw*W);
+ vec3 v=vec3(p.xy-A,p.z*Z)+vec3(0.,n*wa*W),q=vec3(v.x*c+v.z*s,v.y,v.z*c-v.x*s);q=vec3(q.x,q.y*d-q.z*f,q.z*d+q.y*f);
+ vec3 m=vec3(nn.y*s,nn.x,nn.y*c);N=vec3(m.x,m.y*d-m.z*f,m.z*d+m.y*f);U=vec3(c,-s*-f,-s*d);
+ float cr=cos(J),sr=sin(J);mat2 R=mat2(cr,sr,-sr,cr);q.xy=R*q.xy;N.xy=R*N.xy;U.xy=R*U.xy;Q=q;float z=1./(1.-q.z*mix(.007,.021,W));vec2 g=C+vec2(q.x,-q.y)*z*K/34.4;
+ T=t;gl_Position=vec4(g.x/S.x*2.-1.,1.-g.y/S.y*2.,-q.z/90.,1.);}`;
+const FT=`precision highp float;uniform sampler2D M;uniform vec4 P;uniform vec2 S;uniform float R,E,G,X,W,D;${VEU}varying vec2 T;varying vec3 N,U,Q;
+float grao(vec2 p){return fract(52.9829189*fract(dot(mod(p,1024.),vec2(.06711056,.00583715))));}
+/* estúdio: uma caixa de luz larga em cima, uma lateral fina e um rebatedor morno embaixo */
+vec3 estudio(vec3 r){float a=smoothstep(.10,.75,r.y)*smoothstep(1.02,.70,r.y)*smoothstep(-.9,-.1,r.z),b=exp(-pow((r.x+.62)*4.2,2.))*smoothstep(-.7,.2,r.y),c=exp(-pow((r.x-.80)*5.,2.)),d=smoothstep(-.2,-.9,r.y);return vec3(1.,.97,1.)*a*.85+vec3(.80,.78,1.)*b*.75+vec3(1.,.70,.62)*c*.55+vec3(1.,.45,.55)*d*.22;}
+void main(){vec3 n=normalize(N),v=normalize(vec3(-Q.xy*.021*W,1.));float fr=step(0.,dot(n,v)),u=T.y*5.1,b=5.1-abs(u),m=min(T.x,R-T.x),r=2.3;
+ float ca=m<r&&b<r?r-length(vec2(r-m,r-b)):min(m,b),des=pow(abs(Q.z-2.)*.05,1.6)*W,al=smoothstep(0.,X*1.4+des*.9,ca);if(al<.01)discard;
+ vec3 c=texture2D(M,vec2(clamp(T.x/150.64,.002,.998),(1.-fr)*.5+clamp((T.y+1.)*.25,.012,.488))).rgb;if(fr<.5)n=-n;
+ /* a fita é levemente abaulada na largura: é o que faz a luz deslizar nela */
+ n=normalize(n+normalize(U)*T.y*mix(.10,.42,W));vec3 l=reflect(-v,n);float cs=max(dot(n,v),0.),fz=.045+.80*pow(1.-cs,4.);
+ c=pow(c,vec3(1.12));float dif=dot(n,normalize(vec3(-.45,.62,.75)));c=mix(c,pow(c,vec3(1.+.75*(1.-smoothstep(.05,.95,dif))))*(.42+.74*smoothstep(.0,.95,dif)),W);
+ c+=(1.-c)*estudio(l)*mix(.10,.34*(fr>.5?1.:.62),W)*(.55+fz);c+=vec3(.46,.34,1.)*pow(1.-cs,3.)*.20*W;
+ /* fio de luz na espessura da borda */
+ float fio=exp(-pow(b/(.11+des*.5),2.))+.35*exp(-b/.55);c+=(1.-c)*fio*mix(.40,.46,W)/(1.+des*1.5);
+ float br=0.;for(int i=0;i<4;i++){float z=i==0?P.x:i==1?P.y:i==2?P.z:P.w;br+=exp(-pow((T.x-z)/6.5,2.));}c+=(1.-c)*min(br,1.)*(fr>.5?.42:.26);
+ c+=(1.-c)*exp(-max(R-T.x,0.)/2.6)*step(R,150.64-.01)*.55;
+ /* o que está longe afunda no escuro */
+ c*=mix(1.,smoothstep(-17.,6.,Q.z)*.72+.28,W);
+ c=mix(c,vec3(dot(c,vec3(.3,.5,.2)))*vec3(1.55,.50,.42)+c*.22,E*.62);
+ /* sombra da tela, para o texto por cima: topo, pé e o lado da caixa */
+ vec2 g=vec2(gl_FragCoord.x/D,S.y-gl_FragCoord.y/D);float pc=step(960.,S.x),so=mix(1.-.80*exp(-pow(g.y/95.,2.)),1.-.86*exp(-pow(g.x/330.,2.)-pow(g.y/125.,2.)),pc)*(1.-.6*exp(-pow((S.y-g.y)/90.,2.)-pow(g.x/200.,2.)*pc))*mix(1.,.30,smoothstep(.34,.86,g.x/S.x)*pc);
+ so=mix(so,1.,L.x);c=pow(max(c,0.),vec3(1.+(1.-so)*1.1))*mix(so,1.,.12);c+=(grao(gl_FragCoord.xy)-.5)*.012;vec4 o=veu(clamp(c,0.,1.),gl_FragCoord.xy/(S*D));gl_FragColor=vec4(o.rgb,1.)*al*G;}`;
+/* a fita: pernas retas de mesma inclinação ligadas por viradas. [x, y, z, normal y, normal z, comprimento] */
+const FITA=(()=>{const T=10.2,c=1.9,H=17.2,j=7.5,k=.64,z=3,F=T+T-c,mi=(a,b,u)=>[a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u],reta=(a,b)=>[a,mi(a,b,1/3),mi(a,b,2/3),b],cano=(e,q,J)=>[e,mi(e,q,k),mi(J,q,k),J];
+ const perna=(xb,xt,pe,sb,st)=>{const B=[xb,-H],A=[xt,H],u=j/2/H,Ja=mi(A,B,u),Jb=pe?B:mi(B,A,u);return[...(pe?[]:[cano([xb+sb*c,-H],B,Jb)]),reta(Jb,Ja),cano([xt+st*c,H],A,Ja).reverse()]};
+ const o=[];[perna(-F,-T-c,1,0,1),perna(-c,-T+c,0,1,-1),perna(c,T-c,0,-1,1),perna(F,T+c,1,0,-1)].forEach((p,i)=>{const L=[];p.forEach((s,a)=>{for(let b=a?1:0;b<=44;b++){const u=b/44,v=1-u,w=[v*v*v,3*v*v*u,3*v*u*u,u*u*u],q=[0,1].map(x=>w.reduce((r,y,g)=>r+y*s[g][x],0)),y=q[1],d=y>H-j?(y-H+j)/j:y<j-H&&p.length>2?(j-H-y)/j:0;L.push([q[0],y,(i%2?-1:1)*(z*Math.sqrt(Math.max(0,1-d*d))+.5*Math.sin(Math.PI*(y+H)/2/H)*(1-d))])}});if(i%2)L.reverse();o.push(...(i?L.slice(1):L))});
+ let l=0;const r=o.map((p,i)=>{const a=o[Math.max(0,i-1)],b=o[Math.min(o.length-1,i+1)],y=b[1]-a[1],w=b[2]-a[2],g=Math.hypot(y,w)||1;if(i)l+=Math.hypot(...p.map((v,x)=>v-o[i-1][x]));return[...p,-w/g,y/g,l]});
+ /* direção da luz sem degrau onde a perna reta encontra a virada: média por comprimento */
+ r.forEach((a,i)=>{a.p=((r[i+1]??a)[5]-(r[i-1]??a)[5])/2});
+ const m=r.map(a=>{let y=0,z=0;for(const b of r){const d=(b[5]-a[5])/2.6;if(d>-2.5&&d<2.5){const w=Math.exp(-d*d)*(b.p??1);y+=b[3]*w;z+=b[4]*w}}const g=Math.hypot(y,z)||1;return[y/g,z/g]});return r.map((a,i)=>[a[0],a[1],a[2],...m[i],a[5]])})();
+const TOT=FITA[FITA.length-1][5], sua=x=>{x=Math.min(1,Math.max(0,x));return x*x*x*(x*(x*6-15)+10)}, lisa=x=>{x=Math.min(1,Math.max(0,x));return .5-Math.cos(Math.PI*x)/2}, mix=(a,b,x)=>a+(b-a)*x, VOLTA=64;
+/* caixa: onde a cena é desenhada. lugar(): {x, y, k} = meio, pé do símbolo e altura dele, em pixels. calmo(): a pessoa pediu menos movimento */
+return function(caixa,lugar,calmo){
+ let c=document.createElement('canvas'),gl=null,fundo,fita,vivo=true,ant=0,ult=0,quadro=0,feito=null,Q=null,n=0,vez=0,pronta=false;
+ const e={T:0,R:0,Y:0,I:0,E:0,G:0,z:0,c:0,v:0,vel:0,mx:0,my:0,fase:'nasce',t:0,p:[999,999,999,999]};
+ try{gl=c.getContext('webgl',{alpha:true,antialias:true,powerPreference:'low-power'})}catch{}
+ const prog=(v,f,us,as)=>{const p=gl.createProgram();for(const[t,s]of[[gl.VERTEX_SHADER,v],[gl.FRAGMENT_SHADER,f]]){const h=gl.createShader(t);gl.shaderSource(h,s);gl.compileShader(h);gl.attachShader(p,h)}as.forEach((a,i)=>gl.bindAttribLocation(p,i,a));gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p)||'sem programa');const u={};for(const k of us)u[k]=gl.getUniformLocation(p,k);return{p,u}};
+ let bq,bf,nv=0;
+ if(gl)try{fundo=prog(VF,FF,['S','C','D','K','E','G','H','L'],['a']);fita=prog(VT,FT,['S','C','A','K','Y','I','Z','J','W','V','M','P','R','E','G','X','D','H','L'],['p','n','t']);
+  bq=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,bq);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+  const v=[];for(const[x,y,z,ny,nz,l]of FITA)for(const s of[-1,1])v.push(x+s*5.1,y,z,ny,nz,l,s);nv=v.length/7;bf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,bf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(v),gl.STATIC_DRAW)}catch(x){console.warn('entrada sem a cena:',x.message);gl=null}
+ if(!gl){caixa.dataset.sem='';return{ok:false,vida(){},pulso(){},empurra(){},erro(){},gira(){},abre(f){f()},apaga(){},mede(){}}}
+ let papel=[.94,.95,.95];
+ delete caixa.dataset.sem;caixa.replaceChildren(c);
+ const cai=()=>{if(!vivo)return;vivo=false;cancelAnimationFrame(quadro);caixa.dataset.sem='';c.remove();feito?.()};
+ c.addEventListener('webglcontextlost',x=>{x.preventDefault();cai()});
+ const mede=()=>{const W=caixa.clientWidth,H=caixa.clientHeight;if(!W||!H)return;const q=lugar(W,H);Q={x:q.x,y:q.y-q.k/2,k:q.k,W,H};const D=Math.min(devicePixelRatio||1,2,Math.sqrt(3e6/(W*H)));tela(D)};
+ const tela=D=>{Q.D=D;c.width=Math.round(Q.W*D);c.height=Math.round(Q.H*D);gl.viewport(0,0,c.width,c.height)};
+ /* a câmera: sempre bem perto da fita, passeando; e.z a leva mais para perto na entrada */
+ const vista=()=>{const q=Math.PI*2*e.T/VOLTA,s=Math.sin,c=Math.cos,pc=Q.W>=960,k=(pc?Math.max(Q.H*1.42,Q.W*.80):Math.max(Q.W*1.75,Q.H*.80))*(1+.10*s(q+.6))*(1+.22*e.z);
+  return{Y:-.10+.62*s(q)+e.Y,I:.10+.34*c(2*q+.4)+e.I,J:-.30+.12*s(q+2.1),fx:1+7.5*s(q-.5),fy:8.5*c(2*q),k,x:pc?Q.W*.33:Q.W*.5,y:pc?Q.H*.5:Q.y,V:q}};
+ const veu=u=>{gl.uniform3f(u.H,...papel);gl.uniform2f(u.L,e.c,e.v)};
+ const pinta=()=>{if(!Q||!vivo&&!feito)return;const w=vista();let u=fundo.u;gl.disable(gl.DEPTH_TEST);gl.disable(gl.BLEND);gl.colorMask(true,true,true,true);gl.useProgram(fundo.p);gl.bindBuffer(gl.ARRAY_BUFFER,bq);gl.enableVertexAttribArray(0);gl.disableVertexAttribArray(1);gl.disableVertexAttribArray(2);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+  gl.uniform2f(u.S,Q.W,Q.H);gl.uniform2f(u.C,w.x,w.y);gl.uniform1f(u.D,Q.D);gl.uniform1f(u.K,Q.k);veu(u);for(const k of['E','G'])gl.uniform1f(u[k],e[k]);gl.drawArrays(gl.TRIANGLES,0,3);
+  if(!pronta||e.G<.01||e.R<.5)return;
+  u=fita.u;gl.useProgram(fita.p);gl.clear(gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.colorMask(true,true,true,false);
+  gl.bindBuffer(gl.ARRAY_BUFFER,bf);[[3,0],[2,12],[2,20]].forEach(([q,o],i)=>{gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,q,gl.FLOAT,false,28,o)});
+  gl.uniform2f(u.S,Q.W,Q.H);gl.uniform2f(u.C,w.x,w.y);gl.uniform2f(u.A,w.fx,w.fy);gl.uniform1f(u.K,w.k);gl.uniform1f(u.Y,w.Y+e.mx);gl.uniform1f(u.I,w.I+e.my);gl.uniform1f(u.J,w.J);gl.uniform1f(u.W,1);gl.uniform1f(u.V,w.V);gl.uniform1f(u.D,Q.D);veu(u);gl.uniform1f(u.Z,1);gl.uniform1f(u.R,e.R);gl.uniform1f(u.E,e.E);gl.uniform1f(u.G,e.G);gl.uniform1f(u.X,34.4/(w.k*Q.D));gl.uniform4f(u.P,...e.p);gl.uniform1i(u.M,0);
+  /* de trás para a frente: as pernas do verso primeiro, para a borda macia misturar com o que está atrás */
+  for(const[a,b]of ORDEM)gl.drawArrays(gl.TRIANGLE_STRIP,a,b)};
+ const ORDEM=(()=>{const o=[];let i=0,at=[];FITA.forEach((p,k)=>{const f=p[2]>=0;if(!at.length||at[2]!==f){if(at.length){at[1]=k*2+2-at[0];o.push(at)}at=[k*2,0,f]}});at[1]=nv-at[0];o.push(at);return[...o.filter(x=>!x[2]),...o.filter(x=>x[2])].map(([a,b])=>[a,Math.min(b,nv-a)])})();
+ const pulso=()=>{e.p[vez=(vez+1)%4]=-8};
+ const passo=ts=>{if(!vivo)return;quadro=requestAnimationFrame(passo);/* parada há mais de um minuto e meio, desenha metade dos quadros para poupar bateria */if(e.fase=='vive'&&e.t>90&&ts-ult<31)return;const dr=(ts-(ant||ts))/1000,d=Math.min(.048,dr);ant=ult=ts;e.T=(e.T+d)%VOLTA;e.t+=e.fase=='abre'?dr:d;
+  for(let i=0;i<4;i++)if(e.p[i]<=TOT+20)e.p[i]+=d*(e.fase=='gira'?115:150);
+  if(e.E>0)e.E=Math.max(0,e.E-d*1.1);e.mx+=((alvo[0])-e.mx)*(1-Math.exp(-d*5));e.my+=((alvo[1])-e.my)*(1-Math.exp(-d*5));
+  if(e.fase=='nasce'){e.G=sua(e.t/.9);e.R=mix(TOT*.30,TOT+.02,sua(e.t/2.6));if(e.t>2.3&&!n){n=1;pulso()}if(e.t>2.6){e.fase='vive';e.vel=0}}
+  else if(e.fase=='vive'){e.vel+=(-e.Y*40-e.vel*7)*d;e.Y+=e.vel*d;e.R=TOT+.02}
+  else if(e.fase=='gira'){e.R=TOT+.02;e.G=1;e.Y*=Math.exp(-d*4);e.vel=0;if(e.t>n){n=e.t+.55;pulso()}}
+  else if(e.fase=='abre'){const t=e.t;e.R=TOT+.02;e.Y*=Math.exp(-d*3);e.mx*=.96;e.my*=.96;e.z=lisa(t/1.25);e.c=lisa((t-.04)/.80);e.v=lisa((t-.34)/.84);
+   /* o foco se perde devagar; com a imagem já macia, metade dos pontos basta e a placa trabalha menos */
+   const b=lisa(t/.75)*Math.min(26,Math.min(Q.W,Q.H)*.036);c.style.filter=b>.2?`blur(${b.toFixed(2)}px)`:'';c.style.transform=`scale(${(1+b*4.4/Math.min(Q.W,Q.H)).toFixed(4)})`;if(b>9&&Q.D>.6)tela(.5);
+   if(t>1.20){vivo=false;cancelAnimationFrame(quadro);feito?.();return}}
+  pinta()};
+ const alvo=[0,0],mouse=x=>{if(x.pointerType=='touch'||!Q)return;alvo[0]=Math.max(-1,Math.min(1,(x.clientX-Q.x)/Q.W))*.10;alvo[1]=Math.max(-1,Math.min(1,(x.clientY-Q.y)/Q.H))*.07};
+ mede();const ob=new ResizeObserver(()=>{mede();if(vivo)pinta()});ob.observe(caixa);
+ const tx=gl.createTexture(),im=new Image;im.onerror=cai;im.onload=()=>{if(!vivo)return;gl.bindTexture(gl.TEXTURE_2D,tx);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,im);for(const[a,b]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,a,b);pronta=true;pinta()};im.src=LUZ;
+ if(calmo()){Object.assign(e,{G:1,R:TOT+.02,fase:'parada'});pinta()}else{addEventListener('pointermove',mouse,{passive:true});quadro=requestAnimationFrame(passo)}
+ return{ok:true,em(t){e.T=t;e.fase='vive';e.G=1;e.R=TOT+.02;pinta()},mede:()=>{mede();if(vivo)pinta()},pulso(){if(e.fase=='vive'){e.t=0;pulso()}},empurra(v){if(e.fase=='vive')e.vel+=v*.6},
+  erro(){e.E=1;if(e.fase=='parada'){pinta();setTimeout(()=>{e.E=0;if(vivo)pinta()},900);return}e.fase='vive';e.t=0;e.G=1;e.vel=2.6},
+  gira(v){if(e.fase=='parada')return;if(v){e.fase='gira';e.t=0;n=0;e.G=1}else if(e.fase=='gira')e.fase='vive'},
+  abre(f,cor){const p=String(cor).match(/[\d.]+/g);if(p?.length>2)papel=p.slice(0,3).map(x=>x/255);if(!vivo||e.fase=='parada'||document.hidden)return f();feito=()=>{feito=null;f()};e.t=0;e.G=1;e.fase='abre'},
+  apaga(){vivo=false;feito=null;cancelAnimationFrame(quadro);ob.disconnect();removeEventListener('pointermove',mouse);gl.getExtension('WEBGL_lose_context')?.loseContext();c.remove()}}}})();
