@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-4y1ZfmoMmR3fu28J8BFzx6fQWAi93obEKJ3eEGI+YPg=' 'sha256-98ABKvSogT37hkb0HA3mCr4HM03iWX0uiuleH80eL0I=' 'sha256-Xe5zuEao/dDEwKvPAnFUUS6Kpvg7NvneM/0q9uZGQmQ='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' https://qjqajyuvothgreuwipcz.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-4y1ZfmoMmR3fu28J8BFzx6fQWAi93obEKJ3eEGI+YPg=' 'sha256-98ABKvSogT37hkb0HA3mCr4HM03iWX0uiuleH80eL0I=' 'sha256-RvG94W/XhMCQBKW4FVnq0DeXVx9OuEtjD6+hahYBJBg='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' https://qjqajyuvothgreuwipcz.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <title>Axis Manager</title>
@@ -2209,12 +2209,12 @@ const nomesC=()=>S.cli.filter(c=>c.c!=1000&&c.n);
 const rxe=t=>t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
 function cod(t){t=String(t).replace(CPFS,'[documento]').replace(FONE,'[telefone]').replace(MAIL,'[email]');
  const l=nomesC(),k=l.map(c=>c.n).join('|');if(k!=nmK){nmK=k;nmR=l.length?new RegExp([...l].sort((a,b)=>b.n.length-a.n.length).map(c=>rxe(plano(c.n))).join('|'),'g'):null}
- if(!nmR)return t;const p=plano(t);if(p.length!=t.length)return t;let o='',i=0;for(const m of p.matchAll(nmR)){o+=t.slice(i,m.index)+'C'+l.find(c=>plano(c.n)==m[0]).c;i=m.index+m[0].length}return o+t.slice(i)}
+ if(!nmR)return t;const p=plano(t);if(p.length!=t.length)return t;let o='',i=0;for(const m of p.matchAll(nmR)){o+=t.slice(i,m.index)+'C'+String(l.find(c=>plano(c.n)==m[0]).c).padStart(4,'0');i=m.index+m[0].length}return o+t.slice(i)}
 // na pergunta a pessoa escreve só parte do nome: "a Marta", "pau-ferro"
 function codQ(q){let t=cod(q);const pal=n=>plano(n).split(/[^a-z0-9]+/).filter(w=>w.length>3),l=nomesC(),qt={},voc=new Set(P.flatMap(p=>pal(p.n)));
  l.forEach(c=>new Set(pal(c.n)).forEach(w=>(qt[w]??=[]).push(c.c)));const ps=new Set(pal(t));
  for(const c of l){const w=[...new Set(pal(c.n))].filter(x=>ps.has(x)),pj=PJ.includes(c.c);if(w.length<2&&(pj||!w.some(x=>qt[x].length==1&&!voc.has(x))))continue;
-  const p=plano(t),r=new RegExp('\\b(?:'+w.map(rxe).join('|')+')\\b(?:[\\s-]+(?:d[aeo]s? )?(?:'+w.map(rxe).join('|')+')\\b)*','g');if(p.length!=t.length)continue;let o='',i=0;for(const m of p.matchAll(r)){o+=t.slice(i,m.index)+'C'+c.c;i=m.index+m[0].length}t=o+t.slice(i)}
+  const p=plano(t),r=new RegExp('\\b(?:'+w.map(rxe).join('|')+')\\b(?:[\\s-]+(?:d[aeo]s? )?(?:'+w.map(rxe).join('|')+')\\b)*','g');if(p.length!=t.length)continue;let o='',i=0;for(const m of p.matchAll(r)){o+=t.slice(i,m.index)+'C'+String(c.c).padStart(4,'0');i=m.index+m[0].length}t=o+t.slice(i)}
  return t}
 const decN=t=>String(t).replace(/\bC(\d{4,6})\b/g,(m,c)=>cl(+c)?.n||m), numC=v=>+String(v??'').replace(/^C(?=\d)/i,'').trim();
 
@@ -2419,8 +2419,8 @@ I.iack=(t,v)=>{if(v=='so'){J.so=t.checked;if(!J.so)salvaP()}else{J.p[v]=t.checke
 
 /* ---- conversas guardadas: só neste navegador, no protótipo ---- */
 const HK='axis-ia-conversas', HD=90, HM=30;
-const leH=()=>{try{const l=JSON.parse(localStorage.getItem(HK)||'[]'),c=Date.now()-HD*864e5;return Array.isArray(l)?l.filter(x=>x.d>c):[]}catch(e){return[]}};
-const gravaH=l=>{l=l.slice(0,HM);for(;;){try{localStorage.setItem(HK,JSON.stringify(l));return}catch(e){if(!l.length)return;l=l.slice(0,-1)}}};
+const leH=()=>{try{const l=JSON.parse(sessionStorage.getItem(HK)||'[]'),c=Date.now()-HD*864e5;return Array.isArray(l)?l.filter(x=>x.d>c):[]}catch(e){return[]}};
+const gravaH=l=>{l=l.slice(0,HM);for(;;){try{sessionStorage.setItem(HK,JSON.stringify(l));return}catch(e){if(!l.length)return;l=l.slice(0,-1)}}};
 function guardaC(){const c=S.chat.filter(m=>m.q&&(m.h||m.tx));if(!c.length)return;const id=J.cid??=Date.now().toString(36)+Math.random().toString(36).slice(2,5),l=leH().filter(x=>x.id!=id),tb={};for(const[k,t]of Object.entries(J.tab))tb[k]={n:t.n,rel:t.rel,c:t.c.map(x=>[x[0],x[1]]),l:t.l.slice(0,200)};
  gravaH([{id,u:eu(),t:c[0].q.slice(0,90),d:Date.now(),n:c.length,chat:c.map(({at,pn,...m})=>m),ctx:J.ctx.slice(-8),tab:tb},...l])}
 const quando=d=>{const x=new Date(d),h=new Date(),z=t=>new Date(t).setHours(0,0,0,0),n=Math.round((z(h)-z(d))/864e5);return(n==0?'hoje':n==1?'ontem':x.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'}))+', '+x.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})};
@@ -2446,7 +2446,7 @@ const dobra=ms=>ms.map(m=>m.role=='user'?'Pessoa: '+m.content:m.role=='tool'?'Re
 function monta(tv){const l=J.ctx.slice(-8),ig=[];let i=l.length;while(i>0&&l[i-1].id==tv.id)ig.unshift(l[--i]);const an=l.slice(0,i),o=[{role:'system',content:tv.sys}];let pre=an.length?'Conversa até aqui:\n'+dobra(an.flatMap(t=>t.msgs)).slice(-12000)+'\n\n':'';for(const t of[...ig,tv])for(const m of t.msgs){if(pre&&m.role=='user'){o.push({...m,content:pre+m.content});pre=''}else o.push(m)}return o}
 class Falha extends Error{constructor(t,c){super(t);this.c=c}}
 async function chama(tv,m){const ms=monta(tv),ent=umTk(JSON.stringify(ms))+umTk(JSON.stringify(FER)),b={e:ent,c:0,r:0,s:0};m.at={...b};pinta();
- const r=await fetch('/ia/conversa',{method:'POST',headers:{'Content-Type':'application/json','X-Axis':'1'},signal:J.ab.signal,body:JSON.stringify({modelo:tv.id,esforco:tv.e,mensagens:JSON.stringify(ms),ferramentas:JSON.stringify(FER)})});
+ const r=await AX.ia('/ia/conversa',{method:'POST',headers:{'Content-Type':'application/json','X-Axis':'1'},signal:J.ab.signal,body:JSON.stringify({modelo:tv.id,esforco:tv.e,mensagens:JSON.stringify(ms),ferramentas:JSON.stringify(FER)})});
  if(!r.ok){let e={};try{e=await r.json()}catch(x){}throw new Falha(e.erro||'O provedor não respondeu.',e.codigo||r.status)}
  const rd=r.body.getReader(),tdx=new TextDecoder(),msg={role:'assistant',content:''},tc=[];let bf='',u=null,fim='';
  const une=(a,b)=>{for(const k in b){if(k=='index'||b[k]==null)continue;if(b[k]&&typeof b[k]=='object'&&!Array.isArray(b[k]))une(a[k]??={},b[k]);else if(k=='arguments')a[k]=(a[k]||'')+b[k];else a[k]=b[k]}};
@@ -2486,7 +2486,7 @@ function perguntar(q,op){if(busy||!q.trim())return;fechaM();J.ja=false;if(!op&&a
  S.ia=true;J.aba='c';busy=true;const m={q,id:++nid,hr:horaR(),op};S.chat.push(m);J.cola=1;
  if(J.vivo){J.ag=m;tudo();vivo(m).catch(e=>{console.error(e);m.err='Algo deu errado ao montar a resposta.';m.h=m.h||'<i hidden></i>'}).finally(()=>{busy=false;J.ag=null;J.ab=null;if(S.chat.includes(m)){if(!S.ia)J.nv=1;guardaC()}tudo();anel();estado()});return}
  tudo();setTimeout(()=>{busy=false;if(!S.chat.includes(m))return;demo(m);gastoDemo(m);m.cu=J.p.t=='c'&&!!curto(m.h);if(!S.ia)J.nv=1;guardaC();chat();anel()},700)}
-async function estado(){if(!/^https?:$/.test(location.protocol))return;try{const r=await fetch('/ia/estado',{headers:{'X-Axis':'1'}});if(!r.ok)return;const e=await r.json();if(!e.ok)return;J.est=e;if(e.catalogo)CTL=e.catalogo;J.vivo=Object.values(e.provedores).some(Boolean);chat()}catch(e){}}
+async function estado(){if(!/^https?:$/.test(location.protocol))return;try{const r=await AX.ia('/ia/estado',{headers:{'X-Axis':'1'}});if(!r.ok)return;const e=await r.json();if(!e.ok)return;J.est=e;if(e.catalogo)CTL=e.catalogo;J.vivo=Object.values(e.provedores).some(Boolean);chat()}catch(e){}}
 
 /* ---- texto da IA vira HTML seguro ---- */
 const cRef=t=>t.replace(/\bC(\d{4,6})\b/g,(m,c)=>cl(+c)?`<button type="button" class="lk" data-a="conta" data-v="${+c}">${esc(cl(+c).n)}</button>`:m);
@@ -2539,7 +2539,7 @@ let ab0=null;function chat(){document.body.classList.toggle('curta',!!S.curta);c
  document.querySelectorAll('#ia .h [data-a=iaaba]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v==J.aba));corpo();const vz=J.aba=='c'&&!busy;$('#sug').hidden=!vz;paint($('#sug'),vz?sugs().map(k=>`<button type="button" data-a="perg" data-v="${k}">${PQ[k]}</button>`).join(''):'');pe();
  if(!ab0&&innerWidth>=700)setTimeout(()=>{if(S.ia&&(!document.activeElement||document.activeElement==document.body||document.activeElement.closest?.('#iab,#menu')))$('#perg').focus({preventScroll:true})},30);ab0=true}
 Object.assign(A,{ianova(){J.ab?.abort();J.ctx=[];J.tab={};J.cid=null;J.hx='';if(J.so){J.so=false;Object.assign(J.p,{m:'auto',e:'auto',pr:'custo',t:'n',sg:false});try{Object.assign(J.p,JSON.parse(localStorage.getItem(LS)||'{}'))}catch(e){}}J.aba='c';S.chat=g$()?[{h:R.resumo()}]:[]},iaamp(){J.amp=!J.amp},iaaba(v){v=J.aba==v?'c':v;J.aba=v;J.hx='';if(v=='c')J.cola=1},iapara(){J.ab?.abort();return 1},perg(k){if(!busy){const q=PQ[k],r=R[k]||R[achar(q)],h=r?r():produto(q);if(h){direto(q,h,k);tudo()}else perguntar(q)}return 1},iatab(id){const T=J.tab[id];if(T){T.ab=1;$('#tb_'+id).outerHTML=tabH(id,12,1)}return 1},
- iaajs(){const a=J.aj||{},t=a.teto!=null?ler(a.teto):J.est?.teto??CTL.teto,c=a.cambio!=null?ler(a.cambio):J.est?.cambio??CTL.cambio;if(!(c>0))return avisa('Informe a cotação do dólar.');J.aj=null;if(!J.vivo){CTL.teto=t;CTL.cambio=c;return avisa('Limite e cotação salvos.')}fetch('/ia/ajuste',{method:'POST',headers:{'Content-Type':'application/json','X-Axis':'1'},body:JSON.stringify({teto:t,cambio:c})}).then(r=>{avisa(r.ok?'Limite e cotação salvos.':'Não consegui salvar o limite.');estado()}).catch(()=>avisa('Não consegui salvar o limite.'))}});
+ iaajs(){const a=J.aj||{},t=a.teto!=null?ler(a.teto):J.est?.teto??CTL.teto,c=a.cambio!=null?ler(a.cambio):J.est?.cambio??CTL.cambio;if(!(c>0))return avisa('Informe a cotação do dólar.');J.aj=null;if(!J.vivo){CTL.teto=t;CTL.cambio=c;return avisa('Limite e cotação salvos.')}AX.ia('/ia/ajuste',{method:'POST',headers:{'Content-Type':'application/json','X-Axis':'1'},body:JSON.stringify({teto:t,cambio:c})}).then(r=>{avisa(r.ok?'Limite e cotação salvos.':'Não consegui salvar o limite.');estado()}).catch(()=>avisa('Não consegui salvar o limite.'))}});
 Object.assign(I,{iap(t,v){J.p[v]=t.value;if(v=='m'&&t.value!='auto'&&!mod(t.value).esforcos.includes(J.p.e))J.p.e='auto';salvaP();chat()},iaaj(t,v){(J.aj??={})[v]=t.value;chat()}});
 const zera=()=>{J.ab?.abort();J.ctx=[];J.tab={};J.cid=null;J.nv=0;J.hx='';J.ja=false;fechaM()};
 /* ---- fazer pela conversa: o pedido vira uma ficha, e a pessoa confirma ali mesmo ----
@@ -2785,6 +2785,56 @@ function prepIA(a,m){const e=x=>erro(x);let ac=null;
  const o=preparar(a);if(o.ok){S.ia=true;m.ac={t:'g',st:'p',ti:decN(o.mostrado),de:decN(o.falta||'')}}return o}
 // para a documentação: tudo o que existe, sem nenhum dado
 const dic=()=>({gerado_de:'Axis Manager, protótipo',entidades:IDX().map(e=>{const x=ent(e.k);return{chave:e.k,nome:e.n,descricao:e.d||undefined,campos:x.fs.map(f=>({campo:f.k,nome:f.n,tipo:TPN[f.t],so_gestao:CUS.test(f.n)||undefined}))}}),relatorios:Object.entries(RL).map(([k,r])=>({codigo:k,nome:r.n,colunas:colsR(r).map(c=>c[0]),modelos:Object.keys(r.m||{}),filtros:(r.dm||[]).map(d=>DM[d][0])})),telas:Object.entries(TELA).map(([k,t])=>({chave:'tela:'+k,nome:t[0],so_gestao:t[1]?true:undefined})),acoes:Object.keys(PREP),ferramentas:FER.map(f=>f.function)});
+// ---------- assistente de IA no sistema real ----------
+// Inserido por montar.ps1 dentro do bloco do assistente (const AI), onde ficam EXEC, FER e estado().
+const SO_CONSULTA = 'Neste sistema você só consulta e abre telas. Não prepare nem grave nada: se a pessoa pedir uma ação, abra a tela certa e diga que ela faz por lá.';
+const semAcao = () => 'As ações pela conversa ainda não estão ligadas ao sistema real. Nada foi gravado; use a tela.';
+for (const k of Object.keys(EXEC)) EXEC[k] = semAcao;
+for (let i = FER.length - 1; i >= 0; i--) if (FER[i].function?.name === 'preparar') FER.splice(i, 1);
+FAZ.preparar = () => erro(semAcao());
+agir = () => false;
+// as respostas de demonstração são inventadas: nunca aparecem no sistema real
+demo = m => { m.h = '<p>O assistente está desligado.</p>'; };
+gastoDemo = () => { };
+// o que o modelo manda como argumento passa pela mesma limpeza do resto
+const executaProto = executa;
+executa = (n, a) => executaProto(n, JSON.parse(JSON.stringify(a ?? {}).replace(/[<>]/g, c => c === '<' ? '\u2039' : '\u203a')));
+
+const falaIA = (ok, j) => ({ ok, status: ok ? 200 : 400, json: async () => j });
+let iaDono = false, iaPedida = false;
+AX.ia = async (caminho, op = {}) => {
+  if (!window.AXIS_API.temSessao()) return falaIA(false, {});
+  try {
+    if (caminho === '/ia/estado') {
+      const e = await window.AXIS_API.funcao('ia', { acao: 'estado' });
+      iaDono = e.dono;
+      document.documentElement.toggleAttribute('data-ia', !!(e.ligada && e.temChave));
+      if (e.temChave && !e.ligada && e.dono && !iaPedida) { iaPedida = true; setTimeout(pedeLigar, 800); }
+      return falaIA(!!(e.ligada && e.temChave), e);
+    }
+    if (caminho === '/ia/ajuste') return falaIA(true, await window.AXIS_API.funcao('ia', { acao: 'ajuste', ...JSON.parse(op.body) }));
+    const p = JSON.parse(op.body), ms = JSON.parse(p.mensagens);
+    if (ms[0]?.role === 'system') ms[0].content += '\n' + SO_CONSULTA;
+    return window.AXIS_API.resposta('ia', { ...p, acao: 'conversa', mensagens: JSON.stringify(ms) }, op.signal);
+  } catch (e) { if (op.signal?.aborted) throw e; return falaIA(false, { erro: e.message }); }
+};
+function pedeLigar() {
+  if (!AX.painel || document.getElementById('axdlg')) return;
+  AX.painel('Ligar o assistente', `<p>A chave do Google já está no servidor. Ao ligar, o que você perguntar e o que o assistente consultar (valores, produtos, nomes de vendedores e fornecedores) vai para o Google. Clientes vão como código; CPF, telefone e email são retirados.</p>
+    <p><b>No plano gratuito, o Google pode ler e usar esses dados para treinar a IA dele.</b> Com dados reais da loja, ative antes o faturamento da chave no Google AI Studio.</p>
+    <label style="display:flex;gap:8px;align-items:start"><input type="checkbox" name="ok" style="width:auto">Sou o dono da loja, li o aviso e autorizo o envio.</label>`, 'Ligar',
+    async f => {
+      if (!f.ok.checked) throw new Error('Marque a autorização para ligar.');
+      await window.AXIS_API.funcao('ia', { acao: 'ligar', autorizo: true });
+      await estado();
+      avisa('Assistente ligado.');
+    });
+}
+// as conversas ficam só nesta aba e somem ao sair
+const esqueceIA = () => { try { sessionStorage.removeItem(HK); localStorage.removeItem(HK); } catch { } };
+
+AX.estadoIA = estado;
+AX.esqueceIA = esqueceIA;
 return{interpreta,sepItens,acProd,achaCli,tiraCli,docOk,prepIA,semDoc,perguntar,chat,mesa,estado,tecla,menos,leH,simples,curto,detalhe,zera,J,FER,SYS,executa,cod,codQ,rico,confere,norm,custo,preco,rota,nivel,IDX,ent,dic,monta,conv,get CTL(){return CTL}}
 })();
 const perguntar=AI.perguntar, chat=AI.chat;
@@ -3242,9 +3292,10 @@ const AINDA = {
   zerar: 'Recomeçar a demonstração'
 };
 for (const [a, nome] of Object.entries(AINDA)) if (A[a]) A[a] = () => { avisa(nome + ' ainda não está ligado ao sistema real. Nada foi gravado.'); return 1; };
-// o assistente precisa de chave de IA configurada no servidor; fica oculto até lá
+// ---------- assistente de IA ----------
+// Fica oculto até o servidor dizer que há chave e que o dono ligou. A chave nunca chega aqui.
 S.ia = false;
-document.head.insertAdjacentHTML('beforeend', `<style>#ia,#iab,[data-a=ia],[data-a=iaon],[data-a=perg],[data-a=falar],.falar{display:none!important}
+document.head.insertAdjacentHTML('beforeend', `<style>html:not([data-ia]) :is(#ia,#iab,[data-a=ia],[data-a=iaon],[data-a=perg]),[data-a=falar],.falar{display:none!important}
 #axent{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:var(--bg,#eff2f2);padding:20px;overflow:auto}
 #axent form,#axdlg form{display:grid;gap:12px;width:min(360px,100%)}#axent label,#axdlg label{display:grid;gap:4px}
 #axent input,#axdlg input,#axdlg textarea,#axdlg select{width:100%;box-sizing:border-box}.axerro{color:#b3261e;min-height:1.4em;margin:0}</style>`);
@@ -3268,6 +3319,8 @@ function painelProprio(titulo, campos, botao, enviar) {
     finally { b.disabled = false; }
   });
 }
+
+AX.painel = painelProprio;
 
 // ---------- usuários do sistema (só a direção) ----------
 const PAPEIS = { dono: 'Direção', gerente: 'Gerente', caixa: 'Caixa', vendedor: 'Vendedor', estoque: 'Estoque' };
@@ -3327,13 +3380,15 @@ async function comeca() {
   for (const c of document.body.children) c.inert = false;
   document.documentElement.dataset.ok = '1';
   tudo();
+  // pergunta ao servidor se o assistente está ligado; não segura a entrada
+  AX.estadoIA().catch(() => { });
 }
 
 A.modo = v => {
   if (v === 'g' && !chefe() && EU.papel !== 'estoque') return avisa('O modo Gestão é da gerência.');
   S.m = v; RC = []; S.ab = 'aberto'; S.disp = false; S.tela = v === 'g' ? (chefe() ? 'painel' : 'estoque') : 'venda'; if (!S.v.cor) S.v.vend = EU.nome; S.v.pays = [];
 };
-A.bloq = A.sai = () => { fpop(); API.sair().then(() => location.reload()); return 1; };
+A.bloq = A.sai = () => { fpop(); AX.esqueceIA(); API.sair().then(() => location.reload()); return 1; };
 const euProto = A.eu;
 A.eu = (v, e) => {
   const r = euProto(v, e), pop = document.getElementById('pop');
@@ -3381,7 +3436,7 @@ AX.iniciar = () => {
 };
 AX.estado = () => ({ EU, DADOS, S, P, ocupado });
 // acesso para os testes locais, só em localhost
-if (location.hostname === 'localhost') window.AXIS_T = { A, S: () => S, D: () => D, dlg: d => { D = d; }, tudo, addp, vazia, RL, MD, mgrava: () => mgrava(), ocupado: () => ocupado, HOJE: () => HOJE };
+if (location.hostname === 'localhost') window.AXIS_T = { A, estadoIA: () => AX.estadoIA(), S: () => S, D: () => D, dlg: d => { D = d; }, tudo, addp, vazia, RL, MD, mgrava: () => mgrava(), ocupado: () => ocupado, HOJE: () => HOJE };
 AX.iniciar();
 
 }

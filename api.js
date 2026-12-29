@@ -46,6 +46,12 @@ window.AXIS_API ??= (() => {
       guarda(null);
     },
     rpc: async (nome, args) => pede('/rest/v1/rpc/' + nome, args, await token()),
-    funcao: async (nome, corpo) => pede('/functions/v1/' + nome, corpo, await token())
+    funcao: async (nome, corpo) => pede('/functions/v1/' + nome, corpo, await token()),
+    // resposta crua, para ler aos poucos (assistente)
+    resposta: async (nome, corpo, signal) => fetch(url + '/functions/v1/' + nome, {
+      method: 'POST', signal,
+      headers: { apikey: chave, 'Content-Type': 'application/json', Authorization: 'Bearer ' + await token() },
+      body: JSON.stringify(corpo)
+    })
   };
 })();
