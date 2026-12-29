@@ -2,10 +2,11 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' https://qjqajyuvothgreuwipcz.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-4y1ZfmoMmR3fu28J8BFzx6fQWAi93obEKJ3eEGI+YPg=' 'sha256-98ABKvSogT37hkb0HA3mCr4HM03iWX0uiuleH80eL0I=' 'sha256-Xe5zuEao/dDEwKvPAnFUUS6Kpvg7NvneM/0q9uZGQmQ='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' https://qjqajyuvothgreuwipcz.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <title>Axis Manager</title>
+<script>if(top!==self){document.documentElement.innerHTML='';throw new Error('quadro')}</script>
 <style>html:not([data-ok]) body>:not(#portao){display:none!important}</style>
 <meta name="claude:search" content="Protótipo navegável de um sistema de gestão (ERP) para loja de materiais de construção, em português. Tem painel do dono, tela de venda, conta do cliente e assistente de IA com respostas simuladas, nos modos Gestão e Balcão. Todos os dados são fictícios. Visual denso, com barra azul, tabelas e atalhos de teclado.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content"><meta name="theme-color" media="(prefers-color-scheme:light)" content="#eff2f2"><meta name="theme-color" media="(prefers-color-scheme:dark)" content="#0a1113"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Axis Manager">
@@ -458,7 +459,7 @@ const mil=c=>'R$ '+(c/1e5).toLocaleString('pt-BR',{minimumFractionDigits:1,maxim
 const ler=t=>{t=String(t).trim().replace(/[^\d,.-]/g,'');if(t.includes(','))t=t.replace(/\./g,'').replace(',','.');else if(/^\d{1,3}(\.\d{3})+$/.test(t))t=t.replace(/\./g,'');return parseFloat(t)||0};
 const cent=t=>Math.max(0,Math.round(ler(t)*100)), DIA=864e5, dt=s=>{const[a,m,d]=s.split('-');return new Date(a,m-1,d)}, iso=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
 let HOJE='2026-11-18', dias=(a,b)=>Math.round((dt(b)-dt(a))/DIA), mais=(s,n)=>{const d=dt(s);d.setDate(d.getDate()+n);return iso(d)}, dm=s=>s.split('-').reverse().join('/');
-const sem=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(), soma=(l,f)=>l.reduce((t,x)=>t+f(x),0);
+const sem=s=>s.replace(/\u2033/g,'"').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(), soma=(l,f)=>l.reduce((t,x)=>t+f(x),0);
 const TAXA=0.0014, PREV=30;
 
 /* Ícones desenhados para o Axis Manager: grade de 24, traço de 1,6 e preenchimento leve. [traço, preenchimento] */
@@ -2054,7 +2055,7 @@ const prdM=(r,s)=>r.its.forEach(i=>{const t=i.ti||r.tp;if(i.p&&i.q)mexe(i.p,s*i.
 /* ---------- sugestão do preço de venda, XML e NF-e de devolução ---------- */
 const SGB=['Custo tabela','Custo','Custo médio','Custo médio gerencial','Ultimo custo gerencial'];
 function sgL(){const n=notaS();return calcN(n).l.map((i,k)=>{const p=pd(i.p),b={[SGB[0]]:i.b/i.qe,[SGB[1]]:i.cg,[SGB[2]]:i.cm,[SGB[3]]:i.cm,[SGB[4]]:i.cg}[D.cb]||i.cm,lq=D.cm=='Lucro líquido',rf=p.ca||p.cu,fx=ler(String(kcod('p',p.c,lq?'llf':'mgf')||'0')),m=D.mg=='f'&&fx?fx:lq?(1-rf/p.pr)*100:mg(p.pr,rf),s=Math.round(lq?b/(1-Math.min(95,m)/100):b*(1+m/100)),x=D.px[k]!=null?cent(D.px[k]):s;return{k,p,b,m,s,x,semFx:D.mg=='f'&&!fx}})}
-function xmlNota(t){const d=new DOMParser().parseFromString(t,'text/xml'),inf=d.getElementsByTagName('infNFe')[0];if(d.getElementsByTagName('parsererror')[0]||!inf)return'Este arquivo não é o XML de uma NF-e.';
+function xmlNota(t){const d=new DOMParser().parseFromString(t,'text/xml'),_x=[...d.getElementsByTagName('*')].forEach(e=>e.childNodes.forEach(n=>{if(n.nodeType==3||n.nodeType==4)n.nodeValue=n.nodeValue.replace(/</g,'\u2039').replace(/>/g,'\u203a').replace(/"/g,'\u2033')})),inf=d.getElementsByTagName('infNFe')[0];if(d.getElementsByTagName('parsererror')[0]||!inf)return'Este arquivo não é o XML de uma NF-e.';
  const g=(e,k)=>e?.getElementsByTagName(k)[0]?.textContent.trim()||'',f=(e,k)=>Math.round((+g(e,k)||0)*100),em=inf.getElementsByTagName('emit')[0],ide=inf.getElementsByTagName('ide')[0],tt=inf.getElementsByTagName('ICMSTot')[0],ch=(inf.getAttribute('Id')||'').replace(/\D/g,'');
  if(ch&&S.nfs.some(n=>String(n.chv||'')==ch))return`A nota ${g(ide,'nNF')} já foi importada.`;
  const it=[...inf.getElementsByTagName('det')].map(e=>{const pr=e.getElementsByTagName('prod')[0],no=g(pr,'xProd'),ea=g(pr,'cEAN'),p=P.find(p=>ean(p.c)==ea)||P.find(p=>sem(p.n)==sem(no)),q=+g(pr,'qCom')||0,b=f(pr,'vProd');return{d:no,u:g(pr,'uCom').toLowerCase(),q,x:q?b/q:0,ft:1,...(p?{p:p.c}:{}),im:{cfop:g(pr,'CFOP'),...(g(pr,'indTot')=='0'?{tn:false}:{})}}});if(!it.length)return'A nota não tem itens.';
@@ -2932,6 +2933,32 @@ function vaziaSeg() {
   CATST.length = 0; // a substituição tributária da demonstração não vale para as categorias reais
 }
 
+// texto vindo do banco nunca vira marcação na tela: <, > e aspas são trocados por sinais parecidos
+const troca = (v, pares) => typeof v === 'string' ? pares.reduce((t, [de, para]) => t.replaceAll(de, para), v)
+  : Array.isArray(v) ? v.map(x => troca(x, pares))
+  : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [troca(k, pares), troca(x, pares)])) : v;
+const ENTRA = [['<', '\u2039'], ['>', '\u203a'], ['"', '\u2033']], SAI_ = [['\u2033', '"']];
+for (const nome of ['rpc', 'funcao']) {
+  const original = API[nome].bind(API);
+  API[nome] = async (alvo, dados) => {
+    try { return troca(await original(alvo, dados === undefined ? dados : troca(dados, SAI_)), ENTRA); }
+    catch (e) { e.message = troca(String(e.message), ENTRA); throw e; }
+  };
+}
+// caixa e vendedor recebem a ficha de um cliente só quando a abrem
+const comFicha = (nome, codigo) => {
+  const original = A[nome];
+  A[nome] = function (v, ...r) {
+    const id = codigo(v);
+    if (chefe() || !id) return original.call(this, v, ...r);
+    API.rpc('cliente_ficha', { codigo: id }).then(f => { if (f?.cv) S.cv['c' + id] = f.cv; original.call(this, v, ...r); tudo(); }, e => avisa(e.message));
+    return 1;
+  };
+};
+setTimeout(() => {
+  comFicha('kabre', v => S.kd.k === 'c' && +v > 1000 ? +v : 0);
+  comFicha('kfic', v => +String(v).replace(/\D/g, '') > 1000 ? +String(v).replace(/\D/g, '') : 0);
+});
 function aplica(d) {
   DADOS = d; EU = d.eu; HOJE = d.hoje; quemE = chefe() ? EU.nome : ''; ub = EU.nome;
   CAT.length = 0; CAT.push(...d.categorias); CAT0.length = 0; CAT0.push(...d.categorias);
