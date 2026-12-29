@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <title>Axis Manager</title>
-<style>html:not([data-ok]) body>:not(#axent){display:none!important}</style>
+<style>html:not([data-ok]) body>:not(#portao){display:none!important}</style>
 <meta name="claude:search" content="Protótipo navegável de um sistema de gestão (ERP) para loja de materiais de construção, em português. Tem painel do dono, tela de venda, conta do cliente e assistente de IA com respostas simuladas, nos modos Gestão e Balcão. Todos os dados são fictícios. Visual denso, com barra azul, tabelas e atalhos de teclado.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content"><meta name="theme-color" media="(prefers-color-scheme:light)" content="#eff2f2"><meta name="theme-color" media="(prefers-color-scheme:dark)" content="#0a1113"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Axis Manager">
 <style>
@@ -2856,16 +2856,19 @@ const poeMov=()=>{const v=document.documentElement.dataset.mov;for(const[r,t]of 
 try{const v=localStorage.getItem('axis-mov');if(/^[sn]$/.test(v))document.documentElement.dataset.mov=v}catch{}poeMov();
 Object.assign(A,{mov(v){const d=document.documentElement.dataset;v?d.mov=v:delete d.mov;guardaP('axis-mov',v);poeMov();if(L.on)pinta();else A.eu(0,$('#quem'));return 1}});
 /* ---------- entrada: a pessoa escolhe o nome e digita a senha ---------- */
-const PES=[['Helena','Dona','g'],...VEND.map(v=>[v[0],'Vendedor','b'])], SENHA=null, PO=$('#portao'), pq=s=>PO.querySelector(s);
+const lePes=()=>{try{return JSON.parse(localStorage.getItem('axis-quem'))||[]}catch{return[]}};let PES=lePes();const PO=$('#portao'), pq=s=>PO.querySelector(s);
 const L={on:false,q:null,er:'',n:0,ate:0,ver:false,aj:false,vez:0,rel:0}, leS=k=>{try{return sessionStorage.getItem(k)}catch{return null}}, poeS=(k,v)=>{try{v?sessionStorage.setItem(k,v):sessionStorage.removeItem(k)}catch{}};
 const OLHO=v=>`<svg class="ic" viewBox="0 0 24 24"><path d="M2.800 12S6 5.800 12 5.800 21.200 12 21.200 12 18 18.200 12 18.200 2.800 12 2.800 12z"/><path d="M12 9.200a2.800 2.800 0 1 0 0 5.600 2.800 2.800 0 0 0 0-5.600z"/>${v?'':'<path d="M4.500 19.500l15-15"/>'}</svg>`;
 const espera=()=>Math.max(0,Math.ceil((L.ate-Date.now())/1000));
-function pinta(){const p=L.q&&PES.find(x=>x[0]==L.q),s=espera(),dm=document.documentElement.dataset.mov,mv=matchMedia('(prefers-reduced-motion:reduce)').matches&&!dm;
- pq('.zz-pf').innerHTML=(p?`<button type="button" class="zz-pvo" data-a="pvolta">${ic('volta')}<span>Trocar pessoa</span></button><div class="zz-pqm">${ava(p[0],'x')}<div><h1 id="ptt">Boa tarde, ${p[0]}</h1><p>${p[1]}, ${p[2]=='g'?'Gestão':'Balcão'}</p></div></div>
- <form class="zz-pfo" novalidate><label for="psen">Senha</label><div class="zz-pcx${L.er?' ruim9':''}"><input id="psen" type="${L.ver?'text':'password'}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="pmsg"${L.er?' aria-invalid="true"':''}${s?' disabled':''}><button type="button" class="zz-pol" data-a="polho" aria-label="${L.ver?'Esconder a senha':'Mostrar a senha'}" aria-pressed="${L.ver}">${OLHO(L.ver)}</button></div><p id="pmsg" role="alert">${s?`Muitas tentativas. Tente de novo em ${s} s.`:L.er}</p>
- <button class="b go zz-pen2"${s?' disabled':''}><span>Entrar</span>${ic('dir')}</button><button type="button" class="lk" data-a="pajuda" aria-expanded="${L.aj}">Esqueci a senha</button>${L.aj?`<p class="zz-paj">${p[2]=='g'?'Quem cuida do sistema cria uma senha nova para você.':'Peça à Helena. Ela cria uma senha nova no seu cadastro de funcionário.'}</p>`:''}</form>`
- :`<h1 id="ptt">Quem está entrando?</h1><p class="zz-psu">Escolha seu nome.</p><div class="zz-pli">${PES.map(x=>`<button type="button" data-a="pessoaL" data-v="${x[0]}">${ava(x[0])}<span><b>${x[0]}</b><small>${x[1]}</small></span>${ic('dir')}</button>`).join('')}</div>`)
- +`<p class="zz-pde">Demonstração com pessoas fictícias. A senha é <b>${SENHA}</b>.${mv?' <button type="button" class="lk" data-a="mov" data-v="s">Ligar as animações</button>, desligadas neste computador.':''}</p>`}
+function pinta(){const p=L.q&&PES.find(x=>x[0]==L.q),outra=!p&&(L.q===0||!PES.length),dm=document.documentElement.dataset.mov,mv=matchMedia('(prefers-reduced-motion:reduce)').matches&&!dm,h=new Date().getHours(),sau=h<12?'Bom dia':h<18?'Boa tarde':'Boa noite';
+ const erro=L.er?' aria-invalid="true"':'',dis=L.oc?' disabled':'';
+ const senha=`<label for="psen">Senha</label><div class="zz-pcx${L.er?' er':''}"><input id="psen" type="${L.ver?'text':'password'}" autocomplete="current-password" autocapitalize="off" spellcheck="false" aria-describedby="pmsg"${erro}${dis}><button type="button" class="zz-pol" data-a="polho" aria-label="${L.ver?'Esconder a senha':'Mostrar a senha'}" aria-pressed="${L.ver}">${OLHO(L.ver)}</button></div><p id="pmsg" role="alert">${esc(L.er)}</p>
+ <button class="b go zz-pen2"${dis}><span>${L.oc?'Entrando...':'Entrar'}</span>${ic('dir')}</button><button type="button" class="lk" data-a="pajuda" aria-expanded="${L.aj}">Esqueci a senha</button>${L.aj?'<p class="zz-paj">Fale com a direção da loja. A senha nova é criada no painel do sistema.</p>':''}`;
+ pq('.zz-pf').innerHTML=(p?`<button type="button" class="zz-pvo" data-a="pvolta">${ic('volta')}<span>Trocar pessoa</span></button><div class="zz-pqm">${ava(p[0],'x')}<div><h1 id="ptt">${sau}, ${esc(p[0])}</h1><p>${esc(p[1])}, ${p[2]=='g'?'Gestão':'Balcão'}</p></div></div><form class="zz-pfo" novalidate>${senha}</form>`
+ :outra?`${PES.length?`<button type="button" class="zz-pvo" data-a="pvolta">${ic('volta')}<span>Voltar</span></button>`:''}<h1 id="ptt">${sau}</h1><p class="zz-psu">Entre com seu email e senha.</p><form class="zz-pfo" novalidate><label for="pema">Email</label><div class="zz-pcx"><input id="pema" type="email" autocomplete="username" autocapitalize="off" spellcheck="false" value="${esc(L.email||'')}"${dis}></div>${senha}</form>`
+ :`<h1 id="ptt">Quem está entrando?</h1><p class="zz-psu">Escolha seu nome.</p><div class="zz-pli">${PES.map(x=>`<button type="button" data-a="pessoaL" data-v="${esc(x[0])}">${ava(x[0])}<span><b>${esc(x[0])}</b><small>${esc(x[1])}</small></span>${ic('dir')}</button>`).join('')}</div><button type="button" class="lk" data-a="poutra">Entrar com outra conta</button>`)
+ +(mv?'<p class="zz-pde"><button type="button" class="lk" data-a="mov" data-v="s">Ligar as animações</button>, desligadas neste computador.</p>':'')}
+
 const an=(e,k,o)=>e&&!calmo.matches?e.animate(k,{easing:SAI,fill:'both',...o}):null, sobe=(l,at=0,ps=45)=>[...l].forEach((e,i)=>an(e,[{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:480,delay:at+i*ps}));
 const itens=()=>[...pq('.zz-pf').children].flatMap(e=>e.matches('.zz-pli,.zz-pfo')?[...e.children]:[e]);
 // a marca é construída: linhas de projeto, barras que sobem e o telhado que pousa
@@ -2873,11 +2876,10 @@ function ergue(){pq('.zz-plt').querySelectorAll('path').forEach((e,i)=>an(e,[{st
  pq('.zz-pca').querySelectorAll('.zz-br').forEach((e,i)=>an(e,[{transform:'scaleY(0)'},{transform:'none'}],{duration:720,delay:380+i*85,easing:'cubic-bezier(.2,.9,.2,1)'}));
  an(pq('.zz-tl'),[{opacity:0,transform:'translateY(-46px)'},{opacity:1,transform:'translateY(5px)',offset:.72},{opacity:1,transform:'none'}],{duration:640,delay:820,easing:'cubic-bezier(.3,.7,.3,1)'});
  an(pq('.zz-pve'),[{opacity:0},{opacity:.55}],{duration:520,delay:1220});an(pq('.zz-pno'),[{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:520,delay:1080});sobe(itens(),420)}
-const foca=()=>setTimeout(()=>{if(innerWidth>=960||L.toque)pq('#psen')?.focus({preventScroll:true})},30);
+const foca=()=>setTimeout(()=>{if(innerWidth>=960||L.toque)(pq('#pema')||pq('#psen'))?.focus({preventScroll:true})},30);
 const fora=v=>{const d=document.documentElement;v?d.dataset.fora='':delete d.dataset.fora;for(const e of document.body.children)if(e!=PO&&!/^(SCRIPT|SVG)$/i.test(e.tagName))e.inert=v};
 function tranca(q=null){L.vez++;Object.assign(L,{on:true,q,er:'',ver:false,aj:false});fpop();fechar();for(const d of document.querySelectorAll('dialog[open]'))d.close();S.ia=false;poeS('axis-ent');tudo();fora(true);PO.hidden=false;PO.getAnimations({subtree:true}).forEach(a=>a.cancel());pinta();ergue();foca()}
-function entrar(n,ja){const p=PES.find(x=>x[0]==n)||PES[0],tr=L.ult&&L.ult!=p[0];if(tr&&S.v.itens.length){guarda();S.v=vazia()}
- if(L.ult!=p[0]||ja){quemE=p[0];if(p[2]=='b')ub=p[0];if(p[2]!=S.m||tr)A.modo(p[2])}L.ult=p[0];L.on=false;L.n=0;poeS('axis-ent',p[0]);fora(false);tudo();if(ja){PO.hidden=true;return}sai2(p[0])}
+function entrar(ja){PES=lePes();L.on=false;L.oc=false;L.er='';fora(false);if(ja){PO.hidden=true;return}sai2()}
 // a saída leva a marca até o lugar dela no menu, e o painel escuro encolhe até virar o próprio menu
 function sai2(n){const vez=L.vez,fim=()=>{if(vez!=L.vez)return;PO.getAnimations({subtree:true}).forEach(a=>a.cancel());PO.hidden=true;PO.classList.remove('indo');const h=$('#main h1');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}};
  if(calmo.matches||document.hidden)return fim();PO.classList.add('indo');
@@ -2891,11 +2893,11 @@ function sai2(n){const vez=L.vez,fim=()=>{if(vez!=L.vez)return;PO.getAnimations(
  an($('.topo'),[{opacity:0,transform:'translateY(-10px)'},{opacity:1,transform:'none'}],{duration:420,delay:160,fill:'backwards'});
  [...$('#main').children].forEach((e,i)=>an(e,[{opacity:0,transform:'translateY(26px)'},{opacity:1,transform:'none'}],{duration:620,delay:130+Math.min(i,6)*65,fill:'backwards'}));
  setTimeout(fim,880)}
-function pconf(){const c=pq('#psen');if(espera())return;if(c.value===SENHA){L.er='';return entrar(L.q)}
- L.n++;if(L.n>=5){L.n=0;L.ate=Date.now()+30000;L.er='';clearInterval(L.rel);L.rel=setInterval(()=>{if(!L.on||!espera())clearInterval(L.rel);if(L.on&&L.q){if(espera())pq('#pmsg').textContent=`Muitas tentativas. Tente de novo em ${espera()} s.`;else{pinta();foca()}}},500)}
- else L.er=!c.value?'Digite a senha.':L.n>=3?`Senha incorreta. Mais ${5-L.n} ${5-L.n==1?'tentativa':'tentativas'} antes de uma pausa de 30 segundos.`:'Senha incorreta. Tente de novo.';
- if(!c.value&&L.n)L.n--;pinta();an(pq('.zz-pcx'),[0,-7,6,-4,2,0].map(x=>({transform:`translateX(${x}px)`})),{duration:340,easing:'linear'});L.toque=1;foca()}
+async function pconf(){if(L.oc)return;const s=pq('#psen').value,em=pq('#pema'),p=PES.find(x=>x[0]==L.q);L.email=em?em.value.trim():p?p[3]:'';
+ L.er=!L.email?'Digite o email.':!s?'Digite a senha.':'';if(!L.er){L.oc=true;pinta();try{await AX.entrar(L.email,s);return}catch(x){L.er=x.message}L.oc=false}
+ pinta();an(pq('.zz-pcx'),[0,-7,6,-4,2,0].map(x=>({transform:`translateX(${x}px)`})),{duration:340,easing:'linear'});L.toque=1;foca()}
 Object.assign(A,{pessoaL(v,e){const a=e.querySelector('.av').getBoundingClientRect();L.q=v;L.er='';L.ver=L.aj=false;L.toque=1;pinta();const g=pq('.zz-pqm .av'),b=g.getBoundingClientRect();an(g,[{transform:`translate(${a.left-b.left}px,${a.top-b.top}px) scale(${a.width/b.width})`},{transform:'none'}],{duration:460,easing:'cubic-bezier(.3,.9,.2,1)'});sobe([pq('.zz-pvo'),pq('.zz-pqm>div'),...pq('.zz-pfo').children,pq('.zz-pde')].filter(Boolean),60,35);foca();return 1},
+ poutra(){L.q=0;L.er='';pinta();foca();return 1},
  pvolta(){L.q=null;L.er='';pinta();itens().forEach((e,i)=>an(e,[{opacity:0,transform:'translateX(-14px)'},{opacity:1,transform:'none'}],{duration:340,delay:i*22}));pq('.zz-pli button')?.focus({preventScroll:true});return 1},
  polho(){const c=pq('#psen'),v=c.value;L.ver=!L.ver;pinta();const n=pq('#psen');n.value=v;n.focus();return 1}, pajuda(){const v=pq('#psen').value;L.aj=!L.aj;pinta();pq('#psen').value=v;an(pq('.zz-paj'),[{opacity:0,transform:'translateY(-6px)'},{opacity:1,transform:'none'}],{duration:260});pq('.zz-pfo .lk').focus();return 1},
  bloq(){tranca(quemE);return 1}, sai(){tranca();return 1}});
@@ -2906,7 +2908,7 @@ addEventListener('keydown',e=>{if(!L.on)return;e.stopImmediatePropagation();if(/
  const b=[...PO.querySelectorAll('.zz-pli button')],i=b.indexOf(document.activeElement);if(b.length&&/^Arrow(Up|Down)$/.test(e.key)){e.preventDefault();b[(i+(e.key=='ArrowDown'?1:i<0?0:-1)+b.length)%b.length].focus()}if(e.key=='Escape'&&L.q)A.pvolta()},true);
 const chegou=()=>{const s=leS('axis-ent');PES.some(x=>x[0]==s)?entrar(s,1):tranca()};
 return{tranca,entrar,L,chegou}})(), tranca=LOGIN.tranca;
-document.getElementById("portao").hidden=true;
+
 {
 /* ========== ligação com o banco ==========
    Este trecho é inserido por montar.ps1 dentro do script do protótipo: enxerga as mesmas variáveis.
@@ -3268,22 +3270,25 @@ A.axacesso = async () => {
 
 // ---------- entrada e menu da pessoa ----------
 function telaEntrada(msg = '') {
-  let e = document.getElementById('axent');
-  if (!e) { e = document.createElement('div'); e.id = 'axent'; document.body.append(e); }
-  for (const c of document.body.children) if (c !== e && c.tagName !== 'SCRIPT') c.inert = true;
-  e.innerHTML = `<form novalidate><h1>Axis Manager</h1><label>Email<input class="c" name="email" type="email" autocomplete="username" required></label>
-    <label>Senha<input class="c" name="senha" type="password" autocomplete="current-password" required></label><p class="axerro" role="alert">${esc(msg)}</p><button class="b go" type="submit">Entrar</button></form>`;
-  e.addEventListener('keydown', k => k.stopPropagation());
-  e.querySelector('form').addEventListener('submit', async ev => {
-    ev.preventDefault(); ev.stopPropagation();
-    const f = ev.target.elements, b = ev.target.querySelector('button'), er = ev.target.querySelector('.axerro');
-    b.disabled = true; er.textContent = 'Entrando...';
-    try { await API.entrar(f.email.value.trim(), f.senha.value); await comeca(); }
-    catch (x) { er.textContent = x.message; b.disabled = false; }
-  });
-  e.querySelector('input').focus();
+  LOGIN.L.oc = false;
+  LOGIN.tranca();
+  const m = document.getElementById('pmsg');
+  if (m && msg) m.textContent = msg;
 }
-
+// guarda neste aparelho o nome de quem já entrou, para a pessoa só escolher e digitar a senha
+function lembra(email) {
+  try {
+    const l = (JSON.parse(localStorage.getItem('axis-quem')) || []).filter(x => x[3] !== email);
+    l.unshift([EU.nome, AX.papel(), chefe() || EU.papel === 'estoque' ? 'g' : 'b', email]);
+    localStorage.setItem('axis-quem', JSON.stringify(l.slice(0, 6)));
+  } catch { }
+}
+AX.entrar = async (email, senha) => {
+  await API.entrar(email, senha);
+  try { await comeca(); } catch (e) { await API.sair(); throw e; }
+  lembra(email);
+  LOGIN.entrar();
+};
 async function comeca() {
   const d = await API.rpc('carregar', {});
   vaziaSeg();
@@ -3292,7 +3297,6 @@ async function comeca() {
   S.tela = EU.papel === 'dono' || EU.papel === 'gerente' ? 'painel' : EU.papel === 'estoque' ? 'estoque' : 'venda';
   H = []; hu = null; RC = [];
   for (const c of document.body.children) c.inert = false;
-  document.getElementById('axent')?.remove();
   document.documentElement.dataset.ok = '1';
   tudo();
 }
@@ -3341,12 +3345,11 @@ for (const r of Object.values(RL)) {
 }
 
 // a tela atualiza sozinha quando a pessoa volta para a aba (outro aparelho pode ter vendido)
-document.addEventListener('visibilitychange', () => { if (!document.hidden && DADOS && !ocupado && !document.querySelector('dialog[open]') && !document.getElementById('axent')) recarregar().catch(() => { }); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden && DADOS && !ocupado && !document.querySelector('dialog[open]') && !LOGIN.L.on) recarregar().catch(() => { }); });
 
 AX.iniciar = () => {
   if (!API.temSessao()) return telaEntrada();
-  telaEntrada('Carregando...');
-  comeca().catch(e => { API.sair().then(() => telaEntrada(e.message)); });
+  comeca().then(() => LOGIN.entrar(true)).catch(e => { API.sair().then(() => telaEntrada(e.message)); });
 };
 AX.estado = () => ({ EU, DADOS, S, P, ocupado });
 // acesso para os testes locais, só em localhost
