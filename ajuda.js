@@ -476,7 +476,9 @@ senha|A senha é só sua. Não empreste: tudo o que for feito fica no seu nome.
 impresso|Mostra se este papel já foi impresso.
 escurece as|A hora em que a tela fica escura.
 clareia as|A hora em que a tela volta a ficar clara.
-mostrar mais|A lista mostra só o começo, para abrir rápido. Toque aqui para ver os próximos.|É como virar a página de um caderno. Para achar logo, digite o nome na busca.`;
+mostrar mais|A lista mostra só o começo, para abrir rápido. Toque aqui para ver os próximos.|É como virar a página de um caderno. Para achar logo, digite o nome na busca.
+atualizar agora|O sistema ganhou uma versão nova. Toque aqui para usar. Se algo não foi salvo, eu aviso antes.|É como trocar a tabela de preços velha pela nova.
+lembrar mais tarde|Esconde o aviso por 15 minutos. Depois ele volta.`;
 // ---------- cadastros e documentos: código | explicação | exemplo ----------
 const MODS=String.raw`pes|Mostra todas as pessoas cadastradas em um lugar só: clientes, fornecedores e funcionários.|É como a agenda de telefones da loja.
 for|Guarda os dados de quem vende mercadoria para a loja.|O depósito de cimento, a fábrica de tintas.
@@ -798,6 +800,7 @@ tamanho da letra|Aumente se estiver difícil de ler. Diminua para caber mais coi
 letra dos textos|O desenho das letras das palavras.
 letra dos numeros|O desenho dos números. Pode ser diferente das palavras, para o preço chamar mais atenção.
 grossura da letra|Letra mais grossa é mais fácil de ler de longe.
+contraste da letra|A diferença entre a letra mais grossa e a mais fina. No menor, todas ficam parecidas. No maior, os títulos ficam bem fortes e o resto bem fino.|É como falar tudo no mesmo tom, ou gritar o título e cochichar o detalhe.
 espaco entre as letras|Separe um pouco se as letras parecem grudadas.
 estilo dos icones|Ícones são os desenhos dos botões. Escolha se eles são só riscados, cheios ou coloridos.
 grossura do traco|Deixa o risco dos desenhos mais fino ou mais grosso.
