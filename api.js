@@ -16,7 +16,7 @@ window.AXIS_API ??= (() => {
         headers: { apikey: chave, 'Content-Type': 'application/json', ...(token ? { Authorization: 'Bearer ' + token } : {}) },
         body: JSON.stringify(corpo ?? {})
       });
-    } catch { throw new Error('Sem conexão com o servidor. Nada foi gravado; confira a internet e tente de novo.'); }
+    } catch { throw Object.assign(new Error('Sem conexão com o servidor. Confira a internet e tente de novo.'), { rede: true }); }
     const t = await r.text();
     let j = null;
     try { j = t ? JSON.parse(t) : null; } catch { }
@@ -27,13 +27,28 @@ window.AXIS_API ??= (() => {
     }
     return j;
   }
+  // uma renovação por vez: dois pedidos juntos gastariam o mesmo código de renovação.
+  // só uma recusa de verdade encerra a sessão; servidor ocupado ou fora do ar, não
+  let renovando = null;
+  const renova = () => renovando ??= pede('/auth/v1/token?grant_type=refresh_token', { refresh_token: sessao.refresh_token })
+    .then(guarda, e => {
+      if (![400, 401, 403].includes(e.status)) throw e;
+      guarda(null);
+      throw new Error('Sua sessão terminou. Entre de novo.');
+    }).finally(() => { renovando = null; });
   async function token() {
     if (!sessao) throw new Error('Sua sessão terminou. Entre de novo.');
-    if (Date.now() > sessao.vence) {
-      try { guarda(await pede('/auth/v1/token?grant_type=refresh_token', { refresh_token: sessao.refresh_token })); }
-      catch (e) { if (e.status) guarda(null); throw e; }
-    }
+    if (Date.now() > sessao.vence) await renova();
     return sessao.access_token;
+  }
+  // 401 é recusado antes de executar: dá para renovar e repetir uma vez sem gravar em dobro
+  async function comSessao(caminho, corpo) {
+    try { return await pede(caminho, corpo, await token()); }
+    catch (e) {
+      if (e.status !== 401 || !sessao) throw e;
+      await renova();
+      return pede(caminho, corpo, await token());
+    }
   }
   return {
     temSessao: () => !!sessao,
@@ -45,8 +60,8 @@ window.AXIS_API ??= (() => {
       try { await pede('/auth/v1/logout?scope=local', {}, await token()); } catch { }
       guarda(null);
     },
-    rpc: async (nome, args) => pede('/rest/v1/rpc/' + nome, args, await token()),
-    funcao: async (nome, corpo) => pede('/functions/v1/' + nome, corpo, await token()),
+    rpc: (nome, args) => comSessao('/rest/v1/rpc/' + nome, args),
+    funcao: (nome, corpo) => comSessao('/functions/v1/' + nome, corpo),
     // resposta crua, para ler aos poucos (assistente)
     resposta: async (nome, corpo, signal) => fetch(url + '/functions/v1/' + nome, {
       method: 'POST', signal,
