@@ -828,7 +828,7 @@ Por que assim?|Mostra de onde vieram os números desta resposta.
 Está errada|Anota que esta resposta está errada e por quê.
 logo da loja|O desenho da marca da sua loja, que fica no alto da tela para toda a equipe.|É como a placa na frente da loja.
 ficou boa|Veja como a logo vai aparecer no tema claro e no escuro, antes de usar.
-icones do menu|Os desenhos do menu podem ser de vidro colorido ou simples.|Com cor, fica mais fácil achar cada área.
+icones do menu|Os desenhos do menu podem ser em traço simples ou em fita 3D colorida.|O traço é o de fábrica. Na fita 3D, cada área tem a sua cor.
 efeito de vidro|Deixa o menu e as janelas parecendo vidro, com o fundo desfocado.|Computador antigo e lento? Escolha "Sem vidro".`;
 // ---------- botões: ação ou ação:valor | explicação | exemplo ----------
 const BOTOES=String.raw`ir|Abre esta parte do sistema.

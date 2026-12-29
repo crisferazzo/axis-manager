@@ -7,6 +7,9 @@ const vel=()=>parseFloat(getComputedStyle(R).getPropertyValue('--ve'))||1, cx=e=
 // de onde saiu o último toque: é dali que a janela nasce
 let toque=null,quando=0;const marca=e=>{const b=e.target.closest?.('button,[data-a],a,summary');if(b&&!b.closest('#portao')){toque=b;quando=performance.now()}};
 D.addEventListener('pointerdown',marca,true);D.addEventListener('keydown',e=>{if(e.key=='Enter'||e.key==' ')marca(e)},true);
+// o gesto do ícone: uma vez, só no item sob o ponteiro; no toque, no item tocado. Nunca recomeça no meio
+const gesto=e=>{if(e.type=='pointerover'&&e.pointerType=='touch')return;const b=e.target.closest?.('.ml>button:not(.aj),.avo button');if(!b||b.classList.contains('mexe')||b.contains(e.relatedTarget)||!b.querySelector('.k1,.kd')||calmo())return;b.classList.add('mexe');setTimeout(()=>b.classList.remove('mexe'),950*vel())};
+D.addEventListener('pointerover',gesto,{passive:true});D.addEventListener('pointerdown',e=>{if(e.pointerType=='touch')gesto(e)},{passive:true});
 const origem=()=>performance.now()-quando<900?toque:null;
 function forma(a,b,ra,rb,ms,fim){D.getElementById('molde')?.remove();const n=D.createElement('div'),q=(r,c,o)=>({left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',borderRadius:c,opacity:o});
  n.id='molde';n.setAttribute('aria-hidden','true');n.popover='manual';(D.querySelector('dialog[open]')||D.body).append(n);try{n.showPopover()}catch{n.remove();return fim?.()}
