@@ -479,7 +479,9 @@ escurece as|A hora em que a tela fica escura.
 clareia as|A hora em que a tela volta a ficar clara.
 mostrar mais|A lista mostra só o começo, para abrir rápido. Toque aqui para ver os próximos.|É como virar a página de um caderno. Para achar logo, digite o nome na busca.
 atualizar agora|O sistema ganhou uma versão nova. Toque aqui para usar. Se algo não foi salvo, eu aviso antes.|É como trocar a tabela de preços velha pela nova.
-lembrar mais tarde|Esconde o aviso por 15 minutos. Depois ele volta.`;
+lembrar mais tarde|Esconde o aviso por 15 minutos. Depois ele volta.
+origem da conta|Separa as contas pelo que elas são: venda, aluguel de máquinas, devolução ou de fornecedor.|Escolha Aluguel de máquinas para ver só o que falta receber de betoneiras, andaimes e outros alugados.
+com data futura|Contas já lançadas com a data do documento depois de hoje. Ficam fora do total Em aberto até a data chegar.|Um financiamento com documento de março só entra no total em março.`;
 // ---------- cadastros e documentos: código | explicação | exemplo ----------
 const MODS=String.raw`pes|Mostra todas as pessoas cadastradas em um lugar só: clientes, fornecedores e funcionários.|É como a agenda de telefones da loja.
 for|Guarda os dados de quem vende mercadoria para a loja.|O depósito de cimento, a fábrica de tintas.
@@ -856,6 +858,7 @@ kfic|Abre a ficha completa deste cadastro.
 vpara|Começa uma venda nova já com este cliente.
 perg|Faz esta pergunta ao assistente. A resposta aparece aqui mesmo.
 rep|Junta as contas marcadas e divide em novas parcelas.|Devia tudo hoje, e combinou pagar em 3 vezes.
+svenc|Põe no campo só o que já passou da data, com os juros.|Deve três parcelas e uma atrasou: entra só a atrasada.
 tudo|Põe no campo o valor total da dívida, sem precisar digitar.
 receber|Grava o pagamento do cliente. A dívida diminui e o dinheiro entra no caixa.
 avu:s|Anota o dinheiro que você tirou da gaveta.|Levou R$ 500,00 para o cofre.

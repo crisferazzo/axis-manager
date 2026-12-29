@@ -1,5 +1,5 @@
 // Guarda só a tela do Axis Manager, para abrir sem internet. Nenhum dado da loja nem resposta da IA fica guardado aqui.
-const V='axis-1.4.4',L=['./','config.js','api.js','ajuda.js','aparencia.js','app/vidro.css','app/vidro.js','app/entrada.js','app/logo.js','app/icones.js','app/manifest.webmanifest','app/icone-192.png','app/icone-512.png','app/icone-180.png','app/favicon.svg','app/favicon.png'];
+const V='axis-1.5.0',L=['./','config.js','api.js','ajuda.js','aparencia.js','app/vidro.css','app/vidro.js','app/entrada.js','app/logo.js','app/icones.js','app/manifest.webmanifest','app/icone-192.png','app/icone-512.png','app/icone-180.png','app/favicon.svg','app/favicon.png'];
 addEventListener('install',e=>{skipWaiting();e.waitUntil(caches.open(V).then(c=>c.addAll(L)))});
 addEventListener('activate',e=>e.waitUntil(caches.keys().then(l=>Promise.all(l.filter(k=>k.startsWith('axis-')&&k!=V).map(k=>caches.delete(k)))).then(()=>clients.claim())));
 addEventListener('fetch',e=>{const u=new URL(e.request.url),tela=e.request.mode=='navigate',raiz=new URL('./',registration.scope).pathname;if(e.request.method!='GET'||u.origin!=location.origin||!(tela&&u.pathname==raiz||u.pathname.startsWith(raiz+'app/')||/\/(config|api|ajuda|aparencia)\.js$/.test(u.pathname)))return;
