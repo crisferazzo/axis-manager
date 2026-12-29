@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-4y1ZfmoMmR3fu28J8BFzx6fQWAi93obEKJ3eEGI+YPg=' 'sha256-98ABKvSogT37hkb0HA3mCr4HM03iWX0uiuleH80eL0I=' 'sha256-RvG94W/XhMCQBKW4FVnq0DeXVx9OuEtjD6+hahYBJBg='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' https://qjqajyuvothgreuwipcz.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-4y1ZfmoMmR3fu28J8BFzx6fQWAi93obEKJ3eEGI+YPg=' 'sha256-98ABKvSogT37hkb0HA3mCr4HM03iWX0uiuleH80eL0I=' 'sha256-WXwP7mfUlgJMiCSkjmTMPS+M/XkWnqIVCGeaoohbccc='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' https://qjqajyuvothgreuwipcz.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <title>Axis Manager</title>
@@ -2798,7 +2798,30 @@ demo = m => { m.h = '<p>O assistente está desligado.</p>'; };
 gastoDemo = () => { };
 // o que o modelo manda como argumento passa pela mesma limpeza do resto
 const executaProto = executa;
-executa = (n, a) => executaProto(n, JSON.parse(JSON.stringify(a ?? {}).replace(/[<>]/g, c => c === '<' ? '\u2039' : '\u203a')));
+// Consulta que já responde a pergunta: o modelo só entende o pedido; o sistema mostra a tabela
+// na tela e não devolve nenhum dado a ele.
+executa = (n, a) => {
+  const r = executaProto(n, JSON.parse(JSON.stringify(a ?? {}).replace(/[<>]/g, c => c === '<' ? '\u2039' : '\u203a')));
+  if ((n === 'consultar' || n === 'relatorio') && a?.direto !== false && r && !r.erro && r.tabela)
+    return { direto: true, tabela: r.tabela, aviso: 'Mostrado à pessoa. Os dados não foram enviados a você.' };
+  return r;
+};
+const DIRETO = { type: 'boolean', description: 'true (o normal): a tabela ou o total já responde, o sistema mostra à pessoa e você não recebe os dados. false só quando a pessoa pedir explicação, análise ou recomendação que você precise escrever.' };
+for (const f of FER) if (/^(consultar|relatorio)$/.test(f.function.name)) f.function.parameters.properties.direto = DIRETO;
+const COMO_RESPONDER = 'Perguntas de quantidade, total, saldo, lista ou relatório: chame consultar ou relatorio uma única vez, com direto=true. Não chame descrever para as listas abaixo, os campos já estão aqui.';
+const camposDe = () => ['clientes', 'produtos', 'vendas', 'parcelas_receber', 'contas_pagar'].map(k => { const e = ent(k); return e ? k + ': ' + e.fs.map(f => f.k).join(', ') : ''; }).filter(Boolean).join('\n');
+// se tudo o que foi pedido era direto, a resposta é montada aqui, sem nova chamada ao Google
+const soDireto = ms => {
+  let i = ms.length;
+  while (i > 0 && ms[i - 1].role === 'tool') i--;
+  const l = ms.slice(i).map(x => { try { return JSON.parse(x.content); } catch { return {}; } });
+  return l.length && l.every(r => r.direto) ? l.map(r => r.tabela) : null;
+};
+const pronta = tabelas => {
+  const o = [{ choices: [{ delta: { role: 'assistant', content: 'Direto do sistema:\n' + tabelas.map(t => '[[tabela:' + t + ']]').join('\n') } }] },
+    { choices: [], usage: { prompt_tokens: 0, completion_tokens: 0, total_tokens: 0 } }];
+  return new Response(o.map(x => 'data: ' + JSON.stringify(x) + '\n\n').join(''), { status: 200 });
+};
 
 const falaIA = (ok, j) => ({ ok, status: ok ? 200 : 400, json: async () => j });
 let iaDono = false, iaPedida = false;
@@ -2814,7 +2837,9 @@ AX.ia = async (caminho, op = {}) => {
     }
     if (caminho === '/ia/ajuste') return falaIA(true, await window.AXIS_API.funcao('ia', { acao: 'ajuste', ...JSON.parse(op.body) }));
     const p = JSON.parse(op.body), ms = JSON.parse(p.mensagens);
-    if (ms[0]?.role === 'system') ms[0].content += '\n' + SO_CONSULTA;
+    const prontas = soDireto(ms);
+    if (prontas) return pronta(prontas);
+    if (ms[0]?.role === 'system') ms[0].content += '\n' + SO_CONSULTA + '\n' + COMO_RESPONDER + '\n' + camposDe();
     return window.AXIS_API.resposta('ia', { ...p, acao: 'conversa', mensagens: JSON.stringify(ms) }, op.signal);
   } catch (e) { if (op.signal?.aborted) throw e; return falaIA(false, { erro: e.message }); }
 };
