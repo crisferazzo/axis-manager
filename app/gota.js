@@ -3,7 +3,7 @@
    index.html chama liga() uma vez, com as funções e os dados de que isto precisa. */
 window.AXIS_GOTA = (() => {
 'use strict';
-const { $, $$, LEVE, calmo, lente, sobe, GOTA, poeGota, JAN, poeJan, LAM, FITA3D, Axia, GRAV, LUZ, AR, Campo } = window.AXIS_FORMAS;
+const { $, $$, LEVE, calmo, lente, sobe, GOTA, poeGota, JAN, poeJan, LAM, FITA3D, Axia, GRAV, LUZ, AR, Campo, MARE } = window.AXIS_FORMAS;
 delete window.AXIS_FORMAS;
 let X, A, I, ic, esc, tl0 = '';
 const R = document.documentElement, largo = matchMedia('(min-width:960px)'), desk = () => largo.matches, MOLA = 'cubic-bezier(.2,.85,.2,1)';
@@ -271,7 +271,7 @@ const COTA = {
   },
   poe() {
     const a = AXV.a, c = this.c; if (c) { iab.dataset.dica = this.texto(); iab.setAttribute('aria-label', (pensa() ? 'A Axia está respondendo. ' : 'Falar com a Axia. ') + this.texto()); } if (a?.ok) { a.cota = !!c; a.uso = this.p; a.acorda(); }
-    const n = $('.ctn'); if (n) { n.hidden = !this.fim; const s = this.d?.pedido, h = this.fim ? `<span>${this.texto()}</span>${s === 'p' ? '<small>Pedido enviado à gerência.</small>' : s === 'r' ? '<small>A gerência não liberou mais hoje.</small>' : '<button type="button" data-a="cotapede">Pedir mais por hoje</button>'}` : ''; if (n._h !== h) { n._h = h; n.innerHTML = h; } }
+    const n = $('.ctfila'); if (n) { n.hidden = !this.fim; const s = this.d?.pedido, h = this.fim ? `<span>${this.texto()}</span>${s === 'p' ? '<small>Pedido enviado à gerência.</small>' : s === 'r' ? '<small>A gerência não liberou mais hoje.</small>' : '<button type="button" data-a="cotapede">Pedir mais por hoje</button>'}` : ''; if (n._h !== h) { n._h = h; n.innerHTML = h; } }
   },
   // para antes de chamar o modelo; quem decide de verdade é o servidor
   barra() { return this.fim ? this.texto() : ''; },
@@ -326,8 +326,15 @@ const poeChat = c0 => () => {
   if (ag && !foiAg) { CP?.envia(() => AXV.a?.ok && AXV.a.pulso()); LEVE.olha(900); } if (!ag && foiAg) { COTA.le(); if (aberta()) { AXV.fala(); CP?.fala(); } else CP?.calma(); } foiAg = ag; if (!aberta() && !ag && CP?.vivo) CP.calma(); return r;
 };
 const ligaAxia = () => {
-  $('.cxp').insertAdjacentHTML('afterbegin', '<span class="axl" aria-hidden="true"></span>'); $('.cxw').insertAdjacentHTML('afterbegin', '<i class="iag" aria-hidden="true"></i>'); CP = new Campo($('.cxp'), 'reflexo'); $('#fia').insertAdjacentHTML('afterbegin', '<div class="ctn" role="status" hidden></div>'); X.AX.semCota = () => COTA.barra();
+  $('.cxp').insertAdjacentHTML('afterbegin', '<span class="axl" aria-hidden="true"></span>'); $('.cxw').insertAdjacentHTML('afterbegin', '<i class="iag" aria-hidden="true"></i>'); CP = new Campo($('.cxp'), 'reflexo'); $('#fia').insertAdjacentHTML('afterbegin', '<div class="ctfila" role="status" hidden></div>'); X.AX.semCota = () => COTA.barra();
   setInterval(() => document.visibilityState === 'visible' && (X.chefe() && COTA.d || COTA.fim) && COTA.le(), 60000);
+  // a primeira conversa aberta era a mais lenta: o navegador montava os vidros e a forma esticada pela primeira vez, no meio do voo. Agora isso acontece antes, no tempo livre e sem aparecer
+  const aqueceIA = () => (window.requestIdleCallback || setTimeout)(() => {
+    if (LEVE.on || calmo.matches) return; if (!temIA() || !X.eu() || X.ocupado() || janela() || aberta() || document.visibilityState !== 'visible') return void setTimeout(aqueceIA, 3000);
+    GRAV.ensaia(AXV.a); const sg = $('#sug'), vz = !sg.childElementCount, hd = sg.hidden; if (vz) { sg.innerHTML = '<button type="button" tabindex="-1">Pergunta</button>'.repeat(3); sg.hidden = false; } ia.classList.add('aq'); ia.inert = true;
+    try { ia.showPopover(); } catch { } let n = 0; const sai = () => { if (++n < 4 && !aberta()) return requestAnimationFrame(sai); ia.inert = false; if (vz && !aberta()) { sg.replaceChildren(); sg.hidden = hd; } if (!aberta()) try { ia.hidePopover(); } catch { } ia.classList.remove('aq'); }; requestAnimationFrame(sai);
+  });
+  setTimeout(aqueceIA, 1200);
   const w = document.createElement('div'); w.className = 'iaw'; w.setAttribute('aria-hidden', 'true'); w.innerHTML = JAN; ia.prepend(w); poeJan(w);
   perg.addEventListener('input', () => { CP.letra(); AXV.ouve(); }); addEventListener('keydown', e => { tabK = e.key === 'Tab'; }, true); addEventListener('pointerdown', () => { tabK = false; }, true);
   iab.addEventListener('pointerenter', e => { pertoA(true); if (AXV.a?.ok) AXV.a.pulso(); if (e.pointerType === 'mouse') ARX.toque(); }); iab.addEventListener('focus', () => porTab() && pertoA(true)); iab.addEventListener('blur', () => pertoA(iab.matches(':hover')));
@@ -354,7 +361,7 @@ const alto1 = () => {
 };
 return {
   liga(x) {
-    X = x; ({ A, I, ic, esc } = x); LEVE.comeca(); monta(); poeAcoes(); ouve(); teclado(); contaRpc(); ligaAxia(); entrada();
+    X = x; ({ A, I, ic, esc } = x); LEVE.comeca(); X.AX.mare = { ...MARE, vidro: p => { $('.nvv', p).innerHTML = LAM; const l = $('.nvv', p), f = () => p.offsetWidth && lente(l, l.offsetWidth, l.offsetHeight, parseFloat(getComputedStyle(l).borderTopLeftRadius) || 29, 22, 40); f(); new ResizeObserver(f).observe(l); } }; monta(); poeAcoes(); ouve(); teclado(); contaRpc(); ligaAxia(); entrada();
     x.troca.painel(painel); x.troca.graf(graf); x.troca.pop(poePop); x.troca.chat(poeChat); x.troca.pendencias(f => () => [...COTA.pedidos.map(c => ['ia', `${c.n} pediu mais uso da Axia`, `às ${c.pediu}, só para hoje`, 'cotap', '']), ...f()]);
     x.troca.depois(d0 => () => { d0(); if (!X.eu() || naPorta() && !$('#portao').classList.contains('indo')) return; R.dataset.tela = X.S().tela; alto1(); LGV.poe(); avisoNovo(); if (temIA() && COTA.quem !== X.eu()) COTA.le(); });
     if (location.hostname === 'localhost') window.AXIS_G = { PN, LGV, AXV, ARX, COTA, LEVE, GRAV, CP: () => CP, mostra, solta, decide, acoes, QK: () => QK };

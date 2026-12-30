@@ -156,7 +156,7 @@ html[data-leve]{--vf:light-dark(#fffffff5,#1c1927f5)}html[data-leve] :is(*,::bef
 /* a cor da fita no vidro: tamanho e lugar fixos na tela, para não esticar nem mudar de forma quando a gota desce, e bem fraca */
 .topo .folhav::before,.iaw .vdt::before{background:url(fitas.webp) -5vw -320px/110vw 980px no-repeat!important;opacity:.028!important}:root[data-esc] :is(.topo .folhav,.iaw .vdt)::before{opacity:.045!important}
 /* cota do dia */
-.ctn{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 18px;padding:12px 20px;border-radius:22px;background:var(--vf);-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);box-shadow:var(--vborda)}.ctn[hidden]{display:none}.ctn button{min-height:36px;padding:0;border:0;background:none;color:var(--ac);font:inherit;font-weight:560;cursor:pointer}
+.ctfila{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 18px;padding:12px 20px;border-radius:22px;background:var(--vf);-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);box-shadow:var(--vborda)}.ctfila[hidden]{display:none}.ctfila button{min-height:36px;padding:0;border:0;background:none;color:var(--ac);font:inherit;font-weight:560;cursor:pointer}
 .ctp{display:grid;grid-template-columns:minmax(0,1fr) 120px 132px;align-items:center;gap:8px 16px;padding:10px 0;border-top:1px solid var(--linha)}.ctp span{display:grid;line-height:1.35}.ctp small{color:var(--suave)}.ctp small.wa{color:var(--wa)}.ctp label{font-size:calc(13px*var(--tam,1))}@media(max-width:560px){.ctp{grid-template-columns:1fr 1fr}.ctp>span{grid-column:1/-1}}
 
 /* quem escolheu menos vidro em Aparência, ou pediu no aparelho, não recebe lente nem luz que atravessa */
@@ -165,3 +165,7 @@ html[data-leve]{--vf:light-dark(#fffffff5,#1c1927f5)}html[data-leve] :is(*,::bef
 @media(max-width:1440px){:root{--m:clamp(20px,2.4vw,40px)}}
 @media(max-width:959px){:root{--m:14px}}
 @media print{.topo,.jan{display:none!important}}
+/* o recado aparece no alto: embaixo ele cobria o total e os botões de concluir */
+#aviso:not(#ia>#aviso){bottom:auto;top:calc(76px + env(safe-area-inset-top,0px));width:max-content}dialog>#aviso:not(#ia>#aviso){top:9px;max-width:calc(100% - 108px)}
+html[data-tela=venda] .fic.itm{padding-right:96px}@media(max-width:959px){html[data-tela=venda] .fic.itm{padding-right:16px}}
+#ia.aq,#ia.aq::backdrop{opacity:.004!important;pointer-events:none!important;transition:none!important}
