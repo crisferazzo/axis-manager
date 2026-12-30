@@ -2,12 +2,13 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-4y1ZfmoMmR3fu28J8BFzx6fQWAi93obEKJ3eEGI+YPg=' 'sha256-98ABKvSogT37hkb0HA3mCr4HM03iWX0uiuleH80eL0I=' 'sha256-mbqzxVqEq7QTzYgatK0TWkUET0awez6g9MjCu8wze8Q='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' https://qjqajyuvothgreuwipcz.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-4y1ZfmoMmR3fu28J8BFzx6fQWAi93obEKJ3eEGI+YPg=' 'sha256-IOwU6G4bTUFhDiv7dpA6kPXW8jsnwqauNG8bNRz8Xz4=' 'sha256-98ABKvSogT37hkb0HA3mCr4HM03iWX0uiuleH80eL0I=' 'sha256-ERkTSB9ce2w6Bwn69zGoC5VMUE4GndHIV0cW3CuotD4='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' https://qjqajyuvothgreuwipcz.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <title>Axis Manager</title>
 <link rel="icon" href="app/favicon.png" sizes="48x48" type="image/png"><link rel="icon" href="app/favicon.svg" sizes="any" type="image/svg+xml">
 <script>if(top!==self){document.documentElement.innerHTML='';throw new Error('quadro')}</script>
+<script>addEventListener('pagereveal',e=>{const t=e.viewTransition;let o=null;try{o=JSON.parse(sessionStorage.axvira||'null');sessionStorage.removeItem('axvira')}catch{}if(!t)return;if(!o)return t.skipTransition();document.documentElement.dataset.vira='';const n=document.createElement('div');n.id='nvlm';document.documentElement.append(n);window.AXIS_VIRA={t,o,fim:setTimeout(()=>t.skipTransition(),9000)}})</script>
 <style>html:not([data-ok]) body>:not(#portao){display:none!important}</style>
 <meta name="claude:search" content="Protótipo navegável de um sistema de gestão (ERP) para loja de materiais de construção, em português. Tem painel do dono, tela de venda, conta do cliente e assistente de IA com respostas simuladas, nos modos Gestão e Balcão. Todos os dados são fictícios. Visual denso, com barra azul, tabelas e atalhos de teclado.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content"><meta name="theme-color" media="(prefers-color-scheme:light)" content="#eff2f2"><meta name="theme-color" media="(prefers-color-scheme:dark)" content="#0a1113"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Axis Manager">
@@ -441,18 +442,25 @@ dialog{padding-top:env(safe-area-inset-top,0px)}dialog .lin>.go{min-height:52px}
 @media(max-width:360px){.cbv{font-size:calc(34px*var(--tam,1))}.hn{font-size:calc(36px*var(--tam,1))}}/* ---------- entrada ---------- */
 .avexk{display:grid;gap:3px;margin-top:16px;padding:16px 18px;border:1px solid var(--linha);border-radius:calc(12px*var(--can,1))}.avexk .nca{margin:0;container-type:normal}
 /* aviso de versão nova */
-#nova{position:fixed;left:50%;bottom:calc(24px + var(--nvs,0px) + env(safe-area-inset-bottom,0px));transition:bottom calc(.25s*var(--ve,1)) var(--sai);translate:-50% 0;z-index:19;width:max-content;max-width:calc(100vw - 24px);color-scheme:dark}#nova[hidden]{display:none}
-.nvf{display:flex;align-items:center;gap:12px;padding:8px 8px 8px 10px;border-radius:999px;background:#10303a;color:#f2f8f9;box-shadow:0 0 0 1px #ffffff2e,0 18px 40px -12px #06181eb3,0 4px 12px #06181e40}
-.nvf>i{width:38px;height:38px;flex:none;border-radius:50%;display:grid;place-items:center;background:#ffffff1a;color:#7fd6ea}.nvf>i svg{width:20px;height:20px}
-.nvf span{display:grid;line-height:1.3;min-width:0}.nvf b{font-weight:600;font-size:calc(14.5px*var(--tam,1))}.nvf small{color:#b7ccd3;font-size:calc(13px*var(--tam,1))}
-.nvf button{border:0;border-radius:999px;cursor:pointer;flex:none}.nvb{min-height:42px;padding:0 18px;margin-left:6px;background:#fff;color:#10303a;font-weight:620;font-size:calc(14.5px*var(--tam,1))}.nvb:hover{background:#dff1f5}.nvb:disabled{opacity:.75;cursor:progress}
-.nvx{width:38px;height:38px;display:grid;place-items:center;background:none;color:#b7ccd3}.nvx:hover{background:#ffffff1a;color:#fff}.nvx svg{width:17px;height:17px}.nvf button:focus-visible{outline:3px solid #7fd6ea;outline-offset:2px}
-html[data-nova] #aviso:not(dialog #aviso){bottom:calc(40px + var(--nvs,0px) + var(--nvh,58px))}html[data-nova] #main{padding-bottom:104px}
+#nova{position:fixed;left:50%;bottom:calc(24px + var(--nvs,0px) + env(safe-area-inset-bottom,0px));transition:bottom calc(.25s*var(--ve,1)) var(--sai);translate:-50% 0;z-index:19;width:max-content;max-width:calc(100vw - 24px)}#nova[hidden]{display:none}#nova>.arx[hidden]{display:none}
+.nvf{position:relative;display:flex;align-items:center;gap:13px;padding:7px 7px 7px 20px;border-radius:29px;color:var(--tinta)}.nvf>:not(.nvv){position:relative}
+.nvv{position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:0 22px 44px -22px light-dark(#2a1f5073,#000)}.nvv>i{--e:26px}.nvv .vdf{backdrop-filter:blur(11px) saturate(150%)}.nvv .vdt{background:linear-gradient(105deg,light-dark(#ffffffa6,#2a254773),light-dark(#ffffff7a,#1714226b) 46%,light-dark(#ffffff94,#13111b80))}
+.nvm0{width:27px;height:21px;flex:none;background:currentColor;opacity:.92;mask:url(app/axis.svg) center/contain no-repeat}
+.nvt{display:grid;line-height:1.28;min-width:0}.nvf b{font-weight:600;letter-spacing:-.012em;font-size:calc(14.5px*var(--tam,1))}.nvf small{color:light-dark(#3f4a50,#c9c6d6);font-size:calc(13px*var(--tam,1))}
+.nvf button{border:0;border-radius:999px;cursor:pointer;flex:none}.nvb{min-height:44px;padding:0 20px;margin-left:8px;background:linear-gradient(light-dark(#2b2540,#fff),light-dark(#15111f,#e7e1fb));color:light-dark(#fff,#15111f);font-weight:580;font-size:calc(14.5px*var(--tam,1));transition:transform .2s var(--sai)}.nvb:hover{background:light-dark(#2b2540,#fff)}.nvb:active{transform:scale(.97)}.nvb:disabled{cursor:progress}
+.nvx{width:36px;height:44px;margin-left:-6px;display:grid;place-items:center;background:none;color:light-dark(#3f4a50,#c9c6d6)}.nvx:hover{color:var(--tinta)}.nvx svg{width:17px;height:17px}.nvf button:focus-visible{outline:3px solid var(--foco);outline-offset:2px}
+/* onde o navegador não curva a tela, dois aros finos fazem as ondas */
+#nova[data-aro]::before,#nova[data-aro]::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:29px;border:1.5px solid light-dark(#5b3fd680,#cbbfff80);animation:nvaro 3s ease-out infinite;pointer-events:none}#nova[data-aro]::after{animation-delay:1.5s}@keyframes nvaro{0%{opacity:0}12%{opacity:.7}to{opacity:0;inset:-54px;border-radius:83px}}
+.nvveu{position:fixed;z-index:99;border-radius:50%;background:var(--fundo);box-shadow:0 0 0 2px #cbbfff80,0 0 60px 20px #8a6cff59}
+/* da versão velha para a nova: a tela antiga espera por cima, e a onda abre a nova de dentro para fora */
+@view-transition{navigation:auto}
+html[data-vira]::view-transition{background:var(--fundo)}html[data-vira]::view-transition-group(root){animation:nvsegura 1s linear infinite}html[data-vira]::view-transition-old(root),html[data-vira]::view-transition-new(root){animation:none;opacity:1;mix-blend-mode:normal}html[data-vira]::view-transition-new(root){opacity:0;mask:radial-gradient(closest-side,#000 74%,#0000 80%) 0 0/0 0 no-repeat}#nvlm{position:fixed;inset:0;pointer-events:none;view-transition-name:mare}html[data-vira]::view-transition-group(mare){animation:none;z-index:2;backdrop-filter:url(#mare-t)}html[data-vira]::view-transition-new(mare){animation:none;opacity:0}@keyframes nvsegura{to{--nvsg:1}}
+html[data-nova] #main{padding-bottom:104px}
 #novad{width:min(460px,calc(100vw - 28px));height:fit-content;margin:auto;padding:24px;border:0;border-radius:calc(20px*var(--can,1));background:var(--papel);color:var(--tinta);box-shadow:var(--som3)}#novad p{margin:8px 0 0}#novad ul{list-style:none;margin:14px 0;padding:0;border:1px solid var(--linha);border-radius:calc(12px*var(--can,1))}#novad li{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:46px;padding:6px 14px;font-weight:550}#novad li+li{border-top:1px solid var(--linha)}#novad .nvp{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 0;padding:0}.nvp .b{flex:1 1 auto;justify-content:center;min-height:46px}.nvr{color:var(--cr)!important}
-@media(prefers-reduced-motion:no-preference){#nova{animation:nvchega calc(.5s*var(--ve,1)) var(--sai) both}.nvf{animation:nvboia calc(4.5s*var(--ve,1)) ease-in-out .5s infinite}#nova:is(:hover,:focus-within) .nvf{animation-play-state:paused}}
-@keyframes nvchega{from{opacity:0;transform:translateY(24px)}}@keyframes nvboia{50%{transform:translateY(-6px)}}
-@media(max-width:959px){#nova{bottom:calc(104px + var(--nvs,0px) + env(safe-area-inset-bottom,0px))}html[data-nova] #aviso:not(dialog #aviso){bottom:calc(120px + var(--nvs,0px) + var(--nvh,70px) + env(safe-area-inset-bottom,0px))}html[data-nova] #main{padding-bottom:180px}#portao #nova{bottom:16px}}
-@media(max-width:520px){#nova{width:calc(100vw - 24px)}.nvf{gap:8px;padding:10px 6px 10px 18px;border-radius:26px}.nvf>i{display:none}.nvf span{flex:1}.nvb{padding:0 13px;margin-left:0}}
+@media(prefers-reduced-motion:no-preference){#nova{animation:nvchega calc(.5s*var(--ve,1)) var(--sai) backwards}}
+@keyframes nvchega{from{opacity:0;transform:translateY(24px)}}
+@media(max-width:959px){#nova{bottom:calc(104px + var(--nvs,0px) + env(safe-area-inset-bottom,0px))}html[data-nova] #main{padding-bottom:180px}#portao #nova{bottom:16px}}
+@media(max-width:520px){#nova{width:calc(100vw - 24px)}.nvf{gap:8px;padding:9px 6px 9px 18px}.nvm0{display:none}.nvt{flex:1}.nvb{padding:0 13px;margin-left:0}}
 @media print{#nova{display:none}}
 #portao[hidden]{display:none}
 #portao.indo{pointer-events:none}:root[data-fora] :is(#iab,#ia,#aviso){display:none!important}
@@ -935,7 +943,7 @@ const sinal=x=>`${x<0?'−':x>0?'+':''}${num(Math.abs(x))}`, dfet=x=>x?et('cr',(
 function caixa(){const t=cxa(),g=S.m=='g',on=t.st=='a',vs=t.mv.filter(m=>m.k=='v'),V=soma(vs,m=>m.x),AP=smv(t,'cr','v')+smv(t,'bo','v'),RC=soma(t.mv.filter(m=>'re'.includes(m.k)),m=>m.x),fa=falta(t),df=dif(t),ver=g||!on;
  const lin=FX.map(([f,n])=>{const e=smv(t,f),c=t.cont[f];return `<tr><td>${n}${g?`<td class="r">${num(smv(t,f,'v'))}<td class="r">${num(smv(t,f,'re'))}<td class="r">${sinal(soma(t.mv.filter(m=>m.f==f&&!'vre'.includes(m.k)),m=>m.x))}<td class="r"><b>${num(e)}</b>`:''}<td class="r">${on?`<input class="c v" id="ct${f}" data-i="ct" data-v="${f}" inputmode="decimal" placeholder="0,00" aria-label="Contado em ${n}" value="${c==null?'':num(c)}">`:num(c||0)}<td class="r">${!ver?(c==null?'':et('','Contado')):c==null?(e?'<span class="mut">contar</span>':''):dfet(c-e)}${on&&f=='di'?`<div><button class="lk" data-a="notas">Contar notas</button></div>`:''}`}).join('');
  return `<div class="lin"><h1>Caixa 01, ${t.n}</h1>${on?et('ok','Aberto às '+t.ab):et('','Fechado às '+t.fe)}<span class="mut">${esc(t.op)}</span><span class="fim lin">${on?btn('avu','Retirar dinheiro','','s')+btn('avu','Colocar troco','','u')+btn('avu','Pagar despesa','','d'):''}</span></div>
- ${g?cabn('Dinheiro na gaveta',din(smv(t,'di')),on?`${vs.length} lançamentos desde ${t.ab}`:`Das ${t.ab} às ${t.fe}`,[['Vendas do turno',num(V)],['Recebido de clientes',num(RC)],['Vendido a prazo',num(AP),'não entra na contagem']],V>0?fat([['Dinheiro',smv(t,'di','v'),'var(--s1)'],['Pix',smv(t,'px','v'),'var(--s2)'],['Débito',smv(t,'cd','v'),'var(--s3)'],['Crédito',smv(t,'cc','v'),'var(--s4)'],['A prazo',AP,'var(--s5)']]):''):''}
+ ${g?cabn('Dinheiro na gaveta',din(smv(t,'di')),on?`${vs.length} lançamento${vs.length==1?'':'s'} desde ${t.ab}`:`Das ${t.ab} às ${t.fe}`,[['Vendas do turno',num(V)],['Recebido de clientes',num(RC)],['Vendido a prazo',num(AP),'não entra na contagem']],V>0?fat([['Dinheiro',smv(t,'di','v'),'var(--s1)'],['Pix',smv(t,'px','v'),'var(--s2)'],['Débito',smv(t,'cd','v'),'var(--s3)'],['Crédito',smv(t,'cc','v'),'var(--s4)'],['A prazo',AP,'var(--s5)']]):''):''}
  <div class="g2"><div class="pil"><section class="qd"><h2>${on?(g?'Conferência por forma de pagamento':'Conte o que está no caixa'):'Resultado da conferência'}</h2><div class="scroll"><table><thead><tr><th>Forma${g?'<th class="r">Vendas<th class="r">Recebido<th class="r">Outros<th class="r">Esperado':''}<th class="r">Contado<th class="r">${ver?'Diferença':''}</thead><tbody>${lin}</tbody></table></div>${on&&t.mv.some(m=>m.f!='di'&&FX.some(f=>f[0]==m.f)&&m.x<0)?'<p class="barra"><small>Houve estorno em Pix ou cartão neste turno. Se os estornos passaram das vendas, digite o valor com sinal de menos.</small></p>':''}</section>
  <section class="qd"><h2>Lançamentos do turno</h2><div class="scroll"><table><thead><tr><th>Hora<th>Lançamento<th>Forma<th class="r">Valor</thead><tbody>${t.mv.map(m=>`<tr><td class="mut">${m.h}<td>${esc(m.t)}<td>${nf(m.f)}<td class="r">${m.x<0?'−':''}${num(Math.abs(m.x))}`).join('')}</tbody></table></div></section></div>
  <div class="pil"><section class="tot">${on?`<div><h2>Fechar o turno</h2><small>${fa.length?`Falta contar ${fa.length} de ${FX.length}`:'Tudo contado'}</small></div>${passos(FX.length-fa.length,FX.length)}${g&&!fa.length?`<div class="l"><span>Diferença</span><span>${dfet(df)}</span></div>`:''}${!g?'<small>Conte e digite o valor de cada forma. O sistema confere sozinho.</small>':''}${(g&&!fa.length&&df)||t.ten?`<label>Motivo da diferença<input class="c" id="cob" data-i="cob" value="${esc(t.obs)}" placeholder="O que aconteceu?"></label>`:''}${btn('fecx','Fechar turno','go')}`
@@ -1077,12 +1085,13 @@ function depois(){rotula();const V=window.AXIS_VIDRO;V?.menu();V?.logo(S.tb?.mrc
 const MOD=new Set('inst,msai,mmot,simu,canc,ksai,est,estn,estp,estm,feito,pedido,notaok,dvok,avu,notas,corr,cvd,dve,rep,acer,nfx,cce,ata'.split(','));
 function abrir(d){const ab=$('#dlg').open;D=d;fpop();$('#dlg').className=MOD.has(d.t)?'mod':'';$('#dc').innerHTML=nomeCel(pre(janela()));AJ.poe?.($('#dc'));rotula();$('#dlg').scrollTop=0;if(!ab){$('#dlg').showModal();AI.mesa()}else mexeu($('#dc'),[{opacity:0,transform:'translateY(6px)'},{}]);($('#dc [autofocus]')||d.t=='fim'&&$('#dc [data-a=pg]'))?.focus?.()}
 const fechar=()=>{D=null;document.body.append($('#aviso'));if($('#dlg').open){$('#dlg').close();AI.mesa()}};
-let tm;function avisa(t,u){const a=$('#aviso'),ruim=/^(Não|Falta|Salve|Esta|Preencha|Há|O caixa|O dia|A venda (ficou|já)|A correção|A NF|A conta|A dívida|Informe|Só|Já|Escolha|Nenhum|Este)/.test(t);(S.ia?$('#ia'):$('#dlg').open?$('#dlg'):document.body).append(a);a.style.display='none';a.className=ruim?'':'ok';a.innerHTML=ic(ruim?'info':'check')+`<span>${esc(t)}</span>`;U=null;if(u){U={u,v:S.v,d:JSON.stringify(S.v)};const b=document.createElement('button');b.textContent='Desfazer';b.dataset.a='desf';a.append(b)}void a.offsetWidth;a.style.display='flex';clearTimeout(tm);tm=setTimeout(some,5000)}
+let tm;function avisa(t,u){const a=$('#aviso'),ruim=/^(Não|Falta|Salve|Esta|Preencha|Há|O caixa|O dia|A venda (ficou|já)|A correção|A NF|A conta|A dívida|Informe|Só|Já|Escolha|Nenhum|Este|Aguarde|Espere|Nada|Digite|Confira)/.test(t);(S.ia?$('#ia'):$('#dlg').open?$('#dlg'):document.body).append(a);a.style.display='none';a.className=ruim?'':'ok';a.innerHTML=ic(ruim?'info':'check')+`<span>${esc(t)}</span>`;U=null;if(u){U={u,v:S.v,d:JSON.stringify(S.v)};const b=document.createElement('button');b.textContent='Desfazer';b.dataset.a='desf';a.append(b)}void a.offsetWidth;a.style.display='flex';clearTimeout(tm);tm=setTimeout(some,5000)}
 const some=()=>{const a=$('#aviso');if(a.matches(':hover')){tm=setTimeout(some,1500);return}a.style.display='none'};
 let px=0;function pop(el,h,k=''){const p=$('#pop'),nova=p.style.display!='block',r=el.getBoundingClientRect(),l=el.closest('.lateral')&&innerWidth>=960;p.className=k;p.innerHTML=nomeCel(h);p.style.width=k?Math.min(+k.slice(6)||980,innerWidth-(l?r.right+24:16))+'px':'';p.style.display='block';p.style.minWidth=k?0:(l?280:Math.min(innerWidth-16,Math.max(260,r.width)))+'px';p.style.left=(l?r.right+8:Math.max(8,Math.min(r.left,innerWidth-p.offsetWidth-12)))+'px';p.style.top=Math.max(8,Math.min(l?r.top:r.bottom+5,innerHeight-p.offsetHeight-8))+'px';if(nova&&el.matches('button,[data-a]'))window.AXIS_VIDRO?.nasce(p,el)}
 const fpop=()=>{$('#pop').style.display='none';document.querySelectorAll('[aria-expanded]').forEach(e=>e.removeAttribute('aria-expanded'))};
 function addp(c,q=1){const v=S.v,i=v.itens.findIndex(x=>x.p==c&&!x.d&&!x.gr&&!x.pt);if(!cfV('qau',true))q=0;const pm=promo(pd(c))!=pd(c).pr;if(pm&&cfV('cpp'))avisa(`${pd(c).n} está em promoção: ${brl(promo(pd(c)))}. Confirme com o cliente.`);if(i>=0){v.itens[i].q=aj(pd(c),r3(v.itens[i].q+q));S.sel=i;avisa('Produto já estava na venda. Quantidade somada.')}else{v.itens.push({...it(+c,q?aj(pd(c),q):0),pr:cfV('pau',true)?precoV(pd(c),v.cli):0});S.sel=v.itens.length-1}v.pays=[]}
-const ent=t=>{const m=t.match(/^\s*([\d.,]+)\s*\*\s*(.*)$/);if(m)return[ler(m[1])||1,m[2]];const b=balC(t);return b||[1,t]}, acha=t=>{const w=sem(t).split(/\s+/).filter(Boolean);if(/^\s*\d{13}\s*$/.test(t))return P.filter(p=>p.at!==false&&ean(p.c)==t.trim());return w.length?P.filter(p=>p.at!==false&&w.every(x=>sem(p.c+' '+p.n).includes(x))).slice(0,8):[]};
+// acima disto quase sempre é o código de barras lido no campo da quantidade
+const QMX=99999;const ent=t=>{const m=t.match(/^\s*([\d.,]+)\s*\*\s*(.*)$/);if(m)return[ler(m[1])||1,m[2]];const b=balC(t);return b||[1,t]}, acha=t=>{const w=sem(t).split(/\s+/).filter(Boolean);if(/^\s*\d{13}\s*$/.test(t))return P.filter(p=>p.at!==false&&ean(p.c)==t.trim());return w.length?P.filter(p=>p.at!==false&&w.every(x=>sem(p.c+' '+p.n).includes(x))).slice(0,8):[]};
 const guarda=()=>{if(S.v.itens.length||S.v.cor){const v=S.v;S.orc.unshift(v.n?v:{...v,n:S.ns++,tipo:espT(v)})}};
 
 const A={
@@ -1097,7 +1106,7 @@ const A={
   Object.assign(S,{ab:'aberto',rs:null,val:'',disp:false,mot:''});if(o.tela=='cad'&&!Object.keys(S.kd.dr).length)Object.assign(S.kd,{k:o.kk,id:o.ki!=null&&o.ki!='novo'&&!(o.kk=='c'?cl(o.ki):pd(o.ki))?null:o.ki=='novo'?null:o.ki,ab:o.ab||0,ln:{}});S.tela=o.tela;S.cc=o.cc;S.ea=o.ea;S.ep=o.ep;S.fa=o.fa;S.ag=o.ag;if(o.tela=='mod'&&!S.mo.mu.length){const M=S.mo,r=o.mi!=null&&o.mi!='novo'&&acr(o.mk,o.mi);Object.assign(M,{k:o.mk,id:r?r.id:null,ab:r?o.mab:0,r:r?clona(r):null,li:{},ln:{}},M.k!=o.mk&&{q:'',q2:'',cp:'',op:'c',st:'',de:'',ate:'',sel:[]})}if(o.tela=='rel')Object.assign(S.rq,{k:o.rk,...o.rq});hu=lugar();while(H.length&&mesmo(H.at(-1),hu))H.pop();tudo();$('#main').scrollTop=o.sc||0;return 1},
  atalhos(){abrir({t:'ata'});return 1}, rola(v,e){const a=e.parentNode.querySelector('.abas');a.scrollBy({left:v*a.clientWidth*.7,behavior:calmo.matches?'auto':'smooth'});return 1},
  falar(v){S.ia=true;depoisF(v)}, svenc(){const a=ab(cl(S.cc)).filter(vencida);S.rs=a.map(x=>x.id);S.val=num(dist().tot)}, async instalar(){fpop();if(inst){const i=inst;inst=null;i.prompt();await i.userChoice;return 1}abrir({t:'inst'});return 1},
- avisos(v,e){e.setAttribute('aria-expanded','true');const l=pendencias();pop(e,l.length?l.map(([i,t,s,a,x])=>`<button data-a="${a}" data-v="${x}">${ic(i)}<span class="bl"><b>${esc(t)}</b><small>${esc(s)}</small></span></button>`).join('')+`<hr><button data-a="ir" data-v="painel">${ic('painel')}<span>Abrir o painel do dono</span></button>`:'<p>Nada pendente agora.</p>');return 1}, gr(v){S.gr=v}, dex(v){S.dx=document.getElementById("di_"+v)?.classList.contains("ab")?"-":v}, ia(){S.ia=!S.ia}, iaon(){S.ia=true}, zerar(){fechar();S.pp={};sincP();S=novo();H=[];hu=null;RC=[];AI.zera();S.chat=[{h:R.resumo()}];avisa('Demonstração reiniciada.')},
+ avisos(v,e){e.setAttribute('aria-expanded','true');const l=pendencias();pop(e,l.length?l.map(([i,t,s,a,x])=>`<button data-a="${a}" data-v="${x}">${ic(i)}<span class="bl"><b>${esc(t)}</b><small>${esc(s)}</small></span></button>`).join('')+`<hr><button data-a="ir" data-v="painel">${ic('painel')}<span>Abrir o painel do dono</span></button>`:'<p>Nada pendente agora.</p>');return 1}, gr(v){S.gr=v}, dex(v){S.dx=document.getElementById("di_"+v)?.classList.contains("ab")?"-":v}, /* abrir a conversa não muda a tela atrás: refazê-la travava a Gota no começo do voo */ ia(){S.ia=!S.ia;AI.chat();return 1}, iaon(){S.ia=true;AI.chat();return 1}, zerar(){fechar();S.pp={};sincP();S=novo();H=[];hu=null;RC=[];AI.zera();S.chat=[{h:R.resumo()}];avisa('Demonstração reiniciada.')},
  atr(){S.tela='conta';S.ca=true;S.cf='';S.cog='';const c=S.cli.filter(x=>pos(x).ve).sort((a,b)=>pos(b).at-pos(a).at)[0];if(c)A.conta(c.c)},
  conta(v){fechar();document.activeElement?.blur?.();S.cc=+v;S.tela='conta';S.ab='aberto';S.rs=null;S.val='';S.disp=false;S.mot='';S.dsp=0;S.dsa=false;S.ch={};if(innerWidth<700)S.ia=false},
  vpara(v){if(S.v.cor||S.v.itens.length&&S.v.cli!=v&&S.v.cli!=1000){guarda();S.v=vazia();avisa('A venda que estava aberta ficou em espera.')}S.v.cli=+v;S.v.pays=[];S.tela='venda'},
@@ -1121,7 +1130,7 @@ const A={
  perg(v){perguntar(PQ[v]);return 1}, rasc(){guarda();S.v={...vazia(),n:S.orc.some(o=>o.n==673)?S.ns++:673,tipo:'Rascunho do assistente',itens:[it(6001,525),it(1001,9),it(6003,2),it(2001,12),it(2004,2)]};S.sel=0;S.tela='venda';if(innerWidth<700)S.ia=false;avisa('Rascunho aberto. Confira as quantidades antes de fechar.')}
 };
 const I={
- vend(e){S.v.vend=e.value}, desc(e){S.v.desc=Math.min(100,Math.max(0,ler(e.value)));S.v.pays=[]}, q(e,v){S.v.itens[v].q=aj(pd(S.v.itens[v].p),Math.max(0,ler(e.value)));S.v.pays=[];S.sel=+v}, d(e,v){S.v.itens[v].d=Math.min(100,Math.max(0,ler(e.value)));S.v.pays=[];S.sel=+v},
+ vend(e){S.v.vend=e.value}, desc(e){S.v.desc=Math.min(100,Math.max(0,ler(e.value)));S.v.pays=[]}, q(e,v){const n=Math.max(0,ler(e.value));if(n>QMX)avisa(`Confira a quantidade: ${qtd(n)} é demais para uma venda.`);else S.v.itens[v].q=aj(pd(S.v.itens[v].p),n);S.v.pays=[];S.sel=+v}, d(e,v){S.v.itens[v].d=Math.min(100,Math.max(0,ler(e.value)));S.v.pays=[];S.sel=+v},
  ent(e){const[,t]=ent(e.value),l=acha(t);px=0;popE=null;l.length?pop(e,l.map((p,i)=>`<button class="${i?'':'on'}" data-a="esc" data-v="${p.c}"><span>${marca(p.n,sem(t).trim().split(/\s+/))}</span><span>${num(p.pr)} <small>saldo ${qtd(S.es[p.c])} ${p.u}</small></span></button>`).join('')):fpop();return 1},
  df(e){D.f=e.value}, np(e){D.n=+e.value}, px(e,v){S.v.pays[v].x=cent(e.value)}, cf(e){S.cf=e.value}, ca(e){S.ca=e.checked}, cog(e){S.cog=e.value},
  cs(e,v){const a=ab(cl(S.cc)).map(x=>x.id);S.rs=(S.rs||a).filter(x=>x!=v);if(e.checked)S.rs.push(+v)}, val(e){S.val=e.value}, fp(e){S.fp=e.value}, disp(e){S.disp=e.checked}, mot(e){S.mot=e.value}, rest(e){S.rest=e.value}, lim(e){cl(S.cc).lim=cent(e.value)}, ld(e){cl(S.cc).d=Math.max(0,parseInt(e.value)||0)}};
@@ -3208,6 +3217,9 @@ document.addEventListener('keydown',e=>{const k=e.key,po=$('#pop');semDica();if(
  if(k=='Escape'){if(po.style.display=='block'){const o=popE;fpop();o?.focus()}else if(!D&&S.tela=='cad'&&S.kd.id!=null){e.preventDefault();if(!A.ksai())tudo()}else if(!D&&S.tela=='mod'&&S.mo.id!=null){e.preventDefault();if(!A.msai())tudo()}return}
   // nos documentos, Enter lança o item ou a linha que está sendo digitada
   if(k=='Enter'&&S.tela=='mod'&&!D&&/^m[in]_/.test(e.target.id)&&e.target.tagName!='SELECT'){e.preventDefault();const t=e.target;if(!(t.id[1]=='i'?A.madd():A.mladd(t.dataset.v.split('|')[0])))tudo();return}
+ if(k=='Enter'&&e.target.id=='ent'&&e.target.value.trim()){const t=e.target.value,m=t.match(/^\s*(-?[\d.,]+)\s*\*/),q=m?ler(m[1]):1;if(!(q>0)||q>QMX){e.preventDefault();return avisa(q>0?`Confira a quantidade: ${qtd(q)} é demais para uma venda.`:'Digite uma quantidade maior que zero.')}if(po.style.display!='block'){e.preventDefault();return avisa(`Nada encontrado para "${ent(t)[1].trim().slice(0,40)}". Confira o código ou o nome.`)}}
+ // nas buscas de uma janela, Enter escolhe quando sobrou um só
+ if(k=='Enter'&&e.target.id=='df'&&e.target.type=='search'&&D){const l=[...document.querySelectorAll('#dc .lista>button,#dc tbody .lk')];if(l.length==1){e.preventDefault();return l[0].click()}}
  if(e.target.id=='ent'&&po.style.display=='block'&&/^(ArrowDown|ArrowUp|Enter)$/.test(k)){e.preventDefault();const b=[...po.querySelectorAll('button')];if(k=='Enter')return b[px]?.click();b[px].classList.remove('on');px=(px+(k=='ArrowDown'?1:b.length-1))%b.length;b[px].classList.add('on');return b[px].scrollIntoView({block:'nearest'})}
  const ks=S.m=='g'?{F2:['kd','c'],F3:['kd','p'],F5:['ir','nota'],F6:['imp'],F7:['ir','venda'],F8:['ir','conta'],F10:['prod']}:{F2:['cli'],F7:['ir','venda'],F8:['ir','conta'],F10:['prod']};if(S.tela=='venda')Object.assign(ks,{F3:['imp'],F5:['tira',/^[qd]$/.test(e.target.dataset?.i||'')?+e.target.dataset.v:S.sel],F6:['canc'],F7:['cred'],F11:['fim']});if(S.tela=='conta')Object.assign(ks,{F3:['rep'],F11:['abpr']});if(S.tela=='dev')ks.F9=['dvn'];if(S.tela=='cad')Object.assign(ks,{F8:['kpri'],F9:['knovo'],F11:['ksalva']});if(S.tela=='mod'){const M=S.mo,d=MD[M.k];if(M.id==null){Object.assign(ks,{F8:['mpri'],F9:['mnovo']});(d.tc||[]).forEach(([t,a,v])=>ks[t]=[a,v])}else Object.assign(ks,{F5:[d.doc?'mcanc':'minat'],F9:['mnovo'],F10:['mfoco'],F11:[d.doc&&M.r.st=='a'?'mproc':'msalva']})}if(k=='F2'&&S.m=='b'&&!D&&S.tela!='venda'){S.tela='venda';tudo()}
  if(ks[k]){e.preventDefault();if(D||e.repeat)return;fpop();const[a,v]=ks[k];if(!A[a](v))tudo();if(a=='ir'&&v=='venda')$('#ent')?.focus()}});
@@ -3215,7 +3227,7 @@ const ro=new ResizeObserver(()=>{graf();gsal();depois()});ro.observe($('#main'))
 const comeca=d=>{if(d&&d.cli&&d.tur&&d.mov&&d.kd&&d.dvs&&d.mo&&d.tb&&d.rq.fx)S=d;else S.chat=[{h:R.resumo()}];tudo()};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>S);hot?.ready?hot.ready(comeca):comeca(hot?.data);
 // a versao e trocada por versao.ps1 a cada mudanca do codigo: nao edite a mao
-const VERSAO='2.0.0';for(const e of document.querySelectorAll('.ver'))e.textContent='v'+VERSAO;
+const VERSAO='2.0.1';for(const e of document.querySelectorAll('.ver'))e.textContent='v'+VERSAO;
 const LOGIN=(()=>{
 /* ---------- movimento: segue o Windows, ou a escolha da pessoa neste navegador ---------- */
 const regrasM=[];for(const f of document.styleSheets)try{(function le(l){for(const r of l){if(r.media&&/prefers-reduced-motion/.test(r.media.mediaText))regrasM.push([r,r.media.mediaText]);if(r.cssRules)le(r.cssRules)}})(f.cssRules)}catch{}
@@ -3458,6 +3470,7 @@ function grava(fn, depois) {
       try { await recarregar(); } catch { atual = false; }
       if (!API.temSessao()) return telaEntrada(erro ? erro.message : SEM_TELA);
       if (erro) return falha(!erro.rede ? erro.message : INCERTO + (atual ? 'A tela já mostra o que está no banco: confira antes de repetir.' : 'Quando a internet voltar, confira se foi gravado antes de repetir.'));
+      { const a = $('#aviso'); if (/^(Aguarde|A conexão caiu)/.test(a.textContent.trim())) a.style.display = 'none'; }
       try { depois?.(r); } catch (e) { if (atual) console.error(e); fechar(); }
       tudo();
       if (!atual) falha(SEM_TELA);
@@ -3913,7 +3926,7 @@ const Nova = (() => {
   const acima = () => {
     if (p.hidden) return;
     const r = p.getBoundingClientRect(), base = innerWidth < 960 && p.parentNode !== po ? 104 : 24, h = p.offsetHeight; let s = 0;
-    if (p.parentNode !== po) for (const e of document.querySelectorAll('#main .brv,#main .tot .go')) {
+    if (p.parentNode !== po) for (const e of document.querySelectorAll('#main .brv,#main .tot .go,#main .vd>.vt')) {
       const b = e.getBoundingClientRect();
       if (b.height && b.right > r.left && b.left < r.right && b.bottom > innerHeight - base - h - 12 && b.top < innerHeight - base + 12 && b.top > innerHeight * .45) s = Math.max(s, innerHeight - b.top + 14 - base);
     }
@@ -3925,8 +3938,8 @@ const Nova = (() => {
   const mostra = v => { p.hidden = v; document.documentElement.toggleAttribute('data-nova', !v); acima(); };
   function aparece() {
     lugarP(); if (!p.hidden) return;
-    p.innerHTML = `<div class="nvf"><i>${ic('estrela')}</i><span><b>O sistema foi atualizado</b><small>Nova versão disponível</small></span><button type="button" class="nvb" data-nv="vai">Atualizar agora</button><button type="button" class="nvx" data-nv="depois" aria-label="Lembrar mais tarde" title="Lembrar mais tarde">${ic('x')}</button></div>`;
-    mostra(false);
+    p.innerHTML = `<div class="nvf"><span class="nvv" aria-hidden="true"></span><i class="nvm0" aria-hidden="true"></i><span class="nvt"><b>O sistema foi atualizado</b><small>Nova versão disponível</small></span><button type="button" class="nvb" data-nv="vai">Atualizar agora</button><button type="button" class="nvx" data-nv="depois" aria-label="Lembrar mais tarde" title="Lembrar mais tarde">${ic('x')}</button></div>`;
+    mostra(false); AX.mare?.vidro(p); AX.mare?.liga(p);
   }
   // só avisa quando a tela nova já pode mesmo ser baixada
   async function olha(ja) {
@@ -3939,12 +3952,12 @@ const Nova = (() => {
   }
   async function atualiza() {
     if (ocupado) return avisa('Espere um instante: ainda estou gravando.');
-    const b = p.querySelector('.nvb'); b.disabled = true; b.textContent = 'Atualizando...';
+    const b = p.querySelector('.nvb'); b.disabled = true; b.textContent = 'Atualizando...'; AX.mare?.forte(true);
     try { for (const r of await Promise.all(['./', 'config.js', 'api.js', 'ajuda.js', 'aparencia.js', 'app/vidro.css', 'app/vidro.js', 'app/entrada.js', 'app/logo.js', 'app/icones.js', 'app/gota.css', 'app/formas.js', 'app/gota.js'].map(a => fetch(a, { cache: 'reload' })))) if (!r.ok) throw 0; }
-    catch { b.disabled = false; b.textContent = 'Atualizar agora'; return avisa('Não foi possível atualizar. Confira a internet e tente de novo.'); }
+    catch { b.disabled = false; b.textContent = 'Atualizar agora'; AX.mare?.forte(false); return avisa('Não foi possível atualizar. Confira a internet e tente de novo.'); }
     // enquanto baixava, a pessoa pode ter começado alguma coisa
-    if (ocupado || !AX.indo && pendencias().length) { b.disabled = false; b.textContent = 'Atualizar agora'; return ocupado ? avisa('Espere um instante: ainda estou gravando.') : pergunta(); }
-    AX.indo = true; location.reload();
+    if (ocupado || !AX.indo && pendencias().length) { b.disabled = false; b.textContent = 'Atualizar agora'; AX.mare?.forte(false); return ocupado ? avisa('Espere um instante: ainda estou gravando.') : pergunta(); }
+    AX.indo = true; AX.mare ? AX.mare.parte(p) : location.reload();
   }
   function pergunta() {
     const l = pendencias(); if (!l.length) return atualiza();
@@ -3973,9 +3986,11 @@ const Nova = (() => {
 addEventListener('beforeunload', e => { if (!AX.indo && (ocupado || pendencias().length)) { e.preventDefault(); e.returnValue = ''; } });
 
 AX.iniciar = () => {
-  if (!API.temSessao()) return telaEntrada();
-  LOGIN.aguarda();
-  comeca().then(() => LOGIN.entrar(true)).catch(e => { API.sair().then(() => telaEntrada(e.message)); });
+  // logo depois de atualizar, a tela velha espera por cima: a nova só aparece pronta
+  const temS = API.temSessao(), vira = AX.mare?.chega(() => { if (temS && !DADOS) LOGIN.aguarda(); });
+  if (!temS) { telaEntrada(); return vira?.(); }
+  if (!vira) LOGIN.aguarda();
+  comeca().then(() => LOGIN.entrar(true)).catch(e => API.sair().then(() => telaEntrada(e.message))).finally(() => vira?.());
 };
 AX.estado = () => ({ EU, DADOS, S, P, ocupado });
 // liga a aparência e a ajuda, e apaga as portas de entrada

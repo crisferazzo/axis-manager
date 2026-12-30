@@ -585,8 +585,8 @@ void main(){if(d(vec3(p,0.))>Px*2.5){o=vec4(0.);return;}vec3 r=vec3(p,1.7),e=vec
    O volume é sempre o mesmo: quanto mais comprida, mais fina. O caminho é uma linha reta, e a velocidade borra de leve a forma, como numa foto. Ao chegar ela aperta contra o lugar, volta e assenta. Fechar é o caminho inverso, com o canto puxando. */
 const GRAV = (() => {
   const { hypot, min, max, exp, sin, tanh, PI, sqrt, round, ceil } = Math, lim = (x, a = 0, b = 1) => min(b, max(a, x)), mis = (a, b, t) => a + (b - a) * t, liso = x => (x = lim(x), x * x * x * (x * (x * 6 - 15) + 10));
-  // rápido: a tela responde na hora, e o esticão aparece porque ela corre, não porque demora. Um quarto de segundo para atravessar a tela inteira
-  const ASSENTA = 210, RG = .93, OBT = 8.5, dura = (de, pa) => 200 + min(1400, hypot(pa.x - de.x, pa.y - de.y)) * .05;
+  // rápido: a tela responde na hora, e o esticão aparece porque ela corre, não porque demora. Um terço de segundo para chegar ao campo: menos que isso dá poucos quadros a 60 por segundo, e ela anda aos saltos
+  const ASSENTA = 210, RG = .93, OBT = 8.5, dura = (de, pa) => 270 + min(1400, hypot(pa.x - de.x, pa.y - de.y)) * .09;
   // grossura que mantém o volume: esfera de raio R contra o corpo esticado de comprimento L
   const volume = (a, n, b, L) => { let s = 0; const x0 = -a, dx = (L + b + a) / 26; for (let i = 0; i < 26; i++) { const x = x0 + (i + .5) * dx; let m = 0; for (let j = 0; j <= 14; j++) { const h = j / 14, r = (1 - h) ** 2 * a + 2 * h * (1 - h) * n + h * h * b, c = x - h * L, v = r * r - c * c; if (v > m) m = v; } s += m; } return PI * s * dx; };
   const ajusta = (a, n, b, L, R) => { const V = 4 / 3 * PI * R ** 3; let x = .1, y = 2.2; for (let i = 0; i < 12; i++) { const m = (x + y) / 2; volume(a * m, n * m, b * m, L) > V ? y = m : x = m; } return (x + y) / 2; };
@@ -620,11 +620,12 @@ const GRAV = (() => {
        o.quente: na ida ela é chamada, então esquenta e acende no caminho; na volta é deixada em paz, esfria e apaga */
     voa(ax, de, pa, { fim, chega, lento = 1, quente = false } = {}) {
       const resto = de.resto, MS = dura(de, pa) * (quente ? 1 : .9), te0 = ax.te, br0 = ax.br, vi0 = ax.vi; some(); const cv = document.createElement('canvas'), m = 64, dpr = FITA3D.DPR(), X0 = Math.floor(min(de.x + min(0, resto?.[0] || 0), pa.x) - m), Y0 = Math.floor(min(de.y, pa.y) - m - 30), W = ceil(max(de.x + max(0, resto?.[0] || 0), pa.x) + m) - X0, H = ceil(max(de.y, pa.y) + m) - Y0, w = round(W * dpr), h = round(H * dpr);
-      cv.width = w; cv.height = h; cv.className = 'avoo'; cv.setAttribute('aria-hidden', 'true'); cv.style.cssText = `left:${X0}px;top:${Y0}px;width:${W}px;height:${H}px`; document.body.append(cv); ax.voo = true; document.documentElement.classList.add('avoa'); const x = cv.getContext('2d'), eu = V = { cv, ax, f: null, r: 0, t: 0, ms: MS }; let t = 0, ua = 0, ant = null, ch = false;
+      cv.width = w; cv.height = h; cv.className = 'avoo'; cv.setAttribute('aria-hidden', 'true'); cv.style.cssText = `left:${X0}px;top:${Y0}px;width:${W}px;height:${H}px`; document.body.append(cv); ax.voo = true; document.documentElement.classList.add('avoa'); const x = cv.getContext('2d'), eu = V = { cv, ax, f: null, r: 0, t: 0, ms: MS }; let t = 0, ua = 0, ant = null, ch = false, solta = false, ini = 0, bons = 0;
       const pinta = () => { const f = eu.f = forma(de, pa, t, resto, MS), g = v => v * dpr; ax.vi = quente ? mis(vi0, 1, liso(lim(f.u * 3))) : mis(vi0, .55, liso(f.u)); ax.te = mis(te0, +quente, liso(lim(f.u * (quente ? 1.9 : 1.1)))); if (quente) { ax.br = max(br0, .95 * liso(lim(f.u * 2))); ax.qu = max(ax.qu, ax.br); } else { ax.br = br0 * (1 - liso(f.u)); ax.qu = ax.al = 0; } ant = ax.voa(x, w, h, { ...f, a: g(f.a - X0), b: g(f.b - Y0), x: g(f.x - X0), y: g(f.y - Y0), pt: g(f.pt), bo: g(f.bo), br: ax.br }, ant); return ant; };
       if (!pinta()) { some(); return null; }
-      // o relógio anda no máximo dois quadros por vez: se o computador engasgar ao abrir a conversa, o movimento atrasa em vez de pular
-      const anda = ts => { if (V !== eu) return; t += (ua ? min(34, ts - ua) : 0) / lento; eu.t = t; ua = ts; if (!pinta()) { some(); fim?.(); return; } if (!ch && t >= MS * .9) { ch = true; chega?.(); } if (t >= MS + ASSENTA) { some(); fim?.(); return; } eu.r = requestAnimationFrame(anda); }; eu.r = requestAnimationFrame(anda); return eu;
+      // ela só larga quando o computador terminou de montar a conversa: dois quadros seguidos no ritmo, ou no máximo 0,45 s. Largar antes era começar, congelar e recomeçar.
+      // Depois disso o relógio anda no máximo dois quadros por vez: se engasgar, o movimento atrasa em vez de pular
+      const anda = ts => { if (V !== eu) return; ini ||= ts; const dt = ua ? ts - ua : 0; ua = ts; if (!solta) { bons = dt && dt < 26 ? bons + 1 : 0; if (bons < 2 && ts - ini < 450) { eu.r = requestAnimationFrame(anda); return; } solta = true; } t += min(34, dt) / lento; eu.t = t; if (!pinta()) { some(); fim?.(); return; } if (!ch && t >= MS * .9) { ch = true; chega?.(); } if (t >= MS + ASSENTA) { some(); fim?.(); return; } eu.r = requestAnimationFrame(anda); }; eu.r = requestAnimationFrame(anda); return eu;
     }
   };
 })();
@@ -814,5 +815,89 @@ class Campo {
   calma(ja = true) { this.t.forEach(clearTimeout); this.t = []; this.el.classList.remove('pensa', 'solta', 'volta'); this.on(false); if (ja) this.x(30, 0); }
 }
 
-return { $, $$, LEVE, calmo, CURVA, VD, LAM, lente, sobe, GOTA, poeGota, JAN, poeJan, LAM, FITA3D, Axia, GRAV, LUZ, AR, Campo };
+/* A maré do aviso de versão nova. Ondas iguais às da Gota saem da pílula, uma atrás da outra, até a pessoa atualizar.
+   No clique, a tela velha fica parada por cima da nova enquanto a loja abre; então uma onda só, bem forte, varre a janela, e por onde ela passa a tela já é a nova.
+   Isso usa a passagem entre páginas do próprio navegador. Onde ela não existe, um círculo de luz cobre a tela e a página recarrega. */
+const MARE = (() => {
+  const M = 110, MP = 4, NT = 110, NS = 'http://www.w3.org/2000/svg', { min, max, hypot, exp, sign, abs, round } = Math, lim = (x, a = 0, b = 1) => min(b, max(a, x)), sua = (a, b, x) => (x = lim((x - a) / (b - a)), x * x * (3 - 2 * x));
+  const img = (W, H, fn, mp = MP) => { const w = max(1, round(W / mp)), h = max(1, round(H / mp)), c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d'), d = x.createImageData(w, h), p = d.data; for (let j = 0, i = 0; j < h; j++) for (let a = 0; a < w; a++, i += 4) { const v = fn((a + .5) * W / w, (j + .5) * H / h); p[i] = v[0]; p[i + 1] = v[1]; p[i + 2] = v[2]; p[i + 3] = v[3]; } x.putImageData(d, 0, 0); return c.toDataURL(); };
+  const so = i => [0, 1, 2].map(j => [0, 1, 2, 3, 4].map(q => +(j === i && q === i)).join(' ')).join(' ') + ' 0 0 0 1 0';
+  const cinza = '<feFlood flood-color="rgb(128,128,128)" result="g"/>', im = r => `<feImage data-i="${r}" preserveAspectRatio="none" result="${r}"/>`;
+  // uma busca por cor: o azul dobra mais que o vermelho, como na borda do vidro
+  const cores = l => l.map((c, i) => `<feDisplacementMap in="SourceGraphic" in2="m" xChannelSelector="R" yChannelSelector="G" scale="0" data-c="${c}"/><feColorMatrix values="${so(i)}" result="c${i}"/>`).join('') + '<feComposite in="c0" in2="c1" operator="arithmetic" k2="1" k3="1" result="c01"/><feComposite in="c01" in2="c2" operator="arithmetic" k2="1" k3="1" result="t"/>';
+  let svg; const filtro = (id, h) => { if (!svg) { svg = document.createElementNS(NS, 'svg'); svg.setAttribute('aria-hidden', 'true'); svg.style.cssText = 'position:absolute;width:0;height:0'; document.body.append(svg); } document.getElementById(id)?.remove(); const f = document.createElementNS(NS, 'filter'); f.id = id; f.setAttribute('color-interpolation-filters', 'sRGB'); f.setAttribute('filterUnits', 'userSpaceOnUse'); f.innerHTML = h; svg.append(f); return f; };
+  const caixa = (e, x, y, w, h) => { e.setAttribute('x', x); e.setAttribute('y', y); e.setAttribute('width', w); e.setAttribute('height', h); }, dobra = (f, v) => f.querySelectorAll('feDisplacementMap').forEach(d => d.setAttribute('scale', (v * d.dataset.c).toFixed(1)));
+  const pode = () => CURVA && !calmo.matches;
+  /* ---------- as ondas em volta da pílula ---------- */
+  let p, el, F, chave = '', q = 0, t0 = 0, forca = 1, vez = 0, dt = [], ua = 0, conta = 0, ud = 0, ruins = 0, longe = false;
+  const mede = () => {
+    const r = p.getBoundingClientRect(), w = round(r.width), h = round(r.height), W = w + 2 * M, H = h + 2 * M, ra = min(h / 2, parseFloat(getComputedStyle(p.firstChild).borderTopLeftRadius) || 0);
+    const d = [r.left + M, innerWidth - r.left + M, r.top + M, innerHeight - r.top + M].map(round), k = [w, h, ...d].join(); if (k === chave || !w) return; chave = k;
+    if (!F) { F = filtro('mare-p', im('n') + im('k') + '<feComponentTransfer in="k" result="w"><feFuncA type="table" tableValues="0 0"/></feComponentTransfer><feComposite in="n" in2="w" operator="in" result="v"/>' + cinza + '<feMerge result="m"><feMergeNode in="g"/><feMergeNode in="v"/></feMerge>' + cores([.8, 1, 1.2]) + '<feComponentTransfer in="v" result="c"><feFuncA type="linear" slope="14"/></feComponentTransfer><feComposite in="t" in2="c" operator="in" result="z"/><feComponentTransfer in="k" result="fio"><feFuncA type="table" tableValues="0 0"/></feComponentTransfer><feMerge><feMergeNode in="z"/><feMergeNode in="fio"/></feMerge>'); }
+    // a que distância da pílula está cada ponto, e para que lado fica o lado de fora
+    const D = (x, y) => { const a = x - W / 2, b = y - H / 2, u = abs(a) - (w / 2 - ra), v = abs(b) - (h / 2 - ra), l = hypot(max(u, 0), max(v, 0)); return [l + min(max(u, v), 0) - ra, l ? max(u, 0) / l * sign(a) : u > v ? sign(a) : 0, l ? max(v, 0) / l * sign(b) : u > v ? 0 : sign(b)]; };
+    const beira = (x, y) => sua(1, 20, x - M + r.left) * sua(1, 20, innerWidth - (x - M + r.left)) * sua(1, 20, y - M + r.top) * sua(1, 20, innerHeight - (y - M + r.top));
+    caixa(F, 0, 0, W, H); for (const e of F.querySelectorAll('feImage')) caixa(e, 0, 0, W, H);
+    F.querySelector('[data-i=n]').setAttribute('href', img(W, H, (x, y) => { const [, a, b] = D(x, y); return [128 + 127 * a, 128 + 127 * b, 128, 255 * beira(x, y)]; }));
+    F.querySelector('[data-i=k]').setAttribute('href', img(W, H, (x, y) => [214, 200, 255, 255 * lim(D(x, y)[0] / M) * (beira(x, y) > .02)]));
+    el.style.cssText = `width:${W}px;height:${H}px;left:${-M}px;top:${-M}px;margin:0;backdrop-filter:url(#mare-p)`;
+  };
+  const VIDA = 2600, CADA = 1500;
+  const pinta = t => {
+    const an = [], cada = CADA / (forca > 1 ? 1.9 : 1), vida = VIDA / (forca > 1 ? 1.5 : 1); for (let i = max(0, Math.floor((t - vida) / cada)); i * cada <= t; i++) { const u = (t - i * cada) / vida; if (u < 1) { const o = 1 - (1 - u) ** 1.7; an.push([-6 + (M + 4) * o, 9 + 9 * o, sua(0, .12, u) * (1 - sua(.45, 1, u))]); } }
+    const l = [], g = []; for (let i = 0; i <= NT; i++) { const r = i / NT * M, v = lim(an.reduce((s, [c, a, e]) => s + e * exp(-(((r - c) / a) ** 2)), 0)); l.push(i ? v.toFixed(3) : 0); g.push(i ? (.11 * v * v).toFixed(3) : 0); }
+    const a = F.querySelectorAll('feFuncA'); a[0].setAttribute('tableValues', l.join(' ')); a[2].setAttribute('tableValues', g.join(' ')); dobra(F, -15 * forca);
+  };
+  const anda = ts => {
+    q = requestAnimationFrame(anda); if (!p.isConnected || p.hidden) return para();
+    // com uma janela ou a conversa por cima ninguém vê as ondas: elas esperam
+    if (!(conta++ % 20)) { longe = !!document.querySelector('dialog[open],#ia:popover-open'); el.hidden = longe; if (!longe) mede(); } if (longe) { ua = 0; return; }
+    t0 ||= ts; if (ua) dt.push(ts - ua); ua = ts;
+    // o aviso fica muito tempo na tela, então gasta pouco: 30 desenhos por segundo. Se nem assim o computador acompanha, só ele se acalma e ficam os aros finos
+    if (dt.length >= 60) { const m = dt.sort((a, b) => a - b)[30]; dt = []; if (m > 40 && ++ruins > 1) { para(); p.setAttribute('data-aro', ''); return; } }
+    if (ts - ud < 26) return; ud = ts; pinta(ts - t0);
+  };
+  const para = () => { cancelAnimationFrame(q); q = 0; el?.remove(); };
+  const liga = x => { p = x; para(); forca = 1; p.toggleAttribute('data-aro', !CURVA && !calmo.matches); if (!pode()) return; el ||= Object.assign(document.createElement('em'), { className: 'arx' }); el.setAttribute('aria-hidden', 'true'); p.prepend(el); chave = ''; conta = t0 = ua = ud = ruins = 0; dt = []; mede(); if (chave) { pinta(0); q = requestAnimationFrame(anda); } };
+  LEVE.ao.push(v => { if (v && q) para(); });
+  /* ---------- a página velha se despede ---------- */
+  const recarrega = () => location.reload();
+  const parte = async x => {
+    p = x; if (calmo.matches) return recarrega(); const r = p.getBoundingClientRect(), o = { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+    if (pode() && 'onpagereveal' in window && 'onpageswap' in window) {
+      try { sessionStorage.axvira = JSON.stringify(o); } catch { return recarrega(); }
+      addEventListener('pageswap', para, { once: true }); location.replace(location.pathname + location.search); setTimeout(recarrega, 6000); return;
+    }
+    const d = document.createElement('div'), R = hypot(max(o.x, innerWidth - o.x), max(o.y, innerHeight - o.y)) * 1.15; d.className = 'nvveu'; d.style.cssText = `left:${o.x - R}px;top:${o.y - R}px;width:${2 * R}px;height:${2 * R}px`; document.documentElement.append(d);
+    try { await d.animate([{ transform: 'scale(0)' }, { transform: 'none' }], { duration: 650, easing: 'cubic-bezier(.5,0,.4,1)', fill: 'forwards' }).finished; } catch { } recarrega();
+  };
+  /* ---------- a página nova chega por dentro da onda ---------- */
+  // devolve a função que solta a onda; cedo é chamada se a passagem acabar antes de a loja abrir
+  const chega = cedo => {
+    const V = window.AXIS_VIRA; delete window.AXIS_VIRA; if (!V) return null; const R = document.documentElement, { t, o } = V; let solta = 0, acabou = false, qz, crista = .78; const lm = document.getElementById('nvlm');
+    t.finished.catch(() => { }).then(() => { acabou = true; cancelAnimationFrame(qz); clearTimeout(V.fim); R.removeAttribute('data-vira'); f?.remove(); lm.remove(); if (!solta) cedo(); });
+    const W = innerWidth, H = innerHeight, longeR = hypot(max(o.x, W - o.x), max(o.y, H - o.y)), RF = longeR / .56, T = 1700;
+    const anel = (r, c, s) => exp(-(((r - c) / s) ** 2)), f = filtro('mare-t', im('a') + im('l') + cinza + '<feMerge result="m"><feMergeNode in="g"/><feMergeNode in="a"/></feMerge>' + cores([.9, 1, 1.1]) + '<feMerge><feMergeNode in="t"/><feMergeNode in="l"/></feMerge>'), A = f.querySelector('[data-i=a]'), L = f.querySelector('[data-i=l]'), G = 640;
+    A.setAttribute('href', img(G, G, (x, y) => { const a = x / G * 2 - 1, b = y / G * 2 - 1, r = hypot(a, b) || 1, e = min(1, anel(r, crista, .075) + .38 * anel(r, .58, .05) + .16 * anel(r, .43, .04)); return [128 + 127 * a / r * e, 128 + 127 * b / r * e, 128, 255 * (r < 1)]; }, 1));
+    L.setAttribute('href', img(G, G, (x, y) => { const r = hypot(x / G * 2 - 1, y / G * 2 - 1); return [226, 216, 255, 255 * lim(.20 * anel(r, crista + .012, .034) + .34 * anel(r, crista + .02, .008) + .05 * anel(r, .58, .03))]; }, 1));
+    caixa(f, 0, 0, W, H); 
+    // até o mapa chegar à placa de vídeo nada se curva, senão a tela inteira dá um salto
+    let pronto = false; Promise.all([A, L].map(e => { const i = new Image(); i.src = e.getAttribute('href'); return i.decode(); })).then(() => setTimeout(() => { pronto = true; }, 60), () => { });
+    const poe = (r, s) => { r = max(1, r); for (const e of [A, L]) caixa(e, (o.x - r).toFixed(1), (o.y - r).toFixed(1), (2 * r).toFixed(1), (2 * r).toFixed(1)); dobra(f, pronto ? -s : 0); }; poe(1, 0);
+    const passo = u => u ** 1.45; let ini = 0, an = null;
+    const roda = ts => {
+      if (acabou) return; qz = requestAnimationFrame(roda); ini ||= ts;
+      if (!an) { // espera: a tela velha segue ondulando em volta do aviso
+        const c = 1150, u = ((ts - ini) % c) / c; poe(40 + 380 * (1 - (1 - u) ** 1.6), 34 * sua(0, .15, u) * (1 - sua(.4, .9, u))); caixa(L, -9, -9, 1, 1);
+        if (solta && (u > .8 || u < .05)) { const k = [...Array(41)].map((_, i) => { const r = max(1, RF * passo(i / 40)); return { opacity: 1, maskSize: `${2 * r}px ${2 * r}px`, maskPosition: `${o.x - r}px ${o.y - r}px` }; }); an = R.animate(k, { duration: T, fill: 'forwards', pseudoElement: '::view-transition-new(root)' }); an.finished.then(() => t.skipTransition(), () => { }); }
+        return;
+      }
+      const u = lim((an.currentTime || 0) / T); poe(RF * passo(u), min(175, 90 + W * .06) * sua(0, .16, u) * (1 - .75 * sua(.62, 1, u)));
+    };
+    t.ready.then(() => { qz = requestAnimationFrame(roda); }, () => { });
+    return () => { solta = 1; };
+  };
+  return { liga, para, forte: v => { forca = v ? 1.7 : 1; }, parte, chega };
+})();
+return { MARE, $, $$, LEVE, calmo, CURVA, VD, LAM, lente, sobe, GOTA, poeGota, JAN, poeJan, LAM, FITA3D, Axia, GRAV, LUZ, AR, Campo };
 })();
