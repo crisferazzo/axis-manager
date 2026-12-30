@@ -63,6 +63,12 @@ mod frete|Quem paga o frete: a loja ou o cliente.
 frete|O valor pago para levar ou trazer a mercadoria.
 emitir ao fechar pre venda|O papel que sai sozinho quando a venda termina.
 limite de credito;limite|Até quanto este cliente pode comprar fiado. Passou disso, a venda precisa de liberação.|Limite R$ 500,00 e já deve R$ 450,00: só pode levar mais R$ 50,00 fiado.
+quantas vezes a media do mes|O sistema soma o que o cliente comprou a prazo, divide pelos meses em que comprou e multiplica por este número.|Média de R$ 200,00 com 1,5 vez: limite de R$ 300,00.
+maior limite automatico r$|Ninguém passa deste valor pela conta automática. Para dar mais, a direção ajusta o cliente à mão.
+dias de atraso aceitos|Com mais dias de atraso que isso, a venda a prazo pede liberação.
+pode comprar a prazo ate r$|Quanto o cliente pode comprar a prazo durante a liberação, somando todas as compras.
+por quantos dias|Depois destes dias a liberação acaba sozinha.
+senha nova 8 caracteres ou mais;repita a senha nova|Só você deve saber. Misture letras e números.
 limite de atraso dias;dias de atraso permitidos|Quantos dias de atraso a loja aceita antes de travar novas vendas fiadas.
 dia pref de vencimento|O dia do mês em que o cliente prefere pagar.|Se ele recebe no dia 5, escolha um dia logo depois.
 % de juros diferenciados|Use só se este cliente paga juros diferentes dos outros.
@@ -960,6 +966,11 @@ lib|Aprova o pedido. A venda é concluída.
 neglib|Não aprova o pedido. A venda fica guardada em espera.
 axusuarios|Dá acesso ao sistema para mais uma pessoa da equipe.
 axacesso|Corta ou devolve o acesso de uma pessoa. Vale na hora.
+axequipe|Muda a função e o desconto máximo de quem já tem acesso.|O caixa virou gerente.
+axsenha|Troca a sua senha de entrada.|É trocar o segredo do seu cadeado.
+axlimites|Calcula o limite de fiado de todos os clientes pela média de compras. Mostra antes de gravar.
+crlib|Deixa este cliente comprar a prazo por alguns dias, até um valor, mesmo devendo.|Até R$ 500,00, por 30 dias.
+crenc|Termina a liberação agora. Volta a valer o limite normal.
 sai|Sai do sistema, para outra pessoa entrar com o nome dela.|Faça isto sempre que deixar o computador.
 atalhos|Mostra as teclas que fazem as coisas mais rápido.
 tema|Muda a cor da tela: clara, escura ou igual à do computador.
@@ -1023,7 +1034,21 @@ iahp|Apaga a conversa. Nenhum dado da loja muda.
 lgarq|Abre os arquivos do seu computador para você escolher a logo da loja.|Serve PNG, SVG ou PDF.
 lgusa|Coloca esta logo no alto da tela de toda a equipe.
 lgnao|Não usa esta e deixa você escolher outra.
-lgtira|Tira a logo da loja do alto da tela. Dá para colocar de novo depois.`;
+lgtira|Tira a logo da loja do alto da tela. Dá para colocar de novo depois.
+inim|Volta para a primeira tela do sistema.
+aream|Abre esta área. Passe o ponteiro em cima para ver as telas dela e o que está mais urgente.|É como abrir uma gaveta com etiqueta.
+tudom|Mostra todas as funções do sistema, separadas por assunto.
+rapido|Escolhe até três ações para ficarem sempre à mão no alto da tela.|É como deixar no balcão as ferramentas que você mais usa.
+qvai|Abre esta ação. Foi você que a colocou no alto.
+qpoe|Coloca esta ação no alto da tela. Se ela já estiver lá, tira.
+qtira|Tira esta ação do alto da tela. Ela continua no menu.
+qtecla|Cria uma tecla para esta ação: clique aqui e aperte uma letra. Depois é só usar Alt junto com a letra.|Alt e K abrindo o Caixa, por exemplo.
+qletra|Usa esta letra junto com a tecla Alt.
+gespera|Volta para esta venda que estava em espera.
+gnota|Abre esta nota para você conferir.
+atr|Mostra os clientes com conta vencida.
+cotap|Mostra quanto cada pessoa pode usar da Axia por dia. Aqui você muda o limite ou dá um extra só para hoje.|É como a franquia de internet do celular, mas por dia.
+cotapede|Pede à gerência para usar mais a Axia hoje. A resposta chega aqui mesmo.`;
 // ---------- passo a passo ----------
 // # código | assunto | título | resumo | comparação | ação que abre a tela | valor | 1 = só na Gestão
 // > passo | onde fica na tela (* na frente: abrir a tela já faz este passo)      ! dúvida | resposta
@@ -1145,9 +1170,26 @@ const GUIAS=String.raw`# vender|venda|Vender para um cliente|Do primeiro produto
 ! Não tenho todos os dados|Só o nome já serve para começar. O resto você completa outro dia.
 # limite|clientes|Mudar o limite de fiado de um cliente|Quanto ele pode dever para a loja.|Limite R$ 500,00: quando a dívida chega lá, a próxima venda fiada pede liberação.|ir|conta|1
 > Em Duplicatas a receber, escolha o cliente.|#cf
-> Abra a aba Crédito.|#main [data-a=ab][data-v=credito]
+> Abra a aba Crédito.|#main [data-a=ab][data-v=cad]
 > Mude o Limite de crédito e os Dias de atraso permitidos.
 > Confira o valor na tela. Ele já vale para a próxima venda.
+! O sistema não aceitou o limite|Limite muito alto só a direção define. Peça para ela mudar.
+# liberarcliente|clientes|Liberar um cliente por alguns dias|Ele tem dívida antiga ou passou do limite, mas você confia e quer vender.|É dar um crédito com data para acabar: até R$ 500,00, por 30 dias.|ir|conta|1
+> Em Duplicatas a receber, escolha o cliente.|#cf
+> Abra a aba Crédito.|#main [data-a=ab][data-v=cad]
+> Toque em Liberar este cliente.|#main [data-a=crlib]
+> Escreva até quanto ele pode comprar, por quantos dias e o motivo.
+> Toque em Liberar cliente. A equipe já pode vender para ele sem pedir a cada compra.
+! Eu liberei e a venda ainda pede liberação|É de propósito. Quem libera o cliente não faz a venda: outra pessoa precisa vender.
+! Quero parar antes|No mesmo lugar, toque em Encerrar agora.
+# limitestodos|equipe|Definir o limite de todos os clientes|O sistema olha quanto cada um compra a prazo e sugere o limite.|Quem compra R$ 200,00 por mês fica com R$ 300,00 de limite.|eu||1
+> *Toque na sua letra, no alto da tela, à direita.|#quem
+> Toque em Limites de crédito de todos. Só a direção vê esse botão.|#pop [data-a=axlimites]
+> Diga quantas vezes a média do mês o cliente pode dever, o maior limite e os dias de atraso.
+> Toque em Ver como fica. Nada é gravado ainda.
+> Leia os números. Se estiver bom, toque em Aplicar.
+! Fiz e me arrependi|Abra de novo e toque em Desfazer a última. Os limites voltam como estavam.
+! Mudei o limite de um cliente à mão|O sistema respeita. Quem você ajustou não muda junto com os outros.
 # novoproduto|produtos|Cadastrar um produto novo|Para poder vender e controlar o estoque.|É dar nome e preço para a mercadoria antes de pôr na prateleira.|kd|p|1
 > Antes, procure se ele já existe, para não ficar repetido.|[data-a=kd][data-v=p]
 > Toque em Novo.|#main [data-a=knovo]
@@ -1246,10 +1288,12 @@ const GUIAS=String.raw`# vender|venda|Vender para um cliente|Do primeiro produto
 > Estoque para conferir são produtos com saldo errado ou acabando.
 > Em cada quadro, toque em Abrir para ver a lista completa.
 # liberar|equipe|Aprovar um pedido de liberação|Um vendedor pediu para passar do limite.|É o vendedor perguntando "posso vender?" e você respondendo sim ou não.|ir|painel|1
-> *No menu, toque em Início. Os pedidos ficam em Esperando liberação.|[data-a=ir][data-v=painel]
+> *Quando alguém pede, aparece um aviso no alto da tela. Toque em Ver pedido. Se fechou o aviso, vá ao Início.|[data-a=ir][data-v=painel]
 > Leia quem pediu, para qual cliente e por quê.
 > Toque em Liberar para a venda ser concluída.|#main [data-a=lib]
 > Ou toque em Recusar. A venda fica guardada em espera.|#main [data-a=neglib]
+! Eu pedi e estou esperando|A resposta chega sozinha, no alto da sua tela. Não precisa sair do lugar.
+! O mesmo cliente pede toda hora|Libere o cliente por alguns dias, na aba Crédito da conta dele.
 ! Eu fiz o pedido e não consigo aprovar|É de propósito. Outra pessoa precisa aprovar, para a loja ficar mais segura.
 # novousuario|equipe|Dar acesso para uma pessoa da equipe|Cada pessoa entra com o próprio nome.|É dar uma chave da loja: cada um tem a sua.|eu||1
 > *Toque na sua letra, no alto da tela, à direita.|#quem
@@ -1258,6 +1302,7 @@ const GUIAS=String.raw`# vender|venda|Vender para um cliente|Do primeiro produto
 > Escolha a função: Vendedor vende. Caixa recebe. Estoque cuida da mercadoria. Gerente aprova.
 > Diga até quanto de desconto a pessoa pode dar.
 > Toque em Dar acesso e entregue a senha só para ela.
+! A pessoa mudou de função|No mesmo lugar, use Mudar função ou desconto. Vale na hora.
 ! A pessoa saiu da loja|No mesmo lugar, use Bloquear ou liberar acesso. O que ela fez continua guardado.
 # trocar|equipe|Trocar de pessoa no computador|Para cada venda ficar no nome certo.|É como passar o crachá.|eu|
 > *Toque na sua letra, no alto da tela, à direita.|#quem
@@ -1301,13 +1346,22 @@ const GUIAS=String.raw`# vender|venda|Vender para um cliente|Do primeiro produto
 > Toque em "O que é isto?", no alto da tela, e depois em qualquer coisa.|#oque
 > Está escrevendo em um campo? Aperte a tecla F1.
 > Quer mais? Dentro da explicação, toque em Ver passo a passo.
+# atalhorapido|aparelho|Criar um atalho rápido|Deixe no alto da tela o que você mais usa, com uma tecla só sua.|É como deixar no balcão as ferramentas do dia a dia.|ir|venda
+> Clique em Atalho rápido, no alto da tela. Se já tiver um, clique no mais ao lado dele.|.qk .qm
+> Procure a ação na lista e clique nela. Ela já aparece no alto.|#rl
+> Quer uma tecla? Clique em Criar tecla e aperte uma letra.|#rm
+> Pronto: aperte Alt junto com a letra, de qualquer tela.
+! Quantos posso ter?|Três na Gestão e três no Balcão. Cada pessoa tem os seus, neste computador.
+! No celular não aparece|O atalho rápido é do computador. No celular, o menu já fica embaixo.
 # usaria|aparelho|Perguntar ao assistente|Você escreve e ele procura a resposta nos dados da loja.|É como perguntar para um funcionário que conhece todos os papéis.|ia|
 > *Toque em Assistente. O campo de escrever aparece embaixo, no meio da tela.|#perg
 > Escreva a pergunta do seu jeito, como em uma mensagem, ou toque em uma pergunta pronta.
 > Aperte Enter ou toque na seta.|#iaenv
 > Leia a resposta. Para saber de onde veio o número, toque em Por que assim?
 > Para fechar, toque no X ou fora da conversa. Ela continua lá quando você voltar.
+! O que é a Axia?|É o nome do assistente. A bolinha de vidro no canto é ela: toque para perguntar.
 ! Não achei o Assistente|Ele só aparece quando o dono da loja liga.
+! Apareceu que a minha cota acabou|Cada pessoa pode ter um limite por dia. Ele volta à 0h. Se precisar antes, toque em Pedir mais por hoje: o pedido vai para a gerência.
 ! Ele pode mudar alguma coisa?|Não. Ele só consulta. Quem grava é sempre você.
 # seminternet|problemas|A internet caiu|O que fazer enquanto não volta.|É como o telefone sem sinal: não adianta falar, espere voltar.|ir|venda
 > Veja se outros sites abrem. Se não abrem, o problema é a internet.
@@ -1349,11 +1403,11 @@ const DC=new Map(Object.entries(DICA).map(([k,v])=>[nz(k),{x:v}]));
 const ASS=[['venda','Vender','venda'],['receber','Receber','livro'],['caixa','Caixa','dinheiro'],['clientes','Clientes','pessoa'],['produtos','Produtos','caixa'],['estoque','Estoque','lista'],['compras','Compras','baixar'],['pagar','Contas da loja','data'],['relatorios','Relatórios','barras'],['equipe','Equipe e regras','cadeado'],['aparelho','Este aparelho','tela'],['problemas','Deu problema?','lampada']];
 const GU=new Map();{let g;for(const l of GUIAS.trim().split('\n')){const p=l.slice(1).trim().split('|');if(l[0]=='#'){const[k,as,t,s,m,a,v,ges]=p;GU.set(k,g={k,as,t,s,m,a,v:v||'',ges:ges=='1',p:[],d:[]})}else if(l[0]=='>')g.p.push({x:p[0].replace(/^\*/,''),s:p[1]||'',ok:p[0][0]=='*'});else if(l[0]=='!')g.d.push({q:p[0],r:p[1]})}}
 // palavras que as pessoas usam e que não estão nos títulos
-const FALAS={vender:'venda balcao atender passar produto fazer',fiado:'prazo caderneta pendurar pendura crediario conta depois',espera:'orcamento reserva guardar carrinho preco cotacao depois segurar',desconto:'abatimento abaixar barato menos',corrigir:'errado errei erro mudar alterar trocar reabrir editar consertar',cancelar:'desistiu apagar excluir anular estornar desfazer',devolver:'devolver devolveu devolucao troca trocar voltar defeito quebrado trouxe',verpreco:'quanto custa valor tem saldo consulta',receber:'pagou pagamento divida deve devendo fiado baixa quitar cobrar',parcelar:'dividir vezes acordo renegociar parcela reparcelar',abrircaixa:'troco comecar dia turno troco iniciar',gaveta:'dinheiro troco sangria retirada retirar cofre troco despesa suprimento tirar',fecharcaixa:'caixa nao bateu fechamento bateu falta sobra diferenca conferir turno fim',encerrardia:'fechar loja fim do dia encerrar reabrir ontem',entregadepois:'entrega futura entregar levar outro dia caminhao separar guardar expedir montar buscar',comissao:'vendedor ganha percentual porcentagem quanto ganhou premio',novocliente:'cadastro cadastrar pessoa freguesa fregues',limite:'credito bloquear liberar quanto pode',novoproduto:'cadastro cadastrar mercadoria item',unidade:'saco metro peca milheiro medida sigla quilo caixa',mudarpreco:'trocar preco mudo mudar preco aumentar abaixar valor reajuste margem',etiqueta:'prateleira imprimir adesivo codigo barras',verestoque:'produto saldo quantidade tem acabando acabou falta faltando sem zerado negativo',movimentos:'historico extrato sumiu saldo errado',contar:'inventario contagem acertar acerto saldo errado conferir',perda:'saco quebrado quebrou estragou molhou venceu sumiu uso consumo doacao',chegou:'nota fornecedor xml entrada compra caminhao descarga recebi mercadoria',oquecomprar:'reposicao pedido lista falta acabando',novaconta:'boleto luz agua aluguel salario despesa lancar',pagar:'paguei quitar fornecedor boleto baixa',notafiscal:'nf nfe nfce cupom danfe emitir contador',relatorio:'planilha excel imprimir lista numeros lucro filtro',inicio:'painel numeros lucro margem dono',liberar:'aprovar autorizar permissao gerente pedido',novousuario:'saiu funcionario acesso login senha bloquear demitido equipe pessoa',trocar:'sair usuario outra pessoa login',config:'configuracao juros multa comissao regra ajuste',aparencia:'cor cores escuro claro noite letra fonte tamanho maior aumentar tema icone visual enxergar pequena personalizar',celular:'aplicativo app instalar telefone android iphone',acharfuncao:'onde procurar buscar menu',usarajuda:'informacao explicacao duvida suporte',seminternet:'caiu conexao rede wifi lento gravou',engano:'errado errei desfazer apagar querer',apagado:'nao funciona cinza travado clicar',senha:'trocar mudar entrar esqueci login acesso'};
+const FALAS={vender:'venda balcao atender passar produto fazer',fiado:'prazo caderneta pendurar pendura crediario conta depois',espera:'orcamento reserva guardar carrinho preco cotacao depois segurar',desconto:'abatimento abaixar barato menos',corrigir:'errado errei erro mudar alterar trocar reabrir editar consertar',cancelar:'desistiu apagar excluir anular estornar desfazer',devolver:'devolver devolveu devolucao troca trocar voltar defeito quebrado trouxe',verpreco:'quanto custa valor tem saldo consulta',receber:'pagou pagamento divida deve devendo fiado baixa quitar cobrar',parcelar:'dividir vezes acordo renegociar parcela reparcelar',abrircaixa:'troco comecar dia turno troco iniciar',gaveta:'dinheiro troco sangria retirada retirar cofre troco despesa suprimento tirar',fecharcaixa:'caixa nao bateu fechamento bateu falta sobra diferenca conferir turno fim',encerrardia:'fechar loja fim do dia encerrar reabrir ontem',entregadepois:'entrega futura entregar levar outro dia caminhao separar guardar expedir montar buscar',comissao:'vendedor ganha percentual porcentagem quanto ganhou premio',novocliente:'cadastro cadastrar pessoa freguesa fregues',limite:'credito bloquear liberar quanto pode',novoproduto:'cadastro cadastrar mercadoria item',unidade:'saco metro peca milheiro medida sigla quilo caixa',mudarpreco:'trocar preco mudo mudar preco aumentar abaixar valor reajuste margem',etiqueta:'prateleira imprimir adesivo codigo barras',verestoque:'produto saldo quantidade tem acabando acabou falta faltando sem zerado negativo',movimentos:'historico extrato sumiu saldo errado',contar:'inventario contagem acertar acerto saldo errado conferir',perda:'saco quebrado quebrou estragou molhou venceu sumiu uso consumo doacao',chegou:'nota fornecedor xml entrada compra caminhao descarga recebi mercadoria',oquecomprar:'reposicao pedido lista falta acabando',novaconta:'boleto luz agua aluguel salario despesa lancar',pagar:'paguei quitar fornecedor boleto baixa',notafiscal:'nf nfe nfce cupom danfe emitir contador',relatorio:'planilha excel imprimir lista numeros lucro filtro',inicio:'painel numeros lucro margem dono',liberar:'aprovar autorizar permissao gerente pedido aviso esperando resposta',liberarcliente:'fiado devendo divida antiga atrasado confiar periodo dias credito prazo',limitestodos:'credito fiado media calcular lote todos clientes regra',novousuario:'funcao cargo gerente promover desconto saiu funcionario acesso login senha bloquear demitido equipe pessoa',trocar:'sair usuario outra pessoa login',config:'configuracao juros multa comissao regra ajuste',aparencia:'cor cores escuro claro noite letra fonte tamanho maior aumentar tema icone visual enxergar pequena personalizar',celular:'aplicativo app instalar telefone android iphone',acharfuncao:'onde procurar buscar menu',usarajuda:'informacao explicacao duvida suporte',seminternet:'caiu conexao rede wifi lento gravou',engano:'errado errei desfazer apagar querer',apagado:'nao funciona cinza travado clicar',senha:'trocar mudar entrar esqueci login acesso'};
 
 // ---------- do que trata cada coisa e qual passo a passo combina ----------
-const GT=new Map(Object.entries({limite:'limite credito,limite de credito,limite,limite de atraso dias,dias de atraso permitidos,limite restante',mudarpreco:'trocar preco preco de venda,preco atual,preco novo,margem atual,margem fixa %,sugestao',unidade:'unidade comercial,unidade tributavel,unidade,und,un,medida',oquecomprar:'reposicao minimo,reposicao,minimo,abaixo do minimo,comprar,dura,venda por semana',fiado:'crediario,condicao,condicao padrao,a prazo,primeiro vencimento',desconto:'desconto geral %,desconto geral,desc %,desconto,desconto maximo %',contar:'saldo negativo,contado,o que contar,produtos tem saldo negativo',abrircaixa:'troco inicial,troco inicial na gaveta r$',fecharcaixa:'esperado,diferenca,nao entra na contagem',entregadepois:'entregar depois,entrega futura,ent futura/ord entrega',comissao:'comissao,comissao a vista %,comissao a prazo %,comissao vem de',novousuario:'perfil,senha inicial 8 caracteres ou mais',movimentos:'saldo depois,tipo de movimento',devolver:'devolvido,voltou'}).flatMap(([g,l])=>l.split(',').map(t=>[t,g])));
-const GB=Object.fromEntries(Object.entries({vender:'venda,fim,concluir,cli,tira,linha,pg,addp,sq',espera:'esp,imp',fiado:'cred',parcelar:'rep',receber:'receber,tudo,conta,ab,est',gaveta:'avu,favu',fecharcaixa:'fecx,notas',encerrardia:'dia,diap',entregadepois:'efpv,fefpv,mproc',abrircaixa:'abcx',novaconta:'novac,fnovac',pagar:'pag1,pagv,pg1,estp,pv',chegou:'axxml,axnota,lancar,dnt,vn,sgp,mant,ligar,estn,simu',perda:'acer,facer,acerk',contar:'esq:c,cgc,cgv,cgf,contn,contn2',movimentos:'esq:m,emv,estm',etiqueta:'esq:e,eqt,eql,eqm,ketq',corrigir:'corr,vver,vhj,clonv',cancelar:'cvd',devolver:'dev,dvn,dve,fdev,dvtd,festd',liberar:'lib,neglib,pedir',novousuario:'axusuarios,axacesso',trocar:'sai',aparencia:'tema,dens,mov,apa,av,avp,avpr,avfab,avdes,avex,avcop,avcol,avarq,avab',celular:'instalar',acharfuncao:'pal,mapa,menu,modo',usarajuda:'oque,aut',relatorio:'rcsv,rfil,rlimpa,rfav,rord,rg,impr',verpreco:'prod',engano:'canc,desf',novocliente:'novacli'}).flatMap(([g,l])=>l.split(',').map(a=>[a,g])));
+const GT=new Map(Object.entries({liberarcliente:'pode comprar a prazo ate r$,por quantos dias',limitestodos:'quantas vezes a media do mes,maior limite automatico r$,dias de atraso aceitos',limite:'limite credito,limite de credito,limite,limite de atraso dias,dias de atraso permitidos,limite restante',mudarpreco:'trocar preco preco de venda,preco atual,preco novo,margem atual,margem fixa %,sugestao',unidade:'unidade comercial,unidade tributavel,unidade,und,un,medida',oquecomprar:'reposicao minimo,reposicao,minimo,abaixo do minimo,comprar,dura,venda por semana',fiado:'crediario,condicao,condicao padrao,a prazo,primeiro vencimento',desconto:'desconto geral %,desconto geral,desc %,desconto,desconto maximo %',contar:'saldo negativo,contado,o que contar,produtos tem saldo negativo',abrircaixa:'troco inicial,troco inicial na gaveta r$',fecharcaixa:'esperado,diferenca,nao entra na contagem',entregadepois:'entregar depois,entrega futura,ent futura/ord entrega',comissao:'comissao,comissao a vista %,comissao a prazo %,comissao vem de',novousuario:'perfil,senha inicial 8 caracteres ou mais',movimentos:'saldo depois,tipo de movimento',devolver:'devolvido,voltou'}).flatMap(([g,l])=>l.split(',').map(t=>[t,g])));
+const GB=Object.fromEntries(Object.entries({vender:'venda,fim,concluir,cli,tira,linha,pg,addp,sq',espera:'esp,imp',fiado:'cred',parcelar:'rep',receber:'receber,tudo,conta,ab,est',gaveta:'avu,favu',fecharcaixa:'fecx,notas',encerrardia:'dia,diap',entregadepois:'efpv,fefpv,mproc',abrircaixa:'abcx',novaconta:'novac,fnovac',pagar:'pag1,pagv,pg1,estp,pv',chegou:'axxml,axnota,lancar,dnt,vn,sgp,mant,ligar,estn,simu',perda:'acer,facer,acerk',contar:'esq:c,cgc,cgv,cgf,contn,contn2',movimentos:'esq:m,emv,estm',etiqueta:'esq:e,eqt,eql,eqm,ketq',corrigir:'corr,vver,vhj,clonv',cancelar:'cvd',devolver:'dev,dvn,dve,fdev,dvtd,festd',liberar:'lib,neglib,pedir',liberarcliente:'crlib,crenc',limitestodos:'axlimites',senha:'axsenha',novousuario:'axusuarios,axacesso,axequipe',trocar:'sai',aparencia:'tema,dens,mov,apa,av,avp,avpr,avfab,avdes,avex,avcop,avcol,avarq,avab',celular:'instalar',acharfuncao:'pal,mapa,menu,modo',usarajuda:'oque,aut',relatorio:'rcsv,rfil,rlimpa,rfav,rord,rg,impr',verpreco:'prod',engano:'canc,desf',novocliente:'novacli'}).flatMap(([g,l])=>l.split(',').map(a=>[a,g])));
 const GD={fim:'vender',cli:'vender',imp:'espera',cred:'fiado',prod:'verpreco',avu:'gaveta',notas:'fecharcaixa',corr:'corrigir',vhj:'corrigir',verv:'corrigir',cvd:'cancelar',dev:'devolver',dvv:'devolver',dve:'devolver',rep:'parcelar',acer:'perda',novac:'novaconta',pag:'pagar',pg1:'pagar',est:'receber',estp:'pagar',estn:'chegou',inst:'celular'};
 // a chave da tela aberta: um cadastro, um relatório ou uma tela comum
 const aqui=()=>S.tela=='mod'?'m:'+S.mo.k:S.tela=='rel'&&S.rq.k?'r:'+S.rq.k:'t:'+telaK();
@@ -1517,7 +1571,7 @@ I.autq=t=>{S.aq=t.value;S.ag='';S.at=''};
 // ---------- "Fazer junto comigo": um cartão mostra o passo e acende o lugar certo ----------
 const jt=cria('div',{id:'junto',popover:'manual',role:'status'}), luz=cria('div',{id:'luz',popover:'manual','aria-hidden':'true'});document.body.append(luz,jt);
 let J=null,rel;
-const vis=e=>e.getClientRects().length&&getComputedStyle(e).visibility!='hidden', alvoJ=()=>{const s=J?.g.p[J.i]?.s;return s?[...document.querySelectorAll(s)].find(vis):null};
+const vis=e=>e.getClientRects().length&&getComputedStyle(e).visibility!='hidden', alvoJ=()=>{const s=J?.g.p[J.i]?.s;if(!s)return null;const e=[...document.querySelectorAll(s)].find(vis);if(e)return e;/* o item está dentro de uma área fechada do menu do alto: aponta a área */const m=s.match(/^\[data-a=(\w+)\](?:\[data-v=(\w+)\])?$/),l=s=='#oque'?['#quem']:m?[`.nvm [data-ac~="${m[1]}|${m[2]||''}"]`,'.nvm [data-pn=tudo]']:[];return l.map(x=>document.querySelector(x)).find(x=>x&&vis(x))||null};
 function comecaJ(g){J={g,i:Math.max(0,g.p.findIndex(p=>!p.ok)),r:0};clearInterval(rel);rel=setInterval(tica,260);pintaJ()}
 function paraJ(){J=null;clearInterval(rel);for(const e of[jt,luz])if(e.matches(':popover-open'))e.hidePopover()}
 function anda(n){if(!J)return;J.i+=n;J.r=0;if(J.i>=J.g.p.length){const t=J.g.t;paraJ();return avisa(`Pronto! Você terminou: ${t}.`)}J.i=Math.max(0,J.i);pintaJ()}
