@@ -815,57 +815,23 @@ class Campo {
   calma(ja = true) { this.t.forEach(clearTimeout); this.t = []; this.el.classList.remove('pensa', 'solta', 'volta'); this.on(false); if (ja) this.x(30, 0); }
 }
 
-/* A passagem para a versão nova. O aviso em si não mexe na tela: o brilho dele é só CSS (.nvfz, em index.html).
-   No clique, a tela velha fica parada por cima da nova enquanto a loja abre; então uma onda só, bem forte, varre a janela, e por onde ela passa a tela já é a nova.
-   Isso usa a passagem entre páginas do próprio navegador. Onde ela não existe, um círculo de luz cobre a tela e a página recarrega. */
-const MARE = (() => {
-  const MP = 4, NS = 'http://www.w3.org/2000/svg', { min, max, hypot, exp, sign, abs, round } = Math, lim = (x, a = 0, b = 1) => min(b, max(a, x)), sua = (a, b, x) => (x = lim((x - a) / (b - a)), x * x * (3 - 2 * x));
-  const img = (W, H, fn, mp = MP) => { const w = max(1, round(W / mp)), h = max(1, round(H / mp)), c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d'), d = x.createImageData(w, h), p = d.data; for (let j = 0, i = 0; j < h; j++) for (let a = 0; a < w; a++, i += 4) { const v = fn((a + .5) * W / w, (j + .5) * H / h); p[i] = v[0]; p[i + 1] = v[1]; p[i + 2] = v[2]; p[i + 3] = v[3]; } x.putImageData(d, 0, 0); return c.toDataURL(); };
-  const so = i => [0, 1, 2].map(j => [0, 1, 2, 3, 4].map(q => +(j === i && q === i)).join(' ')).join(' ') + ' 0 0 0 1 0';
-  const cinza = '<feFlood flood-color="rgb(128,128,128)" result="g"/>', im = r => `<feImage data-i="${r}" preserveAspectRatio="none" result="${r}"/>`;
-  // uma busca por cor: o azul dobra mais que o vermelho, como na borda do vidro
-  const cores = l => l.map((c, i) => `<feDisplacementMap in="SourceGraphic" in2="m" xChannelSelector="R" yChannelSelector="G" scale="0" data-c="${c}"/><feColorMatrix values="${so(i)}" result="c${i}"/>`).join('') + '<feComposite in="c0" in2="c1" operator="arithmetic" k2="1" k3="1" result="c01"/><feComposite in="c01" in2="c2" operator="arithmetic" k2="1" k3="1" result="t"/>';
-  let svg; const filtro = (id, h) => { if (!svg) { svg = document.createElementNS(NS, 'svg'); svg.setAttribute('aria-hidden', 'true'); svg.style.cssText = 'position:absolute;width:0;height:0'; document.body.append(svg); } document.getElementById(id)?.remove(); const f = document.createElementNS(NS, 'filter'); f.id = id; f.setAttribute('color-interpolation-filters', 'sRGB'); f.setAttribute('filterUnits', 'userSpaceOnUse'); f.innerHTML = h; svg.append(f); return f; };
-  const caixa = (e, x, y, w, h) => { e.setAttribute('x', x); e.setAttribute('y', y); e.setAttribute('width', w); e.setAttribute('height', h); }, dobra = (f, v) => f.querySelectorAll('feDisplacementMap').forEach(d => d.setAttribute('scale', (v * d.dataset.c).toFixed(1)));
-  const pode = () => CURVA && !calmo.matches;
-  /* ---------- a página velha se despede ---------- */
+/* A passagem para a versão nova, sem efeito nenhum sobre a tela: a tela velha fica parada até a loja abrir e a nova aparece num esmaecer curto.
+   Usa a passagem entre páginas do próprio navegador. Onde ela não existe, a página só recarrega. */
+const TROCA = (() => {
   const recarrega = () => location.reload();
-  const parte = async x => {
-    if (calmo.matches) return recarrega(); const r = x.getBoundingClientRect(), o = { x: r.left + r.width / 2, y: r.top + r.height / 2 };
-    if (pode() && 'onpagereveal' in window && 'onpageswap' in window) {
-      try { sessionStorage.axvira = JSON.stringify(o); } catch { return recarrega(); }
-      location.replace(location.pathname + location.search); setTimeout(recarrega, 6000); return;
-    }
-    const d = document.createElement('div'), R = hypot(max(o.x, innerWidth - o.x), max(o.y, innerHeight - o.y)) * 1.15; d.className = 'nvveu'; d.style.cssText = `left:${o.x - R}px;top:${o.y - R}px;width:${2 * R}px;height:${2 * R}px`; document.documentElement.append(d);
-    try { await d.animate([{ transform: 'scale(0)' }, { transform: 'none' }], { duration: 650, easing: 'cubic-bezier(.5,0,.4,1)', fill: 'forwards' }).finished; } catch { } recarrega();
+  const parte = () => {
+    if (calmo.matches || !('onpagereveal' in window && 'onpageswap' in window)) return recarrega();
+    try { sessionStorage.axvira = '1'; } catch { return recarrega(); }
+    location.replace(location.pathname + location.search); setTimeout(recarrega, 6000);
   };
-  /* ---------- a página nova chega por dentro da onda ---------- */
-  // devolve a função que solta a onda; cedo é chamada se a passagem acabar antes de a loja abrir
+  // devolve a função que mostra a tela nova; cedo é chamada se a passagem acabar antes de a loja abrir
   const chega = cedo => {
-    const V = window.AXIS_VIRA; delete window.AXIS_VIRA; if (!V) return null; const R = document.documentElement, { t, o } = V; let solta = 0, acabou = false, qz, crista = .78; const lm = document.getElementById('nvlm');
-    t.finished.catch(() => { }).then(() => { acabou = true; cancelAnimationFrame(qz); clearTimeout(V.fim); R.removeAttribute('data-vira'); f?.remove(); lm.remove(); if (!solta) cedo(); });
-    const W = innerWidth, H = innerHeight, longeR = hypot(max(o.x, W - o.x), max(o.y, H - o.y)), RF = longeR / .56, T = 1700;
-    const anel = (r, c, s) => exp(-(((r - c) / s) ** 2)), f = filtro('mare-t', im('a') + im('l') + cinza + '<feMerge result="m"><feMergeNode in="g"/><feMergeNode in="a"/></feMerge>' + cores([.9, 1, 1.1]) + '<feMerge><feMergeNode in="t"/><feMergeNode in="l"/></feMerge>'), A = f.querySelector('[data-i=a]'), L = f.querySelector('[data-i=l]'), G = 640;
-    A.setAttribute('href', img(G, G, (x, y) => { const a = x / G * 2 - 1, b = y / G * 2 - 1, r = hypot(a, b) || 1, e = min(1, anel(r, crista, .075) + .38 * anel(r, .58, .05) + .16 * anel(r, .43, .04)); return [128 + 127 * a / r * e, 128 + 127 * b / r * e, 128, 255 * (r < 1)]; }, 1));
-    L.setAttribute('href', img(G, G, (x, y) => { const r = hypot(x / G * 2 - 1, y / G * 2 - 1); return [226, 216, 255, 255 * lim(.20 * anel(r, crista + .012, .034) + .34 * anel(r, crista + .02, .008) + .05 * anel(r, .58, .03))]; }, 1));
-    caixa(f, 0, 0, W, H); 
-    // até o mapa chegar à placa de vídeo nada se curva, senão a tela inteira dá um salto
-    let pronto = false; Promise.all([A, L].map(e => { const i = new Image(); i.src = e.getAttribute('href'); return i.decode(); })).then(() => setTimeout(() => { pronto = true; }, 60), () => { });
-    const poe = (r, s) => { r = max(1, r); for (const e of [A, L]) caixa(e, (o.x - r).toFixed(1), (o.y - r).toFixed(1), (2 * r).toFixed(1), (2 * r).toFixed(1)); dobra(f, pronto ? -s : 0); }; poe(1, 0);
-    const passo = u => u ** 1.45; let ini = 0, an = null;
-    const roda = ts => {
-      if (acabou) return; qz = requestAnimationFrame(roda); ini ||= ts;
-      if (!an) { // espera: a tela velha segue ondulando em volta do aviso
-        const c = 1150, u = ((ts - ini) % c) / c; poe(40 + 380 * (1 - (1 - u) ** 1.6), 34 * sua(0, .15, u) * (1 - sua(.4, .9, u))); caixa(L, -9, -9, 1, 1);
-        if (solta && (u > .8 || u < .05)) { const k = [...Array(41)].map((_, i) => { const r = max(1, RF * passo(i / 40)); return { opacity: 1, maskSize: `${2 * r}px ${2 * r}px`, maskPosition: `${o.x - r}px ${o.y - r}px` }; }); an = R.animate(k, { duration: T, fill: 'forwards', pseudoElement: '::view-transition-new(root)' }); an.finished.then(() => t.skipTransition(), () => { }); }
-        return;
-      }
-      const u = lim((an.currentTime || 0) / T); poe(RF * passo(u), min(175, 90 + W * .06) * sua(0, .16, u) * (1 - .75 * sua(.62, 1, u)));
-    };
-    t.ready.then(() => { qz = requestAnimationFrame(roda); }, () => { });
-    return () => { solta = 1; };
+    const V = window.AXIS_VIRA; delete window.AXIS_VIRA; if (!V) return null; const R = document.documentElement, t = V.t; let solta = false;
+    t.finished.catch(() => { }).then(() => { clearTimeout(V.fim); R.removeAttribute('data-vira'); if (!solta) cedo(); });
+    return () => { solta = true; t.ready.then(() => R.animate({ opacity: [0, 1] }, { duration: 200, easing: 'ease-out', fill: 'forwards', pseudoElement: '::view-transition-new(root)' }).finished).catch(() => { }).then(() => t.skipTransition()); };
   };
   return { parte, chega };
 })();
-return { MARE, $, $$, LEVE, calmo, CURVA, VD, LAM, lente, sobe, GOTA, poeGota, JAN, poeJan, LAM, FITA3D, Axia, GRAV, LUZ, AR, Campo };
+
+return { TROCA, $, $$, LEVE, calmo, CURVA, VD, LAM, lente, sobe, GOTA, poeGota, JAN, poeJan, LAM, FITA3D, Axia, GRAV, LUZ, AR, Campo };
 })();

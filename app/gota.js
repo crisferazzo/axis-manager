@@ -3,7 +3,7 @@
    index.html chama liga() uma vez, com as funções e os dados de que isto precisa. */
 window.AXIS_GOTA = (() => {
 'use strict';
-const { $, $$, LEVE, calmo, lente, sobe, GOTA, poeGota, JAN, poeJan, LAM, FITA3D, Axia, GRAV, LUZ, AR, Campo, MARE } = window.AXIS_FORMAS;
+const { $, $$, LEVE, calmo, lente, sobe, GOTA, poeGota, JAN, poeJan, LAM, FITA3D, Axia, GRAV, LUZ, AR, Campo, TROCA } = window.AXIS_FORMAS;
 delete window.AXIS_FORMAS;
 let X, A, I, ic, esc, tl0 = '';
 const R = document.documentElement, largo = matchMedia('(min-width:960px)'), desk = () => largo.matches, MOLA = 'cubic-bezier(.2,.85,.2,1)';
@@ -361,7 +361,7 @@ const alto1 = () => {
 };
 return {
   liga(x) {
-    X = x; ({ A, I, ic, esc } = x); LEVE.comeca(); X.AX.mare = { ...MARE, vidro: p => { $('.nvv', p).innerHTML = LAM; const l = $('.nvv', p), f = () => p.offsetWidth && lente(l, l.offsetWidth, l.offsetHeight, parseFloat(getComputedStyle(l).borderTopLeftRadius) || 29, 20, 38); f(); new ResizeObserver(f).observe(l); } }; monta(); poeAcoes(); ouve(); teclado(); contaRpc(); ligaAxia(); entrada();
+    X = x; ({ A, I, ic, esc } = x); LEVE.comeca(); X.AX.troca = { ...TROCA, vidro: p => { $('.nvv', p).innerHTML = LAM; const l = $('.nvv', p), f = () => p.offsetWidth && lente(l, l.offsetWidth, l.offsetHeight, parseFloat(getComputedStyle(l).borderTopLeftRadius) || 29, 20, 38); f(); new ResizeObserver(f).observe(l); } }; monta(); poeAcoes(); ouve(); teclado(); contaRpc(); ligaAxia(); entrada();
     x.troca.painel(painel); x.troca.graf(graf); x.troca.pop(poePop); x.troca.chat(poeChat); x.troca.pendencias(f => () => [...COTA.pedidos.map(c => ['ia', `${c.n} pediu mais uso da Axia`, `às ${c.pediu}, só para hoje`, 'cotap', '']), ...f()]);
     x.troca.depois(d0 => () => { d0(); if (!X.eu() || naPorta() && !$('#portao').classList.contains('indo')) return; R.dataset.tela = X.S().tela; alto1(); LGV.poe(); avisoNovo(); if (temIA() && COTA.quem !== X.eu()) COTA.le(); });
     if (location.hostname === 'localhost') window.AXIS_G = { PN, LGV, AXV, ARX, COTA, LEVE, GRAV, CP: () => CP, mostra, solta, decide, acoes, QK: () => QK };
