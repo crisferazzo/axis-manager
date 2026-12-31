@@ -26,7 +26,9 @@ const MOD = lista([
   ['vender', 'orc pve sep cnf cdi cdr efm efe prm crn gar vis age cla gru pra bai cid uf'],
   ['estoque', 'sep cnf cmo cex efm efe gar ace inv oen osa prd tsa ten for tra cat csu fab loc uni gmo pxf pxc pgr gra car ncm ces atr sol pco ndg dco prm rea bal pri'],
   ['contas', 'dup dap for tdu plc cdc cco ccl cxg chq adi bol'], ['receber2', 'dup dar tdu'], ['caixa', 'acx'], ['credito', 'liv'], ['livre', 'rec com']]);
-const TELA = { painel: 'admin|tvendas2|receber2|contas', venda: 'vender', conta: 'receber|caixa', caixa: 'caixa', estoque: 'estoque', nota: 'estoque', pagar: 'contas', fiscal: 'admin', equipe: 'admin', dev: 'vender', rel: () => O.rg.some(([, l]) => l.some(podeRel)) };
+const temFin = () => !!acc() && 'fin' in acc(), temRh = () => !!acc() && acc().n?.ficha != null;
+const AFIN = v => temFin() && pode({ cobranca: 'receber2', bancos: 'saldo2' }[v] || 'contas|receber2|saldo2'), ARH = () => temRh() && pode('ficha2');
+const TELA = { fin: () => AFIN(''), rh: ARH, painel: 'admin|tvendas2|receber2|contas', venda: 'vender', conta: 'receber|caixa', caixa: 'caixa', estoque: 'estoque', nota: 'estoque', pagar: 'contas', fiscal: 'admin', equipe: 'admin', dev: 'vender', rel: () => O.rg.some(([, l]) => l.some(podeRel)) };
 const FIC = { c: 'vender|receber|caixa', p: 'vender|estoque|admin', v: 'vender|tvendas' };
 const deQual = k => k === 'c' ? 'vender' : k === 'p' ? 'estoque' : 'vender', doMod = k => /^cf[gl]$/.test(k) ? 'dono' : MOD[k] || 'admin';
 const podeRel = k => pode(REL[k] || 'admin');
@@ -34,12 +36,12 @@ const ACT = {
   ...lista([['vender', 'pcli imp imtp pimp pimpv pimf pjun pher esp concluir pedir corr fcorr dvt fdev vpara add vcli vnovo vgrava'], ['vender|credito', 'cred'], ['caixa', 'receber avu favu fecx abcx'], ['cancelar', 'cvd fcvd festd'], ['credito', 'lib neglib crlib crenc'],
     ['admin', 'dia diap est fest rep frep simu senl fis nfv nfe emi nfd nfx cce'], ['dono', 'axlimites'], ['contas', 'novac fnovac pag1 pagv fpgto estp festp comp'], ['estoque', 'esq acer facer estm festm cgc cgv cgf mant lancar estn festn neg virt precos'],
     ['receber2', 'atr'], ['tvendas|vender', 'vhj vver'], ['exportar', 'rcsv iaex'], ['axia', 'ia iaon perg pergt'], ['vender|estoque|caixa|admin', 'prod']]),
-  equipe: v => v === 'aparelhos' && !temAp ? false : 'admin',
-  ir: v => v === 'meu' ? casa()[1] === 'meu' : TELA[v] || 'livre', kd: v => FIC[v] || 'admin', mod: v => MOD[v] || 'admin', rel: v => v ? REL[v] || 'admin' : TELA.rel(), rg: v => v === 'Meus relatórios' || !v ? TELA.rel() : !!O.rg.find(g => g[0] === v)?.[1].some(podeRel),
+  equipe: v => v === 'aparelhos' && !temAp ? false : 'admin', fin: AFIN, rh: ARH,
+  ir: v => { const e = v === 'meu' ? temRh() || casa()[1] === 'meu' : TELA[v] || 'livre'; return typeof e === 'function' ? e() : e; }, kd: v => FIC[v] || 'admin', mod: v => MOD[v] || 'admin', rel: v => v ? REL[v] || 'admin' : TELA.rel(), rg: v => v === 'Meus relatórios' || !v ? TELA.rel() : !!O.rg.find(g => g[0] === v)?.[1].some(podeRel),
   conta: () => 'receber|caixa', kfic: v => /^c/.test(v) ? FIC.c : 'livre', cria: v => deQual(v), knovo: () => deQual(S().kd.k), kclona: () => deQual(S().kd.k), ksalva: () => deQual(S().kd.k),
   mnovo: () => doMod(S().mo.k), msalva: () => doMod(S().mo.k), mproc: () => doMod(S().mo.k), mcanc: () => doMod(S().mo.k)
 };
-const podeIr = (a, v = '') => { if (!acc() || !O) return true; const e = Object.hasOwn(ACT, a) ? ACT[a] : null, r = typeof e === 'function' ? e(v) : e; return r == null ? true : typeof r === 'boolean' ? r : pode(r); };
+const podeIr = (a, v = '') => { if (!acc() || !O) return !/^(fin|rh)$/.test(a); const e = Object.hasOwn(ACT, a) ? ACT[a] : null, r = typeof e === 'function' ? e(v) : e; return r == null ? true : typeof r === 'boolean' ? r : pode(r); };
 const so = (l, i = 1) => l.filter(x => !x || podeIr(x[i], x[i + 1] ?? ''));
 const ENT = { clientes: FIC.c, produtos: FIC.p, vendas: FIC.v, itens_venda: 'tvendas2', parcelas_receber: 'receber2', contas_pagar: 'contas', movimentos_estoque: 'estoque', caixa: 'caixa|tvendas2', notas_entrada: 'estoque', devolucoes: FIC.v, liberacoes: 'credito|vender' };
 const podeEnt = k => !acc() || (/^mod:/.test(k) ? podeIr('mod', k.slice(4).split('_')[0]) : pode(ENT[k] || 'admin'));
@@ -47,11 +49,12 @@ const FICHA = { v: 'vender', c: 'vender', r: 'caixa', e: 'estoque', x: 'caixa', 
 const NAO = 'O seu acesso não faz isto. Peça a um admin da loja.';
 
 /* ---------- por onde a pessoa entra ---------- */
-const modos = () => { if (!acc()) return X.chefe() || X.EU()?.papel === 'estoque' ? ['g', 'b'] : ['b']; const g = pode('admin|estoque|contas|receber2|tvendas2'); return [g && 'g', (pode('vender|caixa') || !g && pode('receber')) && 'b'].filter(Boolean); };
+const modos = () => { if (!acc()) return X.chefe() || X.EU()?.papel === 'estoque' ? ['g', 'b'] : ['b']; const g = pode('admin|estoque|contas|receber2|tvendas2') || TELA.fin() || ARH(); return [g && 'g', (pode('vender|caixa') || !g && pode('receber')) && 'b'].filter(Boolean); };
 const casa = m => {
   if (!acc()) { const p = X.EU()?.papel; m ??= X.chefe() || p === 'estoque' ? 'g' : 'b'; return [m, m === 'b' ? 'venda' : p === 'estoque' ? 'estoque' : 'painel']; }
   const l = modos(); if (!l.length) return ['g', 'meu']; if (!l.includes(m)) m = X.chefe() || !l.includes('b') || acc().perfil !== 'atendente' ? l[0] : 'b';
-  return [m, m === 'b' ? ['venda', 'caixa', 'conta'].find(t => pode(TELA[t])) : ['painel', 'estoque', 'pagar', 'conta'].find(t => pode(TELA[t]))];
+  const p = { financeiro: 'fin', rh: 'rh' }[acc().perfil], vai = t => podeIr('ir', t);
+  return [m, m === 'b' ? ['venda', 'caixa', 'conta'].find(vai) : [p, 'painel', 'fin', 'estoque', 'pagar', 'conta', 'rh'].find(t => t && vai(t))];
 };
 // se a tela aberta deixou de valer, vai para a primeira que vale
 const vale = t => {
@@ -70,9 +73,11 @@ const arruma = () => {
   const poe = (d, o) => { d.length = 0; for (const [n, f, l] of o) { const i = l.filter(m => podeIr(m[0], m[1])).map(m => [...m]); if (i.length) d.push([n, f.split(',').filter(k => X.MENU[k]).join(','), i]); } };
   poe(X.NAV, O.nav.filter(g => g[0] !== 'Equipe' || adm)); poe(X.NAVB, O.navb);
   if (acc() && !X.chefe()) {
-    if (casa()[1] === 'meu') X.NAV.unshift(['', '', [['ir', 'meu', 'Início', 'casa']]]);
+    // o Financeiro e o RH começam na própria área: ela é o Início deles
+    const c = casa()[1], ini = { meu: ['ir', 'meu'], fin: ['fin', 'resumo'], rh: ['rh', 'hoje'] }[c];
+    if (ini) { const igual = m => m[0] === 'ir' && m[1] === 'painel' || m[0] === ini[0] && m[1] === ini[1]; for (const g of X.NAV) g[2] = g[2].filter(m => !igual(m)); for (let i = X.NAV.length; i--;) if (!X.NAV[i][2].length) X.NAV.splice(i, 1); X.NAV.unshift(['', '', [[...ini, 'Início', 'casa']]]); }
     // no celular, o que a pessoa mais usa fica no pé da tela
-    const l = X.NAV.flatMap(g => g[2]); let n = l.filter(m => !m[5]).length; for (const m of l) if (m[5] === 1 && n < 3 && m[0] !== 'mapa') { m[5] = 0; n++; }
+    const l = X.NAV.flatMap(g => g[2]); let n = l.filter(m => !m[5]).length; const eu1 = { financeiro: m => /^(pagar|cobranca)$/.test(m[1]), rh: m => m[0] === 'rh' }[acc().perfil] || (() => false); for (const m of [...l].sort((a, b) => eu1(b) - eu1(a))) if (m[5] === 1 && n < 3 && m[0] !== 'mapa') { m[5] = 0; n++; }
   }
   const sg = $('#mg')?.closest('.seg'); if (sg) sg.style.display = acc() && modos().length < 2 ? 'none' : '';
   X.RG.length = 0; for (const [g, l] of O.rg) { const k = acc() ? l.filter(podeRel) : l; if (k.length) X.RG.push([g, k]); }
@@ -389,8 +394,8 @@ const equipeH = () => {
   if (!E.d) return `<div class="eq"><h1>Equipe</h1>${E.er ? `<p class="avq wa">${ic('info')}<span>${esc(E.er)}</span></p><p>${bt('b', 'eqle', '', 'Tentar de novo')}</p>` : '<p class="mut" role="status">Buscando a equipe.</p>'}</div>`;
   const k = S().qa || 'pessoas', x = aberta(); return `<div class="eq">${x ? telaPessoa(x) : ({ perfis: telaPerfis, aparelhos: temAp && telaAparelhos, axia: telaAxia, pedidos: telaPedidos, historico: telaHist }[k] || telaPessoas)()}</div>`;
 };
-// quem entra e ainda não tem uma área: RH, até a parte dele existir
-const meuH = () => { const rh = acc()?.perfil === 'rh', h = new Date().getHours(); return `<div class="eq meu"><h1>${h < 12 ? 'Bom dia' : h < 18 ? 'Boa tarde' : 'Boa noite'}, ${esc(prim(X.EU().nome))}</h1><p>${rh ? 'A área do RH, com escala, férias e documentos, ainda está sendo construída. Por enquanto, você já pode pedir acesso para uma pessoa nova.' : 'O seu acesso ainda não tem nenhuma parte liberada. Peça a um admin da loja o que você precisa usar.'}</p><p class="acoes">${bt('b go', rh ? 'axpessoa' : 'axpede', '', rh ? 'Pedir acesso para uma pessoa' : 'Pedir um acesso')}${bt('b', rh ? 'axpede' : 'aut', '', rh ? 'Pedir um acesso para mim' : 'Abrir a Ajuda')}</p></div>`; };
+// quem ainda não tem uma área e, com o RH no ar, a escala e as férias de cada um
+const meuH = () => { if (temRh()) return AX.minhaH(); const rh = acc()?.perfil === 'rh', h = new Date().getHours(); return `<div class="eq meu"><h1>${h < 12 ? 'Bom dia' : h < 18 ? 'Boa tarde' : 'Boa noite'}, ${esc(prim(X.EU().nome))}</h1><p>${rh ? 'A área do RH, com escala, férias e documentos, ainda está sendo construída. Por enquanto, você já pode pedir acesso para uma pessoa nova.' : 'O seu acesso ainda não tem nenhuma parte liberada. Peça a um admin da loja o que você precisa usar.'}</p><p class="acoes">${bt('b go', rh ? 'axpessoa' : 'axpede', '', rh ? 'Pedir acesso para uma pessoa' : 'Pedir um acesso')}${bt('b', rh ? 'axpede' : 'aut', '', rh ? 'Pedir um acesso para mim' : 'Abrir a Ajuda')}</p></div>`; };
 
 /* ---------- ações da Equipe ---------- */
 const link = c => location.origin + location.pathname + '#convite=' + c;
@@ -421,11 +426,11 @@ const ligaAx = async (x, on) => { const aj = Object.entries(x.aj).filter(([k]) =
 const G = { d: null };
 const verComo = async u => {
   const x = quem(u); if (!x || AX.como) return; 
-  try { const d = await API.rpc('equipe_ver_como', { quem: u }), s = S(); Object.assign(G, { d: X.dados(), m: s.m, tela: s.tela, qa: s.qa, v: s.v, cc: s.cc }); AX.como = { n: x.n }; s.v = X.vazia(); X.fechar(); X.aplica(d); arruma(); [s.m, s.tela] = casa(); X.zeraVolta(); $('#comof')?.remove(); document.body.insertAdjacentHTML('beforeend', `<div id="comof" role="status">${ic('info')}<span><b>Você está vendo o Axis como ${esc(prim(x.n))}.</b> <small>Nada do que fizer aqui é gravado.</small></span>${bt('b', 'comosai', '', 'Sair desta visão')}</div>`); document.documentElement.dataset.como = '1'; X.tudo(); }
+  try { const d = await API.rpc('equipe_ver_como', { quem: u }), s = S(); Object.assign(G, { d: X.dados(), m: s.m, tela: s.tela, qa: s.qa, v: s.v, cc: s.cc }); AX.como = { n: x.n, u }; s.v = X.vazia(); X.fechar(); X.aplica(d); arruma(); [s.m, s.tela] = casa(); X.zeraVolta(); $('#comof')?.remove(); document.body.insertAdjacentHTML('beforeend', `<div id="comof" role="status">${ic('info')}<span><b>Você está vendo o Axis como ${esc(prim(x.n))}.</b> <small>Nada do que fizer aqui é gravado.</small></span>${bt('b', 'comosai', '', 'Sair desta visão')}</div>`); document.documentElement.dataset.como = '1'; X.tudo(); }
   catch (e) { X.avisa(e.message); }
 };
 const sairComo = () => { if (!AX.como) return; const s = S(), g = G.d; AX.como = null; G.d = null; $('#comof')?.remove(); delete document.documentElement.dataset.como; X.fechar(); X.aplica(g); arruma(); Object.assign(s, { m: G.m, tela: G.tela, qa: G.qa, v: G.v, cc: G.cc }); X.zeraVolta(); X.tudo(); };
-const LEITURA = /^(abrir|carregar|cliente_conta|cliente_ficha|venda_ver|avisos|acesso_estado|aparelho_lista|ia_cota|equipe_(abrir|historico|ver_como))$/;
+const LEITURA = /^(fin_abrir|fin_anexo|banco_extrato|rh_(abrir|ficha|folha|consultas|minha)|abrir|carregar|cliente_conta|cliente_ficha|venda_ver|avisos|acesso_estado|aparelho_lista|ia_cota|equipe_(abrir|historico|ver_como))$/;
 
 const acoes = () => {
   Object.assign(A, {
@@ -481,12 +486,13 @@ const pedeMais = ok => jan('Pedir mais uso da Axia', `<p>Vale só para hoje. Um 
 
 /* ---------- o que aparece fora da Equipe ---------- */
 const pedidos = () => acc() && X.chefe() ? acc().pedidos || 0 : 0;
-const pedidosH = () => { const n = pedidos(); return n ? [{ g: 'wa', i: 'clientes', t: n1(n, 'pedido da equipe', 'pedidos da equipe'), s: 'Acesso, aparelho ou Axia', v: '', x: 'Alguém pediu uma liberação e espera a sua resposta.', b: bt('b', 'equipe', 'pedidos', 'Ver pedidos'), ir: ['equipe', 'pedidos'] }] : []; };
+const aprovar = () => AX.finEspera?.() || 0;
+const pedidosH = () => { const n = pedidos(), f = aprovar(), l = f ? [{ g: 'wa', i: 'dinheiro', t: n1(f, 'pagamento para aprovar', 'pagamentos para aprovar'), s: 'Acima do limite de quem paga', v: '', x: 'Alguém pediu a sua aprovação para pagar uma conta ou trocar o Pix de um fornecedor.', b: bt('b', 'fin', 'resumo', 'Ver pagamentos'), ir: ['fin', 'resumo'] }] : []; return n ? [...l, { g: 'wa', i: 'clientes', t: n1(n, 'pedido da equipe', 'pedidos da equipe'), s: 'Acesso, aparelho ou Axia', v: '', x: 'Alguém pediu uma liberação e espera a sua resposta.', b: bt('b', 'equipe', 'pedidos', 'Ver pedidos'), ir: ['equipe', 'pedidos'] }] : l; };
 let AVI = [];
-const avisosEq = () => [pedidos() ? ['clientes', n1(pedidos(), 'pedido da equipe', 'pedidos da equipe'), 'Acesso, aparelho ou Axia', 'equipe', 'pedidos'] : null, ...AVI.slice(-3).map(a => ['cadeado', a.txt, dia(a.em), 'equipe', 'historico'])].filter(Boolean);
+const avisosEq = () => [aprovar() ? ['dinheiro', n1(aprovar(), 'pagamento para aprovar', 'pagamentos para aprovar'), 'Acima do limite de quem paga', 'fin', 'resumo'] : null, pedidos() ? ['clientes', n1(pedidos(), 'pedido da equipe', 'pedidos da equipe'), 'Acesso, aparelho ou Axia', 'equipe', 'pedidos'] : null, ...AVI.slice(-3).map(a => ['cadeado', a.txt, dia(a.em), 'equipe', 'historico'])].filter(Boolean);
 const menuEq = it => {
   if (AX.como) return `<hr>${it('comosai', 'volta', 'Sair desta visão', 'Voltar para o seu acesso')}`; const adm = X.chefe();
-  return `<hr>${adm ? `<p class="eug">Equipe</p>${it('equipe', 'clientes', 'Equipe e acessos', 'Quem entra e o que pode fazer')}${pode('dono') && X.temCred() ? it('axlimites', 'livro', 'Limites de crédito de todos') : ''}` : it('axpede', 'manda', 'Pedir um acesso', 'Vai para um admin da loja')}${API.fator ? it('ax2f', 'cadeado', 'Entrar com duas etapas', acc().fator ? 'Ligada' : 'Desligada') : ''}`;
+  return `<hr>${temRh() && !ARH() ? it('meu', 'data', 'Minha escala e férias', 'Os seus dias na loja') : ''}${adm ? `<p class="eug">Equipe</p>${it('equipe', 'clientes', 'Equipe e acessos', 'Quem entra e o que pode fazer')}${pode('dono') && X.temCred() ? it('axlimites', 'livro', 'Limites de crédito de todos') : ''}` : it('axpede', 'manda', 'Pedir um acesso', 'Vai para um admin da loja')}${API.fator ? it('ax2f', 'cadeado', 'Entrar com duas etapas', acc().fator ? 'Ligada' : 'Desligada') : ''}`;
 };
 const agoraEq = k => {
   const adm = E.d; if (!adm && !E.lendo && !E.er) le();
@@ -507,6 +513,7 @@ const olha = async () => {
     if (novos.length) try { localStorage.setItem(VI, JSON.stringify([...vi, ...novos].slice(-80))); } catch { }
     const mais = X.chefe() && r.pedidos > (a.pedidos || 0); if (mais) AX.avisos.poe({ id: 'qp', k: '', i: 'clientes', t: 'Pedido da equipe', s: `${n1(r.pedidos, 'pedido espera', 'pedidos esperam')} a sua resposta.`, ir: 'pedidos' });
     if (r.marca !== a.marca) { const antes = JSON.stringify([a.n, a.perfil]); await X.recarregar(); if (acc() && JSON.stringify([acc().n, acc().perfil]) !== antes) X.avisa('O seu acesso mudou. A tela já está atualizada.'); }
+    else if (r.fin != null && r.fin !== a.fin) { const mf = X.chefe() && r.fin > (a.fin || 0); a.fin = r.fin; a.pedidos = r.pedidos; AX.finMudou?.(); if (mf) AX.avisos.poe({ id: 'qf', k: '', i: 'dinheiro', t: 'Pagamento para aprovar', s: `${n1(r.fin, 'pedido espera', 'pedidos esperam')} a sua resposta no Financeiro.` }); X.tudo(); }
     else if (r.pedidos !== a.pedidos) { a.pedidos = r.pedidos; if (S().tela === 'equipe') le(); else X.tudo(); }
   } catch { } finally { olhando = false; }
 };
@@ -519,8 +526,8 @@ return {
     O = { nav, navb: x.NAVB.map(g => [...g]), menu, rg: x.RG.map(([g, l]) => [g, [...l]]) };
     // vendo como outra pessoa, nada é gravado, venha de onde vier
     for (const n of ['rpc', 'funcao', 'resposta']) { const r0 = API[n]; API[n] = function (f, ...r) { return AX.como && !(n === 'rpc' && LEITURA.test(f)) ? Promise.reject(new Error(`Você está só olhando como ${prim(AX.como.n)}. Saia desta visão para fazer isto.`)) : r0.call(this, f, ...r); }; }
-    Object.assign(AX, { pode, so, podeIr, podeEnt, senha: SENHA, podeFicha: a => !acc() || pode(FICHA[a.t] || 'livre'), limpa, custos, semCusto, modos, casa, vale, arruma, completa, semVenda, entra, convite, fora: foraJa, travou, equipeH, meuH, nomeEq, abaEq: aba, agoraEq, menuEq, pedidos, pedidosH, avisosEq, pedeMais });
-    acoes(); setInterval(olha, 45e3); document.addEventListener('visibilitychange', () => { if (!document.hidden) olha(); });
+    Object.assign(AX, { pecas: { jan, bt, asp }, temRh, pode, so, podeIr, podeEnt, senha: SENHA, podeFicha: a => !acc() || pode(FICHA[a.t] || 'livre'), limpa, custos, semCusto, modos, casa, vale, arruma, completa, semVenda, entra, convite, fora: foraJa, travou, equipeH, meuH, nomeEq, abaEq: aba, agoraEq, menuEq, pedidos, pedidosH, avisosEq, pedeMais });
+    acoes(); A.meu = () => { X.fpop(); X.fechar(); S().tela = 'meu'; $('#main').scrollTop = 0; }; setInterval(olha, 45e3); document.addEventListener('visibilitychange', () => { if (!document.hidden) olha(); });
     if (location.hostname === 'localhost') window.AXIS_E = { E, dados: () => X.dados(), pode, podeIr, casa, modos, olha, le, REL, MOD, ACT, O };
   },
   tranca() {
