@@ -324,7 +324,7 @@ padrao sim|Marque para o "Sim" já vir escolhido na pergunta.
 servico;svc rs;svc an|Um serviço do governo usado pela nota fiscal.
 solicitante;quem pediu|Quem pediu a mercadoria.
 analise;aprovacao;status;situacao;s;andamento|Em que ponto está: esperando, aprovado, pronto ou cancelado.
-codigo codigo de barras ou nome;passe o leitor ou digite o codigo;o que o cliente quer digite o nome ou passe o leitor|Escreva um pedaço do nome ou passe o leitor na embalagem. Para mais de um, use o asterisco.|"10*cimento" coloca 10 sacos de uma vez.
+codigo codigo de barras ou nome;passe o leitor ou digite o codigo;o que o cliente quer digite o nome ou passe o leitor|Escreva um pedaço do nome ou passe o leitor na embalagem. Para mais de um, use o asterisco.|"10*cimento" coloca 10 sacos de uma vez, sem perguntar a quantidade.
 dt emissao;emissao|O dia em que o papel foi feito.
 dt movimento|O dia em que a mercadoria entrou ou saiu de verdade.
 chave nfe|O número comprido, de 44 algarismos, impresso na nota do fornecedor.
@@ -1032,6 +1032,9 @@ estp|Desfaz este pagamento. A conta volta a ficar em aberto.
 estm|Desfaz este movimento de estoque.
 addp|Põe este produto na venda.
 novacli|Cadastra um cliente novo.
+vcli|Coloca este cliente na venda.
+vnovo|Cadastra este nome sem sair da venda. Só o nome é obrigatório.
+vgrava|Guarda o cliente novo e continua a venda com ele.
 notas|Abre a contagem de notas e moedas: você diz quantas tem de cada uma, e o sistema soma.
 tudo2|Escolhe tudo.
 add|Põe este produto na venda.
@@ -1140,9 +1143,9 @@ vbusca|Procura esta venda, mesmo que seja de um colega. A consulta fica anotada.
 // > passo | onde fica na tela (* na frente: abrir a tela já faz este passo)      ! dúvida | resposta
 const GUIAS=String.raw`# vender|venda|Vender para um cliente|Do primeiro produto até receber o dinheiro.|É como passar as compras no caixa do mercado: um item de cada vez, e no fim o cliente paga.|ir|venda
 > *No menu, toque em Vender.|[data-a=ir][data-v=venda]
-> Escolha o cliente. Se ele vai pagar agora e não tem cadastro, deixe "Consumidor final".|#main [data-a=cli]
-> Escreva o nome do produto, ou passe o leitor na embalagem. Aperte Enter para colocar na venda.|#ent
-> Quer mais de um? Escreva a quantidade, um asterisco e o nome: 10*cimento. Ou mude o número na lista.|#ent
+> Escolha o cliente pelo nome. Se ele vai pagar agora e não tem cadastro, deixe "Consumidor final".|#vcl,#main [data-a=cli]
+> Escreva o nome do produto, ou passe o leitor na embalagem. Escolha na lista e aperte Enter.|#ent
+> No computador, o sistema pergunta a quantidade: escreva o número e aperte Enter. No celular, mude o número na lista.|#vqt,#ent
 > Repita para cada produto. O total aparece sozinho.
 > Toque em Encerra (no Balcão, "Encerrar venda").|#main [data-a=fim]
 > Escolha como o cliente vai pagar: dinheiro, Pix, cartão. Pode usar mais de uma forma.|#dc [data-a=pg]
@@ -1150,9 +1153,23 @@ const GUIAS=String.raw`# vender|venda|Vender para um cliente|Do primeiro produto
 ! O botão Concluir venda está apagado|Falta dizer como o cliente vai pagar. Olhe o quadro "Falta": ele precisa chegar em zero.
 ! Coloquei o produto errado|Toque no X do lado dele. Só ele sai da venda.
 ! O caixa está fechado|Abra um turno em Caixa e volte. Sua venda continua na tela.
+# teclado|venda|Vender só com o teclado|No computador, do cliente ao troco sem pegar no mouse.|É como a calculadora: quem acostuma com as teclas faz a conta sem olhar.|ir|venda||vender
+> *Aperte F7 para abrir a venda. O cursor já começa no cliente.|[data-a=ir][data-v=venda]
+> Escreva parte do nome e aperte Enter. Para vender sem nome, aperte só Enter.|#vcl,#main [data-a=cli]
+> Escreva parte do nome do produto e aperte Enter. As setas andam na lista.|#ent
+> Escreva a quantidade e aperte Enter. O produto entra na venda e o cursor volta para o próximo.|#vqt,#ent
+> Acabou? Com o campo do produto vazio, aperte Enter para receber.|#ent
+> Aperte o número da forma: 1 é dinheiro, 2 é Pix. Em dinheiro, escreva quanto recebeu e veja o troco.|#dc [data-a=pg]
+> Aperte Enter para concluir e Enter de novo para começar outra venda.|#dc [data-a=concluir]
+! Não lembro das teclas|Olhe a linha logo acima do total. Ela mostra o que cada tecla faz naquela hora.
+! Quero voltar|Esc volta um passo. A venda continua na tela.
+! O cliente não tem cadastro|Escreva o nome dele e escolha Cadastrar na lista. Só o nome é obrigatório, e a venda continua no mesmo lugar.
+! Errei a quantidade|Com o produto vazio, aperte a seta para cima. Mude o número e aperte Enter. Com zero, o item sai da venda.
+! Quero dividir o pagamento|Escolha a primeira forma, aperte a seta para cima e escreva quanto vai nela. Depois escolha a outra.
+! Quero trocar o vendedor ou a condição|Aperte F9. As setas mudam a escolha e Enter passa para o próximo campo.
 # fiado|venda|Vender fiado (a prazo)|O cliente leva agora e paga depois.|É a caderneta de antigamente, só que o sistema soma e avisa quem atrasou.|ir|venda||vender
 > *Comece a venda normalmente, em Vender.|[data-a=ir][data-v=venda]
-> Escolha o cliente pelo nome. Fiado só funciona com cliente cadastrado.|#main [data-a=cli]
+> Escolha o cliente pelo nome. Fiado só funciona com cliente cadastrado.|#vcl,#main [data-a=cli]
 > Quer saber se ele pode comprar fiado? Toque em Analisa crédito.|#main [data-a=cred]
 > Coloque os produtos e toque em Encerra.|#main [data-a=fim]
 > Toque em Crediário. O sistema mostra o dia de cada parcela.|#dc [data-a=pg][data-v=cr]
@@ -1701,7 +1718,7 @@ const foto=()=>({s:Object.fromEntries(['m','tela','cc','ea','ep','fa','ab','rs',
 function vaiGuia(k){if(S.tela!='aut')V=foto();V?.ax?.remove();fechaTudo();S.tela='aut';S.ag=k;S.at='';S.aq='';$('#main').scrollTop=0;tudo()}
 const fechaTudo=()=>{if($('#pal').open)$('#pal').close();fechar();fpop();desliga()};
 const linG=g=>`<button type="button" class="gl" data-a="aut" data-v="${g.k}">${icon((ASS.find(a=>a[0]==g.as)||[,,'livro'])[2])}<span><b>${esc(g.t)}</b><small>${esc(g.s)}</small></span>${ic('dir')}</button>`;
-const USO={vendedor:['vender','fiado','verpreco','devolver'],caixa:['receber','abrircaixa','gaveta','fecharcaixa'],estoque:['chegou','contar','perda','oquecomprar'],dono:['inicio','vender','chegou','novousuario'],gerente:['inicio','liberar','chegou','acessos'],financeiro:['inicio','novaconta','pagar','relatorio'],rh:['pediracesso','duasetapas','usarajuda','aparencia']};
+const USO={vendedor:['vender','teclado','fiado','verpreco','devolver'],caixa:['receber','abrircaixa','gaveta','fecharcaixa'],estoque:['chegou','contar','perda','oquecomprar'],dono:['inicio','vender','chegou','novousuario'],gerente:['inicio','liberar','chegou','acessos'],financeiro:['inicio','novaconta','pagar','relatorio'],rh:['pediracesso','duasetapas','usarajuda','aparencia']};
 const volta=()=>V?`<button type="button" class="b" data-a="autv">${ic('volta')}Voltar para onde eu estava</button>`:'';
 AJ.tela=()=>{const g=guia(S.ag);return `<div class="aut">${g?umG(g):S.at&&!S.aq?umA(S.at):inicio()}</div>`};
 function inicio(){const q=S.aq||'',r=q.trim()?procura(q):null,us=(USO[x.papel()]||USO.vendedor).map(k=>GU.get(k)).filter(pode);

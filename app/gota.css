@@ -107,7 +107,7 @@ html[data-tela=venda] #main{padding-bottom:0;display:flex;flex-direction:column;
 .vd>.vt>div:first-child{order:3;margin-left:auto;text-align:right}.vd>.vt>.go{order:4;min-height:60px;padding:0 30px;background:#fff!important;color:#15191c;box-shadow:none!important}.vd>.vt>.go:disabled{opacity:.5}.vd>.vt .t{font-size:clamp(36px,3.3vw,54px)!important;margin:0}
 .vd>.vt .rs{display:grid;grid-template-columns:repeat(3,auto);gap:2px 26px;padding:0;border:0}.vd>.vt .rs div{display:flex;justify-content:space-between;gap:9px;align-items:baseline}
 .vd>.vt .crd{display:grid;grid-template-columns:auto auto;gap:2px 16px;align-items:center;order:2;border-left:1px solid #ffffff24;padding-left:clamp(18px,2vw,34px)}.vd>.vt .crd :is(.l,.lim){display:none}.vd>.vt .crd>small{grid-column:1/-1}.vd>.vt .crd>.lk{justify-self:start;white-space:nowrap}.vd>.vt .rs small{white-space:nowrap}
-html[data-tela=venda] #iab{bottom:112px}
+html[data-tela=venda] #iab{bottom:148px}
 }
 @media(max-width:1180px){.vd>.vt .crd{display:none!important}}
 
@@ -149,7 +149,7 @@ html:is([data-leve],[data-vd=leve],[data-vd=sem]) .en-por{background:linear-grad
 /* a luz em volta da Gota solta */
 .axh{position:absolute;left:50%;top:50%;width:132px;height:132px;margin:-66px 0 0 -66px;z-index:-1;pointer-events:none}
 /* a Gota em voo: fotos dela que a placa de vídeo move sozinha (GRAV, em formas.js) */
-.avoo{position:fixed;inset:0 auto auto 0;width:0;height:0;margin:0;padding:0;border:0;background:none;overflow:visible;pointer-events:none}.avoo>*{position:absolute;display:block;will-change:transform,opacity}.avoo>i{left:0;top:0;width:0;height:0}.avoo>i>canvas{position:absolute;left:-34px;top:-34px;width:68px;height:68px}.avoo .av-b{will-change:opacity}
+.avoo{position:fixed;inset:0 auto auto 0;width:0;height:0;margin:0;padding:0;border:0;background:none;overflow:visible;pointer-events:none}.avoo>*{position:absolute;display:block;will-change:transform,opacity}.avoo>i{left:0;top:0;width:0;height:0}.avoo>i>canvas{position:absolute;left:-34px;top:-34px;width:68px;height:68px}.avoo .av-b{will-change:opacity}.avoo>.av-m{left:-68px;top:-34px;width:136px;height:68px}.avoo>.av-r{left:-340px;top:-34px;width:340px;height:68px;transform-origin:100% 50%}
 /* modo leve: o vidro vira um tom liso e nada anda sozinho */
 html[data-leve]{--vf:light-dark(#fffffff5,#1c1927f5)}html[data-leve] :is(*,::before,::after){-webkit-backdrop-filter:none!important;backdrop-filter:none!important;animation:none!important}html[data-leve] :is(.vdl,.vd1,.vd2){display:none}
 
@@ -170,3 +170,15 @@ html[data-leve]{--vf:light-dark(#fffffff5,#1c1927f5)}html[data-leve] :is(*,::bef
 #aviso:not(#ia>#aviso){bottom:auto;top:calc(76px + env(safe-area-inset-top,0px));width:max-content}dialog>#aviso:not(#ia>#aviso){top:9px;max-width:calc(100% - 108px)}
 html[data-tela=venda] .fic.itm{padding-right:96px}@media(max-width:959px){html[data-tela=venda] .fic.itm{padding-right:16px}}
 #ia.aq,#ia.aq::backdrop{opacity:.004!important;pointer-events:none!important;transition:none!important}
+/* ---------- a venda pelo teclado (computador) ---------- */
+.vcl{cursor:text}.ctx .vcl input{flex:1;min-width:0;border:0;outline:0;background:none;padding:0;font:inherit;font-weight:600;color:inherit;text-overflow:ellipsis}.vcl input::placeholder{color:var(--suave);font-weight:400}.vcl input::selection{background:color-mix(in srgb,var(--ac) 26%,transparent)}.vcl button{flex:none;display:grid;place-items:center;width:28px;height:27px;margin-right:-6px;border:0;border-radius:8px;background:none;color:var(--suave);cursor:pointer}.vcl button:hover{background:var(--sel);color:var(--ac)}.vcl button svg{width:16px;height:16px}
+.vlan{display:grid;grid-template-columns:minmax(0,1fr) 128px 112px;gap:10px;align-items:end}.vlan>.ent2{margin:0}.vlan>label:not(.ent2){transition:opacity calc(.14s*var(--ve,1))}.vlan>label:not(.ent2) .c{min-height:54px;border-radius:calc(14px*var(--can,1));border-color:transparent;background-color:var(--dentro);font-size:calc(17px*var(--tam,1));text-align:right}.vlan>label .c:focus{background-color:var(--papel);border-color:var(--foco)}.vlan>label:has(>.c:disabled){opacity:.5}.bal .vlan>label:not(.ent2) .c{min-height:60px;font-size:calc(19px*var(--tam,1))}
+.vconta{min-height:26px;margin:7px 2px 0;color:var(--suave);font-size:calc(14px*var(--tam,1));line-height:26px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.vconta b{color:var(--tinta)}.vconta+.scroll{margin-top:2px!important}
+.vdica{display:flex;align-items:center;gap:4px 22px;color:var(--suave);font-size:calc(13.5px*var(--tam,1));white-space:nowrap;overflow:hidden}.vdica span{display:inline-flex;align-items:center;gap:7px}.vdica kbd{margin:0;min-width:24px;text-align:center}
+.vd>.vt{overflow:visible}.vt>.vdica{position:absolute;left:0;right:0;bottom:100%;height:38px;padding:0 84px 0 var(--m);background:var(--papel);border-top:1px solid var(--linha)}#dc>.vdica{position:sticky;bottom:0;z-index:3;margin:-4px -24px -24px;padding:12px 24px;flex-wrap:wrap;white-space:normal;background:var(--papel);border-top:1px solid var(--linha)}@media(min-width:960px){#dc .pgs{grid-template-columns:repeat(4,minmax(0,1fr))}#dc :is(.go,input,.pgs .b){scroll-margin-bottom:70px}}
+.ctx>label:first-child:has(.vcl):focus-within{background:none;box-shadow:none}.ctx>label:first-child:has(.vcl):focus-within::after{content:"";position:absolute;inset:0 0 0 -11px;border-radius:calc(13px*var(--can,1));box-shadow:inset 0 0 0 1.5px var(--foco);pointer-events:none}
+.vd :is(input,select){scroll-margin:96px 0 160px}@media(min-width:960px){html[data-tela=venda] .vd>section:first-child{padding-bottom:58px}}
+#dc .pgs .b{position:relative}#dc .pgs .b kbd{position:absolute;top:7px;left:8px;margin:0}#dc .pgs .b small{line-height:1;margin-top:-1px}
+#pop .vnovo{display:grid;gap:12px;width:min(420px,calc(100vw - 40px));padding:10px 12px 12px}#pop .vnovo label{display:grid;gap:4px;font-size:calc(13px*var(--tam,1));color:var(--suave)}#pop .vnovo .par{display:grid;grid-template-columns:1fr 1fr;gap:10px}#pop .vnovo .b{justify-content:center;min-height:44px;background:var(--ac);color:light-dark(#fff,#0f0d14)}
+/* em tela muito larga, a lista fica alinhada com o cabeçalho e a faixa do total vai de ponta a ponta */
+@media(min-width:1700px){html[data-tela=venda] #main{overflow-x:hidden}html[data-tela=venda] #main>.vd{margin-inline:auto;width:100%;--lado:calc(var(--m) + max(0px,(100cqw - 1640px)/2))}.vd>.vt{margin-inline:calc(var(--lado)*-1);padding-inline:var(--lado)}.vt>.vdica{padding-left:var(--lado)}}
