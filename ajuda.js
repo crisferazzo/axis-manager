@@ -262,6 +262,8 @@ quem mudou|O admin que fez a mudança.
 fora do padrao|O que foi liberado ou impedido só para esta pessoa, diferente do perfil dela.
 axia hoje|Quanto a pessoa já usou da Axia hoje e quanto pode usar.
 ultima entrada|A última vez que a pessoa entrou no sistema.
+aparelho|O computador ou celular por onde a pessoa entrou.
+atencao|Mostra o que foge do normal nesta entrada, como estar fora da loja ou ser de madrugada.
 usa a axia|Liga ou desliga a Axia para esta pessoa.
 gasto no mes|Quanto custou o uso desta pessoa neste mês. É uma estimativa.
 desconto acima do perfil;estoque negativo|Marque para deixar esta pessoa aprovar este tipo de pedido.
@@ -872,6 +874,14 @@ liberar credito ou desconto|Se a pessoa pode dizer sim a uma venda que passou do
 total de vendas|Se a pessoa vê quanto a loja vendeu. "Só as próprias" mostra só o que ela mesma vendeu.
 custo e margem|Se a pessoa vê quanto a loja pagou e quanto ganha em cada produto.
 total a receber e vencido|Se a pessoa vê a soma do que os clientes devem. "Só do cliente atendido" mostra uma conta por vez.
+trava de aparelho novo|Ligada, um computador ou celular que o Axis não conhece só entra com o código do celular ou com a liberação de um admin.|Mesmo que alguém descubra uma senha, não entra.|ligatrava
+rede da loja|A internet que a loja usa. Quem entra por outra não é barrado, mas os admins recebem um aviso.|Marque quando estiver dentro da loja.
+so entra por aparelho liberado|A trava está ligada. A lista mostra cada aparelho e quem entra por ele.||liberaaparelho
+aparelhos que entram no axis|A lista de computadores e celulares por onde a equipe já entrou.||ligatrava
+aparelhos|Por quais computadores e celulares esta pessoa entra no Axis.
+ultimas entradas|Quem entrou, quando e por qual aparelho. O sinal de atenção mostra entrada de fora da loja ou de madrugada.
+nome do aparelho|Um nome fácil de reconhecer na lista.|Balcão 1, Escritório, Celular da Ana.
+este aparelho e novo|O Axis ainda não conhece este computador ou celular. Um admin da loja libera.||aparelhonovo
 duas etapas para entrar|Além da senha, os admins digitam um código do celular.
 teto da loja|O máximo que a loja gasta com a Axia no mês, somando todos.`;
 // ---------- botões: ação ou ação:valor | explicação | exemplo ----------
@@ -1106,6 +1116,14 @@ eqposto|Passa o posto de admin master para um dono. Existe um só.
 eqemer|Cria o código para um dono assumir, se o admin master perder o acesso. Guarde fora do computador.
 eqassume|Para um dono virar admin master com o código de emergência.
 eq2f|Liga ou desliga a exigência do código do celular para todos os admins.
+eqap|Abre este aparelho: o nome dele, quem entra por ele e o que dá para mudar.
+eqapdia|Deixa a pessoa entrar por este aparelho só até o fim do dia.|Bom para quem está usando o computador de um colega.
+eqapsim|Deixa a pessoa entrar por este aparelho sempre. Confira o número com ela antes.
+eqapnao|Não deixa entrar por este aparelho. Se não for a pessoa, dá para bloquear a conta junto.
+eqtrava|Liga ou desliga a trava. Desligada, o Axis só anota os aparelhos.
+eqrede|Mostra as redes da loja e marca a rede em que você está agora.
+eqapm|Mostra as entradas mais antigas.
+ax2emer|Para o admin master ou um dono entrar por um aparelho novo quando ninguém pode liberar.
 eqteto|Muda o máximo que a loja gasta com a Axia no mês.
 eqlim|Muda quanto esta pessoa pode usar da Axia por dia e por semana.
 eqaxl|Liga ou desliga a Axia para esta pessoa.
@@ -1411,8 +1429,36 @@ const GUIAS=String.raw`# vender|venda|Vender para um cliente|Do primeiro produto
 > Toque em Entrar com duas etapas.|#pop [data-a=ax2f]
 > Instale no celular o Google Authenticator ou outro aplicativo de códigos, e aponte para o desenho da tela.
 > Digite os 6 números que aparecerem e toque em Ligar.
+! Para que mais serve?|Com a trava de aparelho ligada, o código do celular deixa você entrar por um aparelho novo sem esperar ninguém.
 ! Troquei ou perdi o celular|Peça a um admin para tocar em Zerar duas etapas, na sua ficha em Equipe.
 ! O código não funciona|Ele muda a cada 30 segundos. Espere o próximo, e veja se a hora do celular está certa.
+# liberaaparelho|equipe|Liberar um aparelho novo|Alguém entrou por um computador ou celular que o Axis não conhece.|É olhar pelo olho mágico antes de abrir a porta.|equipe|pedidos|1|admin
+> *Abra Equipe e depois Pedidos.|[data-a=equipe][data-v=pedidos]
+> Fale com a pessoa e pergunte o número que aparece na tela dela.
+> O número é igual ao do pedido? Toque em Só hoje ou em Sempre. A tela dela abre sozinha.
+> A pessoa não está tentando entrar? Toque em Recusar e escolha Recusar e bloquear a conta.
+! Bloqueei a conta. E agora?|Alguém descobriu a senha da pessoa. Desbloqueie na ficha dela e toque em Link de senha nova.
+! Não posso aprovar o meu aparelho|É de propósito. Outro admin libera, ou você usa as duas etapas e entra com o código do celular.
+! O computador do balcão é usado por todos|Em Equipe, Aparelhos, abra o computador e toque em É da loja. Ninguém mais espera nele.
+# aparelhonovo|equipe|O Axis diz que o meu aparelho é novo|A senha está certa, mas falta alguém liberar.|É como chegar em uma casa nova: alguém precisa abrir para você.|eu||
+> Ligue para um admin da loja e diga o número que está na tela.
+> Espere sem fechar. Quando ele liberar, a tela abre sozinha.
+! Sempre entrei por aqui|Limpar os dados do navegador, ou usar a janela anônima, faz o aparelho voltar a ser novo.
+! Não quero esperar da próxima vez|Ligue as duas etapas na sua conta. Com o código do celular, você mesmo libera.
+! Diz que o aparelho foi recusado|Fale com um admin. Ele pode liberar em Equipe, Aparelhos.
+# ligatrava|equipe|Ligar a trava de aparelho novo|Para ninguém entrar só com uma senha roubada.|É trocar a porta: quem já tem a chave continua entrando.|equipe|aparelhos|1|dono
+> *Abra Equipe e depois Aparelhos. Por uma semana, deixe o Axis só anotando.|[data-a=equipe][data-v=aparelhos]
+> Confira a lista. Não conhece um aparelho? Toque nele e recuse.
+> Ligue as duas etapas na sua conta. É o que deixa você entrar por um aparelho novo.
+> Crie o código de emergência em Equipe, Perfis, e deixe com um dono.
+> Volte em Aparelhos e ligue a chave Trava de aparelho novo.
+! Quem vai ficar de fora?|A tela mostra o nome de quem ainda não tem aparelho liberado. Essa pessoa espera a liberação na próxima entrada.
+! Deu confusão|Desligue a chave. Tudo volta a ser como antes na hora, menos para quem foi recusado.
+# sumiuaparelho|equipe|Perdi ou roubaram um aparelho|Feche a entrada por ele agora.|É trocar o segredo do cofre.|equipe|aparelhos|1|admin
+> *Abra Equipe e depois Aparelhos.|[data-a=equipe][data-v=aparelhos]
+> Toque no aparelho e depois em Bloquear aparelho. Só o admin master e os donos veem esse botão.
+> Quem estava com ele aberto sai em até um minuto.
+! O aparelho era da pessoa, e não da loja|Toque em Tirar, ao lado do nome dela. Depois mande um link de senha nova.
 # emergencia|equipe|O admin master perdeu o acesso|Um dono assume com o código de emergência.|É a chave reserva guardada no cofre.|equipe|perfis|1|dono
 > *Um dono abre Equipe e depois Perfis.|[data-a=equipe][data-v=perfis]
 > Toque em Usar código de emergência e escreva o código guardado.
