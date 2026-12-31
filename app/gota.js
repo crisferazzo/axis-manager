@@ -15,16 +15,16 @@ const temIA = () => R.hasAttribute('data-ia'), naPorta = () => !$('#portao').hid
 /* ---------- as áreas, a partir do menu do sistema ---------- */
 const areas = () => (X.S().m === 'g' ? X.NAV : X.NAVB).map(([n, f, l]) => ({ n: n || 'Início', f, l: l.filter(m => m[5] !== 2) })).filter(a => a.n !== 'Outros' && a.l.length).map((a, i) => ({ ...a, k: 'a' + i }));
 const limpo = n => n.replace(/<small>.*/, '').replace(/<.?i>/g, '');
-const atual = ([a, v]) => { const S = X.S(); return a === 'ir' && S.tela === v || a === 'kd' && S.tela === 'cad' && S.kd.k === v; };
+const atual = ([a, v]) => { const S = X.S(); return a === 'ir' && S.tela === v || a === 'kd' && S.tela === 'cad' && S.kd.k === v || a === 'equipe' && S.tela === 'equipe' && X.AX.abaEq() === v; };
 const aqui = () => { const l = areas(), t = X.trilha()[0]; return (l.find(a => a.l.some(atual)) || l.find(a => a.n === t))?.k || (['cad', 'mod', 'dev'].includes(X.S().tela) ? '' : 'nada'); };
 
 /* o que cada tela tem de mais urgente agora, já com a ação: [título, linhas [nome, detalhe, valor, ação, alvo, cor], texto se vazio] */
-const n1 = (n, um, mais) => `${n} ${n === 1 ? um : mais}`, d2 = s => X.dm(s).slice(0, 5);
+const acs = p => X.AX.pode(p), n1 = (n, um, mais) => `${n} ${n === 1 ? um : mais}`, d2 = s => X.dm(s).slice(0, 5);
 const devem = () => X.S().cli.map(c => ({ c, p: X.pos(c) })).filter(x => x.p.ve).sort((a, b) => b.p.at - a.p.at), notas = () => X.S().nfs.filter(n => n.st !== 'l');
 const AGORA = {
   'ir|painel': () => ['Precisa da sua decisão', decide().slice(0, 4).map(d => [d.t, d.s, d.v, d.ir[0], d.ir[1], d.g]), 'Nada esperando por você.'],
   'ir|venda': () => ['Vendas em espera', X.S().orc.slice(0, 4).map((o, i) => [X.cl(o.cli)?.n || 'Consumidor', n1(o.itens.length, 'produto', 'produtos'), X.num(X.tot(o).t), 'gespera', i]), 'Nenhuma venda em espera.'],
-  'ir|conta': () => ['Há mais tempo em atraso', devem().slice(0, 4).map(x => [x.c.n, n1(x.p.at, 'dia', 'dias'), X.num(x.p.ve), 'conta', x.c.c, 'cr']), 'Ninguém em atraso.'],
+  'ir|conta': () => !acs('receber2') ? ['Conta do cliente', [['Procurar um cliente', 'ver o que ele deve', '', 'ir', 'conta']]] : ['Há mais tempo em atraso', devem().slice(0, 4).map(x => [x.c.n, n1(x.p.at, 'dia', 'dias'), X.num(x.p.ve), 'conta', x.c.c, 'cr']), 'Ninguém em atraso.'],
   'ir|caixa': () => { const t = X.cxa(), ab = t?.st === 'a', en = ab ? soma(t.mv.filter(m => m.x > 0), m => m.x) : 0, sa = ab ? soma(t.mv.filter(m => m.x < 0), m => m.x) : 0; return ['Caixa 01' + (ab ? ', ' + t.n : ''), ab ? [['Entradas do turno', '', X.num(en), 'ir', 'caixa'], ['Saídas do turno', '', X.num(sa), 'ir', 'caixa']] : [], 'O caixa está fechado.']; },
   'kd|c': () => ['Compraram por último', [...new Set(X.S().vds.filter(v => v.st !== 'c' && v.cli !== 1000).map(v => v.cli))].slice(0, 4).map(c => X.cl(c)).filter(Boolean).map(c => [c.n, 'vender para', '', 'vpara', c.c]), 'Nenhuma venda para cliente ainda.'],
   'kd|p': () => { const S = X.S(), l = X.P().filter(p => p.at !== false && p.mi > 0 && S.es[p.c] >= 0 && S.es[p.c] < p.mi); return ['Abaixo do mínimo', l.slice(0, 4).map(p => [p.n, `mínimo de ${X.qtd(p.mi)} ${p.u}`, `${X.qtd(S.es[p.c])} ${p.u}`, 'kfic', 'p' + p.c, 'wa']), 'Nenhum produto abaixo do mínimo.']; },
@@ -32,15 +32,16 @@ const AGORA = {
   'ir|nota': () => ['Para conferir', notas().slice(0, 4).map(n => [n.fo, `nota ${n.no}, de ${d2(n.em)}`, n.tt ? X.num(n.tt) : '', 'gnota', n.id]), 'Nenhuma nota para conferir.'],
   'ir|pagar': () => ['Vencidas e de hoje', X.S().pag.filter(x => x.st === 'a' && x.ve <= X.HOJE()).sort((a, b) => a.ve < b.ve ? -1 : 1).slice(0, 4).map(x => [x.fo, x.ve < X.HOJE() ? 'venceu em ' + d2(x.ve) : 'vence hoje', X.num(x.x), 'ir', 'pagar', x.ve < X.HOJE() ? 'cr' : 'wa']), 'Nada vencido.'],
   'ir|fiscal': () => ['Nota fiscal', [['Operações e impostos', '', '', 'fis', 'o'], ['Arquivos do contador', '', '', 'fis', 'x']]],
-  'ir|rel': () => ['Abrir direto', ['res', 'ven', 'rep'].filter(k => X.RL[k]).map(k => [X.RL[k].n, '', '', 'rel', k])],
+  'ir|rel': () => ['Abrir direto', ['res', 'ven', 'rep', 'rec', 'pag', 'inv'].filter(k => X.RL[k] && X.AX.podeIr('rel', k)).slice(0, 3).map(k => [X.RL[k].n, '', '', 'rel', k])],
+  ...Object.fromEntries(['pessoas', 'perfis', 'axia', 'pedidos', 'historico'].map(k => ['equipe|' + k, () => X.AX.agoraEq(k)])),
   'vhj|': () => { const S = X.S(), l = S.vds.filter(v => v.d === X.HOJE() && v.st !== 'c'); return ['As últimas de hoje', l.slice(0, 4).map(v => [X.cl(v.cli)?.n || 'Consumidor', 'venda ' + v.n.toLocaleString('pt-BR'), X.num(v.t), 'vver', v.n]), 'Nenhuma venda hoje.']; },
   'prod|': () => ['Preço e estoque', [['Consultar um produto', 'preço, saldo e onde está', '', 'prod', '']]]
 };
 const VIVO = {
-  'ir|painel': () => 'o mês e as decisões', 'ir|venda': () => { const n = X.S().orc.length; return n ? n + ' em espera' : 'nova pré-venda'; }, 'ir|conta': () => { const l = devem(); return l.length ? X.num(soma(l, x => x.p.ve)) + ' vencidos' : 'ninguém em atraso'; },
+  'ir|painel': () => 'o mês e as decisões', 'ir|venda': () => { const n = X.S().orc.length; return n ? n + ' em espera' : 'nova pré-venda'; }, 'ir|conta': () => { if (!acs('receber2')) return 'a conta de um cliente'; const l = devem(); return l.length ? X.num(soma(l, x => x.p.ve)) + ' vencidos' : 'ninguém em atraso'; },
   'ir|caixa': () => X.cxa()?.st === 'a' ? 'turno aberto' : 'fechado', 'kd|c': () => n1(X.S().cli.filter(c => c.c !== 1000 && c.at !== false).length, 'cadastrado', 'cadastrados'), 'kd|p': () => n1(X.P().filter(p => p.at !== false).length, 'cadastrado', 'cadastrados'),
   'ir|estoque': () => { const S = X.S(), n = X.P().filter(p => S.es[p.c] < 0).length; return n ? n1(n, 'saldo negativo', 'saldos negativos') : 'saldos e contagem'; }, 'ir|nota': () => { const n = notas().length; return n ? n + ' para conferir' : 'nada para conferir'; },
-  'ir|pagar': () => { const n = X.pven().length; return n ? n1(n, 'vencida', 'vencidas') : 'nada vencido'; }, 'ir|fiscal': () => 'operações e contador', 'ir|rel': () => 'vendas, estoque e dinheiro', 'vhj|': () => 'corrigir ou devolver', 'prod|': () => 'consultar'
+  'ir|pagar': () => { const n = X.pven().length; return n ? n1(n, 'vencida', 'vencidas') : 'nada vencido'; }, 'ir|fiscal': () => 'operações e contador', 'ir|rel': () => 'vendas, estoque e dinheiro', 'vhj|': () => 'corrigir ou devolver', 'equipe|pessoas': () => 'quem entra e o que pode', 'equipe|perfis': () => 'o que cada um já vem podendo', 'equipe|axia': () => 'quem usa e quanto', 'equipe|pedidos': () => { const n = X.AX.pedidos(); return n ? n1(n, 'esperando', 'esperando') : 'nenhum esperando'; }, 'equipe|historico': () => 'quem mudou o quê', 'prod|': () => 'consultar'
 };
 const agora = t => { const f = AGORA[t]; if (!f) return ''; const [h, l, z] = f(); return `<h3>${h}</h3>${l.map(([n, s, v, a, w, k]) => bot('mal', a, w, `<span><b>${esc(n)}</b>${s ? `<small>${esc(s)}</small>` : ''}</span><em class="${k || ''}">${v || ''}</em>`)).join('') || `<p class="mut">${z || ''}</p>`}`; };
 const linhaT = (m, on) => { const [a, v, n, i, k] = m, t = a + '|' + v; return bot('mtl' + (on ? ' on' : ''), a, v, `<span class="im">${ic(i)}</span><span><b>${limpo(n)}</b><small>${VIVO[t]?.() || ''}</small></span>${tec(k)}`, `data-tl="${t}"${atual(m) ? ' aria-current="page"' : ''}`); };
@@ -129,7 +130,7 @@ const acoes = () => {
   const g = X.S().m === 'g', visto = new Set(), um = (k, n, i, f = '') => { if (visto.has(k)) return null; visto.add(k); return { k, n, i, f }; };
   const l = areas().map(a => [a.n, a.l.map(m => um(m[0] + '|' + m[1], limpo(m[2]), m[3], m[4])).filter(Boolean)]);
   if (g) for (const [n, m] of Object.entries(X.MENU)) l.push([n, m.filter(x => x[1]).map(x => um(x[1] + '|' + (x[2] || ''), x[0], X.IM[n], x[3])).filter(Boolean)]);
-  const ge = [temIA() ? um('ia|', 'Perguntar à Axia', 'ia') : null, X.chefe() ? um('modo|' + outroM(), 'Trocar para ' + NM[outroM()], 'desfaz') : null, um('aut|', 'Ajuda', 'ajuda')].filter(Boolean); return [...l, ['Geral', ge]].filter(x => x[1].length);
+  const ge = [temIA() ? um('ia|', 'Perguntar à Axia', 'ia') : null, X.AX.modos().length > 1 ? um('modo|' + outroM(), 'Trocar para ' + NM[outroM()], 'desfaz') : null, um('aut|', 'Ajuda', 'ajuda')].filter(Boolean); return [...l, ['Geral', ge]].filter(x => x[1].length);
 };
 const acha1 = k => acoes().flatMap(a => a[1]).find(x => x.k === k);
 const lerQ = () => { try { return JSON.parse(localStorage.getItem('axis-atalhos')) || {}; } catch { return {}; } };
@@ -161,11 +162,11 @@ const teclado = () => {
 };
 const poeAcoes = () => {
   Object.assign(A, {
-    aream(v, e) { const a = areas().find(x => x.k === v), m = a?.l[0]; if (!m) return 1; if (!/^(ir|kd)$/.test(m[0]) || matchMedia('(hover:none)').matches && a.l.length > 1 && PN.k !== v) { mostra(v, e, true); return 1; } PN.mudo = v; solta(); return A[m[0]](m[1], e); },
+    aream(v, e) { const a = areas().find(x => x.k === v), m = a?.l[0]; if (!m) return 1; if (!/^(ir|kd|equipe)$/.test(m[0]) || matchMedia('(hover:none)').matches && a.l.length > 1 && PN.k !== v) { mostra(v, e, true); return 1; } PN.mudo = v; solta(); return A[m[0]](m[1], e); },
     tudom(v, e) { PN.k === 'tudo' && PN.fixo ? solta() : mostra('tudo', e, true); return 1; },
-    inim() { return A.ir(X.S().m !== 'g' ? 'venda' : X.chefe() ? 'painel' : 'estoque'); },
+    inim() { return A.ir(X.AX.casa(X.S().m)[1]); },
     gespera(v) { X.fechar(); return A.pimpv(v); }, gnota(v) { X.S().nt = X.S().nfs.find(n => String(n.id) === v)?.id; return A.ir('nota'); },
-    cotap() { COTA.painel(); return 1; }, cotapede() { X.API.rpc('ia_cota_pedir').then(() => { X.avisa('Pedido enviado à gerência.'); return COTA.le(); }, e => X.avisa(e.message)); return 1; },
+    cotap() { if (X.novo9()) return A.equipe('axia'); COTA.painel(); return 1; }, cotapede() { if (X.novo9()) { X.AX.pedeMais(() => COTA.le()); return 1; } X.API.rpc('ia_cota_pedir').then(() => { X.avisa('Pedido enviado à gerência.'); return COTA.le(); }, e => X.avisa(e.message)); return 1; },
     rapido(v, e) { QE.grava = QE.msg = QE.q = ''; const g = $('#qk .qm'); if (!g?.offsetWidth) { X.avisa('O atalho rápido aparece em telas maiores.'); return 1; } if (PN.k === 'rapido' && PN.fixo) { solta(true); return 1; } setTimeout(() => { mostra('rapido', g, true); $('#rq')?.focus({ preventScroll: true }); }); return 1; },
     qvai: v => vaiQ(v),
     qpoe(v, e) { const l = QK[X.S().m], i = l.findIndex(q => q.k === v); QE.grava = ''; if (i >= 0) return A.qtira(v, e); if (meus().length >= QMAX) { QE.msg = `Cabem ${QMAX}. Tire um para colocar outro.`; poeQ(`#rl [data-v="${cita(v)}"]`); return 1; } const de = $('.im', e), b = cx(de), c = de.cloneNode(true); l.push({ k: v, l: '' }); guardaQ(); QE.msg = ''; poeQ(`#rm [data-a=qtecla][data-v="${cita(v)}"]`); c.getBoundingClientRect = () => b; if (b) voaQ(c, v); return 1; },
@@ -182,27 +183,30 @@ const numeros = () => { const h = X.HOJE(), dia = +h.slice(8), ma = X.mesAnterio
 const decide = () => {
   const S = X.S(), l = [], pv = X.pven(), nt = notas(), neg = X.P().filter(p => p.at !== false && S.es[p.c] < 0), b = (a, t, k = '', v = '') => bot(k || 'lk', a, v, t);
   for (const c of COTA.pedidos) l.push({ g: 'wa', i: 'ia', t: c.n, s: `Cota da Axia, às ${c.pediu}`, v: '', x: `Usou os ${COTA.mil(c.max)} tokens de hoje e pediu mais.`, b: b('cotap', 'Decidir', ''), ir: ['cotap', ''] });
-  for (const x of S.lib.filter(x => !x.st || x.st === 'p')) l.push({ g: 'cr', i: 'cadeado', t: X.cl(x.v.cli)?.n || 'Consumidor', s: `Liberação, ${x.quem} às ${x.hora}`, v: X.num(X.tot(x.v).t), x: (x.motivos || []).join('. ') || 'Pede aprovação para vender.', b: b('lib', 'Liberar', 'b p', x.id) + b('neglib', 'Recusar', 'lk', x.id) + b('conta', 'Ver conta', 'lk', x.v.cli), ir: ['ir', 'painel'] });
-  if (pv.length) l.push({ g: 'cr', i: 'data', t: n1(pv.length, 'conta vencida', 'contas vencidas'), s: 'Duplicatas a pagar', v: X.num(soma(pv, x => x.x)), x: `Mais ${X.brl(soma(X.pag7(), x => x.x))} vencem até ${d2(X.mais(X.HOJE(), 7))}.`, b: b('ir', 'Ver contas', '', 'pagar'), ir: ['ir', 'pagar'] });
-  if (nt.length) l.push({ g: 'wa', i: 'baixar', t: n1(nt.length, 'nota para conferir', 'notas para conferir'), s: 'Chegou mercadoria', v: '', x: 'O estoque e a conta a pagar só entram depois da conferência.', b: b('ir', 'Conferir', '', 'nota'), ir: ['ir', 'nota'] });
-  if (neg.length) l.push({ g: 'wa', i: 'lista', t: n1(neg.length, 'produto com saldo negativo', 'produtos com saldo negativo'), s: 'Estoque', v: '', x: 'Saiu mais do que entrou. Vale contar na prateleira.', b: b('neg', 'Ver produtos') + b('esq', 'Contar', '', 'c'), ir: ['neg', ''] });
+  for (const x of X.AX.pedidosH?.() || []) l.push(x);
+  if (acs('credito')) for (const x of S.lib.filter(x => !x.st || x.st === 'p')) l.push({ g: 'cr', i: 'cadeado', t: X.cl(x.v.cli)?.n || 'Consumidor', s: `Liberação, ${x.quem} às ${x.hora}`, v: X.num(X.tot(x.v).t), x: (x.motivos || []).join('. ') || 'Pede aprovação para vender.', b: b('lib', 'Liberar', 'b p', x.id) + b('neglib', 'Recusar', 'lk', x.id) + b('conta', 'Ver conta', 'lk', x.v.cli), ir: ['ir', 'painel'] });
+  if (pv.length && acs('contas')) l.push({ g: 'cr', i: 'data', t: n1(pv.length, 'conta vencida', 'contas vencidas'), s: 'Duplicatas a pagar', v: X.num(soma(pv, x => x.x)), x: `Mais ${X.brl(soma(X.pag7(), x => x.x))} vencem até ${d2(X.mais(X.HOJE(), 7))}.`, b: b('ir', 'Ver contas', '', 'pagar'), ir: ['ir', 'pagar'] });
+  if (nt.length && acs('estoque')) l.push({ g: 'wa', i: 'baixar', t: n1(nt.length, 'nota para conferir', 'notas para conferir'), s: 'Chegou mercadoria', v: '', x: 'O estoque e a conta a pagar só entram depois da conferência.', b: b('ir', 'Conferir', '', 'nota'), ir: ['ir', 'nota'] });
+  if (neg.length && acs('estoque')) l.push({ g: 'wa', i: 'lista', t: n1(neg.length, 'produto com saldo negativo', 'produtos com saldo negativo'), s: 'Estoque', v: '', x: 'Saiu mais do que entrou. Vale contar na prateleira.', b: b('neg', 'Ver produtos') + b('esq', 'Contar', '', 'c'), ir: ['neg', ''] });
   return l;
 };
 const painel = () => {
   const N = numeros(), S = X.S(), hr = new Date().getHours(), oi = hr < 12 ? 'Bom dia' : hr < 18 ? 'Boa tarde' : 'Boa noite', dv = N.ta ? (N.t / N.ta - 1) * 100 : 0, dp = N.m - N.mo, an = MES(N.ma), pts = n => X.dec(Math.abs(n)) + (Math.abs(n) < 1.05 && Math.abs(n) >= .95 ? ' ponto' : ' pontos');
-  const frase = !N.v.length ? `Nenhuma venda em ${MES(N.h)} até agora.` : !N.ta ? `${X.brl(N.t).replace(/,\d\d$/, '')} vendidos neste mês.` : `${Math.abs(dv) < 2 ? `As vendas empataram com ${an}` : dv > 0 ? 'As vendas subiram' : 'As vendas caíram'}${Math.abs(dp) < .1 ? ' e a margem se manteve' : dp < 0 ? `${dv >= -2 ? ', mas' : ' e'} a margem caiu ${pts(dp)}` : `${dv < -2 ? ', mas' : ' e'} a margem subiu ${pts(dp)}`}.`;
+  const tv = acs('tvendas2'), mr = tv && acs('margem2'), re2 = acs('receber2');
+  const frase = !tv ? '' : !N.v.length ? `Nenhuma venda em ${MES(N.h)} até agora.` : !N.ta ? `${X.brl(N.t).replace(/,\d\d$/, '')} vendidos neste mês.` : `${Math.abs(dv) < 2 ? `As vendas empataram com ${an}` : dv > 0 ? 'As vendas subiram' : 'As vendas caíram'}${!mr ? '' : Math.abs(dp) < .1 ? ' e a margem se manteve' : dp < 0 ? `${dv >= -2 ? ', mas' : ' e'} a margem caiu ${pts(dp)}` : `${dv < -2 ? ', mas' : ' e'} a margem subiu ${pts(dp)}`}.`;
   const hj = N.v.filter(v => v.d === N.h), thj = X.vendido(hj), ab = S.cli.flatMap(c => X.ab(c)), ve = ab.filter(X.vencida), tab = soma(ab, x => x.x), tve = soma(ve, x => x.x), rec = soma(S.cli.flatMap(c => c.ex).filter(x => x.rid && !x.es && x.d.slice(0, 7) === N.h.slice(0, 7)), x => x.x), ds = decide();
-  const met = [['Margem sobre o custo', X.dec(N.m) + '%', N.ta ? `era ${X.dec(N.mo)}% em ${an}` : 'ainda sem mês anterior', N.ta && dp < -.1 ? 'cr' : '', 'rel', 'res', 'Quanto a venda rende sobre o custo da mercadoria. Abre o resultado do mês.'], ['Vendas hoje', X.num(thj), hj.length ? `${n1(hj.length, 'venda', 'vendas')}, média de ${X.num(Math.round(thj / hj.length))}` : 'nenhuma até agora', '', 'vhj', '', 'O que foi vendido hoje até agora.'], ['Recebido no crediário', X.num(rec), 'pagamentos de duplicatas no mês', '', 'ir', 'conta', 'Pagamentos de duplicatas recebidos neste mês.'], ['Vencido a receber', X.num(tve), ve.length ? `${n1(ve.length, 'conta', 'contas')}, ${n1(devem().length, 'cliente', 'clientes')}` : 'ninguém em atraso', '', 'atr', '', 'Duplicatas que passaram do vencimento.']];
-  const cs = X.cats().sort((a, b) => N.ta ? a.dl - b.dl : b.r - a.r), mx = Math.max(1, ...cs.map(x => N.ta ? Math.abs(x.dl) : x.r)), sin = v => (v < 0 ? '−' : '+') + X.num(Math.abs(v));
+  const pg = S.pag.filter(x => x.st === 'a'), ha = pg.filter(x => x.ve <= N.h), sm = X.pag7(), met = [mr && ['Margem sobre o custo', X.dec(N.m) + '%', N.ta ? `era ${X.dec(N.mo)}% em ${an}` : 'ainda sem mês anterior', N.ta && dp < -.1 ? 'cr' : '', 'rel', 'res', 'Quanto a venda rende sobre o custo da mercadoria. Abre o resultado do mês.'], tv && ['Vendas hoje', X.num(thj), hj.length ? `${n1(hj.length, 'venda', 'vendas')}, média de ${X.num(Math.round(thj / hj.length))}` : 'nenhuma até agora', '', 'vhj', '', 'O que foi vendido hoje até agora.'], re2 && ['Recebido no crediário', X.num(rec), 'pagamentos de duplicatas no mês', '', 'ir', 'conta', 'Pagamentos de duplicatas recebidos neste mês.'], re2 && ['Vencido a receber', X.num(tve), ve.length ? `${n1(ve.length, 'conta', 'contas')}, ${n1(devem().length, 'cliente', 'clientes')}` : 'ninguém em atraso', '', 'atr', '', 'Duplicatas que passaram do vencimento.'], !X.chefe() && acs('contas') && ['Para pagar até hoje', X.num(soma(ha, x => x.x)), ha.length ? n1(ha.length, 'conta', 'contas') + ', com as vencidas' : 'nada para hoje', '', 'ir', 'pagar', 'Duplicatas a pagar que vencem hoje ou já venceram.'], !X.chefe() && acs('contas') && ['Próximos 7 dias', X.num(soma(sm, x => x.x)), n1(sm.length, 'conta a pagar', 'contas a pagar'), '', 'ir', 'pagar', 'Duplicatas a pagar da próxima semana.']].filter(Boolean);
+  const cs = X.cats().sort((a, b) => N.ta && mr ? a.dl - b.dl : b.r - a.r), mx = Math.max(1, ...cs.map(x => N.ta && mr ? Math.abs(x.dl) : x.r)), sin = v => (v < 0 ? '−' : '+') + X.num(Math.abs(v));
   const FX = [['A vencer', x => !X.vencida(x)], ['1 a 30 dias', x => X.vencida(x) && X.dias(x.ve, N.h) <= 30], ['31 a 60 dias', x => X.dias(x.ve, N.h) > 30 && X.dias(x.ve, N.h) <= 60], ['Mais de 60 dias', x => X.dias(x.ve, N.h) > 60]].map(([n, f], i) => [n, soma(ab.filter(f), x => x.x), ['var(--s1)', 'var(--f1)', 'var(--f2)', 'var(--f3)'][i]]);
   const vs = X.VEND.map(([n, r, c, q]) => ({ n, r: r * 100, c: c * 100, q })).filter(v => v.q).sort((a, b) => b.r - a.r);
-  return `<section class="gh"><div class="ght"><h1><span>${oi}, ${esc(X.eu().split(' ')[0])}.</span> ${frase}</h1><h2>Vendas no mês</h2>${X.din(N.t)}<p class="vr">${N.ta ? `<b class="${dv >= 0 ? 'ok' : 'cr'}">${ic(dv >= 0 ? 'sobe' : 'desce')}${X.dec(Math.abs(dv))}%</b> ${X.brl(N.ta)} de 1 a ${N.dia} de ${an}` : 'A comparação com o mês anterior aparece quando houver um.'}</p></div>
-  ${bot('lk gpe', 'perg', 'margem', ic('ia') + 'Pedir explicação')}<div id="graf" class="gga" tabindex="0" role="img" aria-label="Vendas somadas dia a dia no mês. Use as setas para percorrer."></div></section>
-  <section class="metr">${met.map(([n, v, s, k, a, w, d]) => bot('', a, w, `<span>${n}</span><strong data-pul>${v}</strong><small class="${k}">${s}</small>`, `data-dica="${d}"`)).join('')}</section>
+  const cab = tv ? `<section class="gh"><div class="ght"><h1><span>${oi}, ${esc(X.eu().split(' ')[0])}.</span> ${frase}</h1><h2>Vendas no mês</h2>${X.din(N.t)}<p class="vr">${N.ta ? `<b class="${dv >= 0 ? 'ok' : 'cr'}">${ic(dv >= 0 ? 'sobe' : 'desce')}${X.dec(Math.abs(dv))}%</b> ${X.brl(N.ta)} de 1 a ${N.dia} de ${an}` : 'A comparação com o mês anterior aparece quando houver um.'}</p></div>
+  ${mr && acs('axia') ? bot('lk gpe', 'perg', 'margem', ic('ia') + 'Pedir explicação') : ''}<div id="graf" class="gga" tabindex="0" role="img" aria-label="Vendas somadas dia a dia no mês. Use as setas para percorrer."></div></section>` : `<header class="ght sg"><h1><span>${oi}, ${esc(X.eu().split(' ')[0])}.</span> ${ds.length ? n1(ds.length, 'assunto espera por você', 'assuntos esperam por você') + '.' : 'Nada esperando por você.'}</h1></header>`;
+  return `${cab}
+  <section class="metr${met.length > 4 ? ' m6' : ''}">${met.map(([n, v, s, k, a, w, d]) => bot('', a, w, `<span>${n}</span><strong data-pul>${v}</strong><small class="${k}">${s}</small>`, `data-dica="${d}"`)).join('')}</section>
   <section class="lane"><h2>Precisa da sua decisão ${ds.length ? `<em>${ds.length}</em>` : ''}</h2><ul>${ds.map(d => `<li><span class="di ${d.g}">${ic(d.i)}</span><b>${esc(d.t)}</b><small>${esc(d.s)}${d.v ? ', ' + d.v : ''}</small><p>${esc(d.x)}</p><p class="acs1">${d.b}</p></li>`).join('') || `<li class="vaz">${ic('check')}<b>Nada esperando por você.</b><small>Liberações, notas e contas vencidas aparecem aqui.</small></li>`}</ul></section>
-  <div class="c3"><section><h2>${N.ta ? 'De onde veio a diferença no lucro' : 'Vendas por categoria'}</h2>${cs.length ? `<div class="scroll"><table class="cat"><thead><tr><th>Categoria<th class="r">Vendas<th class="r">Margem${N.ta ? '<th class="r">Lucro a mais ou a menos' : ''}<th></thead><tbody>${cs.map(x => `<tr><td>${esc(x.n)}<td class="r">${X.num(x.r)}<td class="r">${X.dec(x.m)}%${N.ta ? `<td class="r"><b>${sin(x.dl)}</b><td class="dvc"><div class="dv"><i class="${x.dl < 0 ? 'n' : 'p'}" style="width:${Math.abs(x.dl) / mx * 100}%"></i></div>` : `<td class="dvc"><i class="mb"><s style="width:${x.r / mx * 100}%"></s></i>`}`).join('')}</tbody></table></div>` : '<p class="mut">As categorias aparecem com a primeira venda do mês.</p>'}</section>
-  <section><h2>A receber por tempo de atraso</h2><p class="mut">${X.brl(tab)} em aberto</p>${tab ? X.fat(FX) : ''}</section>
-  <section><h2>Vendedores no mês</h2>${vs.length ? `<ul class="vens">${vs.map(v => `<li>${X.ava(v.n)}<span><b>${esc(v.n)}</b><small>${n1(v.q, 'venda', 'vendas')}, margem de ${X.dec(marg(v.r, v.c))}%</small></span><strong>${X.num(v.r)}</strong><i class="mb"><s style="width:${v.r / vs[0].r * 100}%"></s></i></li>`).join('')}</ul>` : '<p class="mut">Ninguém vendeu neste mês ainda.</p>'}</section></div>`;
+  <div class="c3">${tv ? `<section><h2>${N.ta && mr ? 'De onde veio a diferença no lucro' : 'Vendas por categoria'}</h2>${cs.length ? `<div class="scroll"><table class="cat"><thead><tr><th>Categoria<th class="r">Vendas${mr ? '<th class="r">Margem' : ''}${N.ta && mr ? '<th class="r">Lucro a mais ou a menos' : ''}<th></thead><tbody>${cs.map(x => `<tr><td>${esc(x.n)}<td class="r">${X.num(x.r)}${mr ? `<td class="r">${X.dec(x.m)}%` : ''}${N.ta && mr ? `<td class="r"><b>${sin(x.dl)}</b><td class="dvc"><div class="dv"><i class="${x.dl < 0 ? 'n' : 'p'}" style="width:${Math.abs(x.dl) / mx * 100}%"></i></div>` : `<td class="dvc"><i class="mb"><s style="width:${x.r / mx * 100}%"></s></i>`}`).join('')}</tbody></table></div>` : '<p class="mut">As categorias aparecem com a primeira venda do mês.</p>'}</section>` : ''}
+  ${re2 ? `<section><h2>A receber por tempo de atraso</h2><p class="mut">${X.brl(tab)} em aberto</p>${tab ? X.fat(FX) : ''}</section>` : ''}
+  ${tv ? `<section><h2>Vendedores no mês</h2>${vs.length ? `<ul class="vens">${vs.map(v => `<li>${X.ava(v.n)}<span><b>${esc(v.n)}</b><small>${n1(v.q, 'venda', 'vendas')}${mr ? `, margem de ${X.dec(marg(v.r, v.c))}%` : ''}</small></span><strong>${X.num(v.r)}</strong><i class="mb"><s style="width:${v.r / vs[0].r * 100}%"></s></i></li>`).join('')}</ul>` : '<p class="mut">Ninguém vendeu neste mês ainda.</p>'}</section>` : ''}</div>`;
 };
 // as vendas do mês somadas dia a dia, com o mês anterior pontilhado ao fundo
 const graf = () => {
@@ -243,7 +247,7 @@ const CONTA = {
 const contaRpc = () => {
   const r0 = X.API.rpc, abertos = new Set(); let t;
   X.API.rpc = function (n, a) {
-    if (/^(ia_cota|avisos)$/.test(n)) return r0.apply(this, arguments); const pri = n === 'venda_concluir' && !X.S().vds.some(v => v.d === X.HOJE() && v.st !== 'c'), k = {}; abertos.add(k); clearTimeout(t); t = setTimeout(() => abertos.size && LGV.faz(l => l.liga('carregando', 'carregando', n === 'carregar' ? 'Carregando' : 'Gravando')), 400);
+    if (/^(ia_cota|avisos|acesso_estado|equipe_abrir|equipe_historico)$/.test(n)) return r0.apply(this, arguments); const pri = n === 'venda_concluir' && !X.S().vds.some(v => v.d === X.HOJE() && v.st !== 'c'), k = {}; abertos.add(k); clearTimeout(t); t = setTimeout(() => abertos.size && LGV.faz(l => l.liga('carregando', 'carregando', /^(carregar|abrir|cliente_conta|cliente_ficha|venda_ver|equipe_ver_como)$/.test(n) ? 'Carregando' : 'Gravando')), 400);
     const p = r0.apply(this, arguments), fim = () => { abertos.delete(k); if (!abertos.size) { clearTimeout(t); LGV.faz(l => l.desliga('carregando')); } };
     p.then(() => { fim(); const c = CONTA[n] || (/(_salvar|_lancar|_contagem|_abrir)$/.test(n) ? () => mo('feito', 'Salvo', 1500) : null); if (c) LGV.faz(l => l.conta(c(pri))); }, fim); return p;
   };
@@ -252,17 +256,18 @@ const contaRpc = () => {
   const encosta = (e, d) => { const m = e.target.closest?.('.lgb'); if (e.pointerType === 'touch' || !m || m.contains(e.relatedTarget)) return; const r = $('.lgv').getBoundingClientRect(); LGV.l?.v.toca(d, e.clientX - r.left - r.width / 2); };
   document.addEventListener('pointerover', e => encosta(e, 1)); document.addEventListener('pointerout', e => encosta(e, 0));
 };
-let nLib = null; const avisoNovo = () => { const n = X.S().lib.filter(x => !x.st || x.st === 'p').length; if (nLib != null && n > nLib && X.chefe()) LGV.faz(l => l.conta(mo('chamando', 'Aviso novo', 2200))); nLib = n; };
+let nLib = null; const avisoNovo = () => { const n = X.S().lib.filter(x => !x.st || x.st === 'p').length; if (nLib != null && n > nLib && acs('credito')) LGV.faz(l => l.conta(mo('chamando', 'Aviso novo', 2200))); nLib = n; };
 
 /* ---------- Axia: a Gota no canto e na ponta do campo ---------- */
 const iab = $('#iab'), ia = $('#ia'), perg = $('#perg');
 let CP = null, tabK = false; const aberta = () => !!X.S().ia, pensa = () => !!X.J().ag, noCanto = () => !!cx(iab);
-/* a cota do dia de quem está logado, em tokens. Só existe quando o servidor informa: sem isso, nada aparece e nada para */
+/* quanto a pessoa ainda pode usar, em tokens: um limite por dia e outro por semana, vale o que acabar primeiro. O servidor antigo só conhece o do dia */
 const COTA = {
   d: null, nao: false, quem: '', lendo: false,
-  get c() { return this.d?.max > 0 && this.quem === X.eu() ? this.d : null; }, get p() { return this.c ? Math.min(1, this.c.us / this.c.max) : 0; }, get fim() { return !!this.c && this.c.us >= this.c.max; },
-  mil: v => v < 1000 ? String(Math.round(v)) : `${(v / 1000).toLocaleString('pt-BR', { maximumFractionDigits: 1 })} mil`,
-  texto() { return this.fim ? 'Sua cota de hoje acabou. Ela volta amanhã à 0h.' : `${Axia.pct(this.p)}% da sua cota de hoje: ${this.mil(this.c.us)} de ${this.mil(this.c.max)} tokens`; },
+  get l() { const d = this.quem === X.eu() && this.d; return !d ? [] : d.v === 2 ? [['dia', d.dia], ['semana', d.semana]].filter(x => x[1]?.max > 0) : d.max > 0 ? [['dia', d]] : []; },
+  get c() { return this.l.map(([k, x]) => ({ k, ...x })).sort((a, b) => b.us / b.max - a.us / a.max)[0] || null; }, get p() { return this.c ? Math.min(1, this.c.us / this.c.max) : 0; }, get fim() { return !!this.c && this.c.us >= this.c.max; },
+  mil: v => v < 1000 ? String(Math.round(v)) : v < 1e6 ? `${(v / 1000).toLocaleString('pt-BR', { maximumFractionDigits: 1 })} mil` : `${(v / 1e6).toLocaleString('pt-BR', { maximumFractionDigits: 1 })} mi`,
+  texto() { const c = this.c, s = c.k === 'semana'; return this.fim ? s ? 'Seu limite da semana acabou. Ele volta na segunda-feira.' : 'Seu limite de hoje acabou. Ele volta amanhã à 0h.' : `${Axia.pct(this.p)}% do seu limite ${s ? 'da semana' : 'de hoje'}: ${this.mil(c.us)} de ${this.mil(c.max)} tokens`; },
   get pedidos() { return (X.chefe() && this.quem === X.eu() && this.d?.pessoas || []).filter(x => x.pediu && !x.eu); },
   async le() {
     if (this.nao || this.lendo || !temIA() || !X.eu() || !X.API.temSessao()) return; this.lendo = true; const q = X.eu(), n0 = this.pedidos.length;
@@ -271,7 +276,7 @@ const COTA = {
   },
   poe() {
     const a = AXV.a, c = this.c; if (c) { iab.dataset.dica = this.texto(); iab.setAttribute('aria-label', (pensa() ? 'A Axia está respondendo. ' : 'Falar com a Axia. ') + this.texto()); } if (a?.ok) { a.cota = !!c; a.uso = this.p; a.acorda(); }
-    const n = $('.ctfila'); if (n) { n.hidden = !this.fim; const s = this.d?.pedido, h = this.fim ? `<span>${this.texto()}</span>${s === 'p' ? '<small>Pedido enviado à gerência.</small>' : s === 'r' ? '<small>A gerência não liberou mais hoje.</small>' : '<button type="button" data-a="cotapede">Pedir mais por hoje</button>'}` : ''; if (n._h !== h) { n._h = h; n.innerHTML = h; } }
+    const n = $('.ctfila'); if (n) { n.hidden = !this.fim; const s = this.d?.pedido, h = this.fim ? `<span>${this.texto()}</span>${s === 'p' ? '<small>Pedido enviado à gerência.</small>' : s === 'r' ? '<small>A gerência não liberou mais uso hoje.</small>' : '<button type="button" data-a="cotapede">Pedir mais por hoje</button>'}` : ''; if (n._h !== h) { n._h = h; n.innerHTML = h; } }
   },
   // para antes de chamar o modelo; quem decide de verdade é o servidor
   barra() { return this.fim ? this.texto() : ''; },
@@ -363,7 +368,7 @@ return {
   liga(x) {
     X = x; ({ A, I, ic, esc } = x); LEVE.comeca(); X.AX.troca = { ...TROCA, vidro: p => { $('.nvv', p).innerHTML = LAM; const l = $('.nvv', p), f = () => p.offsetWidth && lente(l, l.offsetWidth, l.offsetHeight, parseFloat(getComputedStyle(l).borderTopLeftRadius) || 29, 20, 38); f(); new ResizeObserver(f).observe(l); } }; monta(); poeAcoes(); ouve(); teclado(); contaRpc(); ligaAxia(); entrada();
     x.troca.painel(painel); x.troca.graf(graf); x.troca.pop(poePop); x.troca.chat(poeChat); x.troca.pendencias(f => () => [...COTA.pedidos.map(c => ['ia', `${c.n} pediu mais uso da Axia`, `às ${c.pediu}, só para hoje`, 'cotap', '']), ...f()]);
-    x.troca.depois(d0 => () => { d0(); if (!X.eu() || naPorta() && !$('#portao').classList.contains('indo')) return; R.dataset.tela = X.S().tela; alto1(); LGV.poe(); avisoNovo(); if (temIA() && COTA.quem !== X.eu()) COTA.le(); });
+    x.troca.depois(d0 => () => { d0(); if (!X.eu() || naPorta() && !$('#portao').classList.contains('indo')) return; R.dataset.tela = X.S().tela; alto1(); LGV.poe(); avisoNovo(); if (temIA() && COTA.quem !== X.eu() && !X.AX.como) COTA.le(); });
     if (location.hostname === 'localhost') window.AXIS_G = { PN, LGV, AXV, ARX, COTA, LEVE, GRAV, CP: () => CP, mostra, solta, decide, acoes, QK: () => QK };
   }
 };
