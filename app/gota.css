@@ -122,14 +122,14 @@ html[data-tela=venda] #iab{bottom:112px}
 html:is([data-leve],[data-vd=leve],[data-vd=sem]) .en-por{background:linear-gradient(105deg,#17122aeb,#0e0c17f2)}
 /* ---------- Axia ---------- */
 .axc{display:block;pointer-events:none;max-width:none}#iab.viva{background:none;box-shadow:none;isolation:isolate}#iab.viva:popover-open{display:grid}#iab.viva>:not(.axs){display:none}.axs{position:relative;display:grid;width:56px;height:56px;place-items:center;place-content:center}.axn .axc{margin:-6px}.axn .axf{width:56px;height:56px}
-.axs>.vdl{opacity:0;border-radius:50%;transition:opacity .4s;--vlb:.3px;--vst:1.15}#iab.claro .axs>.vdl{opacity:1}.avoa #iab .vdl{opacity:0;transition:none}
+.axs>.vdl{opacity:0;border-radius:50%;transition:opacity .4s;--vlb:.3px;--vst:1.15}#iab.claro .axs>.vdl{opacity:1}
 #iab.viva::before{inset:auto 12% -11px;height:20px;background:radial-gradient(closest-side,light-dark(#4b3a9c59,#000000b3),transparent);mask:none;-webkit-mask:none;opacity:1;transition:opacity .5s}#iab.viva.claro:not(:hover,:focus-visible)::before{opacity:.42}#iab.viva[data-e=pensa]::before{opacity:.5}
 .axl{width:40px;height:43px;flex:none;display:grid;place-items:center;place-content:center}.axl .axc{margin:-4px}.axl .axf{width:38px;height:38px}
 .arx{position:absolute;left:50%;top:50%;width:300px;height:300px;margin:-150px 0 0 -150px;z-index:-1;pointer-events:none}
 .iagl{display:none}#ia.viva{animation:none!important}
-.cxp,.cxp:focus-within,#ia.viva .cxp{border-color:transparent;background:var(--vf);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);box-shadow:var(--vborda),0 22px 50px -24px light-dark(#2a1f5099,#000)}.cxp>*{position:relative}.cxp>.cfx{position:absolute}
+.cxp,.cxp:focus-within,#ia.viva .cxp{border-color:transparent;background:var(--vf);box-shadow:var(--vborda),0 22px 50px -24px light-dark(#2a1f5099,#000)}.cxp>*{position:relative}.cxp>.cfx{position:absolute}
 .cxp>#iaenv,.cxp>#iaenv:hover{color:var(--tinta);background:light-dark(#2a1f500f,#ffffff17)}.cxw:has(#perg:not(:placeholder-shown)) #iaenv{background:linear-gradient(light-dark(#2b2540,#fff),light-dark(#15111f,#e7e1fb));color:light-dark(#fff,#15111f)}
-#chat .eu{background:linear-gradient(120deg,#5b3fd6,#8a3fc4);color:#fff}#ia:not(.amp) #sug button{background:var(--vf);-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);border-color:transparent;box-shadow:var(--vborda)}
+#chat .eu{background:linear-gradient(120deg,#5b3fd6,#8a3fc4);color:#fff}#ia:not(.amp) #sug button{background:var(--vf);border-color:transparent;box-shadow:var(--vborda)}
 #chat .rs:has(>:is(.ia-r,.fic2)){background:linear-gradient(105deg,light-dark(#ffffffd9,#2a2547c7),light-dark(#ffffffb8,#171422bd));box-shadow:var(--vborda),0 8px 16px -10px light-dark(#2a1f5059,#000)}
 .pen .penp i{background:#6a48ff!important}.pen .penp i:nth-child(2){background:#e23a8e!important}.pen .penp i:nth-child(3){background:#ff6a3d!important}
 #ia.amp:not(.morf){background:none;box-shadow:var(--vsom)}#ia.amp>:not(.iaw,#iacas,#aviso){position:relative}#ia.amp #iahis{background:none}#ia:not(.amp)>.iaw,#ia.morf>.iaw{display:none}.iaw{position:absolute;inset:0;border-radius:30px;pointer-events:none}
@@ -148,8 +148,8 @@ html:is([data-leve],[data-vd=leve],[data-vd=sem]) .en-por{background:linear-grad
 [data-c=reflexo]>.iag{opacity:1;left:-47px;bottom:-45px;width:150px;height:150px}
 /* a luz em volta da Gota solta */
 .axh{position:absolute;left:50%;top:50%;width:132px;height:132px;margin:-66px 0 0 -66px;z-index:-1;pointer-events:none}
-/* a Gota em voo */
-.avoo{position:fixed;z-index:27;pointer-events:none}.avoa #iab::before{opacity:0!important}
+/* a Gota em voo: fotos dela que a placa de vídeo move sozinha (GRAV, em formas.js) */
+.avoo{position:fixed;inset:0 auto auto 0;width:0;height:0;margin:0;padding:0;border:0;background:none;overflow:visible;pointer-events:none}.avoo>*{position:absolute;display:block;will-change:transform,opacity}.avoo>i{left:0;top:0;width:0;height:0}.avoo>i>canvas{position:absolute;left:-34px;top:-34px;width:68px;height:68px}.avoo .av-b{will-change:opacity}
 /* modo leve: o vidro vira um tom liso e nada anda sozinho */
 html[data-leve]{--vf:light-dark(#fffffff5,#1c1927f5)}html[data-leve] :is(*,::before,::after){-webkit-backdrop-filter:none!important;backdrop-filter:none!important;animation:none!important}html[data-leve] :is(.vdl,.vd1,.vd2){display:none}
 
@@ -157,7 +157,7 @@ html[data-leve]{--vf:light-dark(#fffffff5,#1c1927f5)}html[data-leve] :is(*,::bef
 /* a cor da fita no vidro: tamanho e lugar fixos na tela, para não esticar nem mudar de forma quando a gota desce, e bem fraca */
 .topo .folhav::before,.iaw .vdt::before{background:url(fitas.webp) -5vw -320px/110vw 980px no-repeat!important;opacity:.028!important}:root[data-esc] :is(.topo .folhav,.iaw .vdt)::before{opacity:.045!important}
 /* cota do dia */
-.ctfila{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 18px;padding:12px 20px;border-radius:22px;background:var(--vf);-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);box-shadow:var(--vborda)}.ctfila[hidden]{display:none}.ctfila button{min-height:36px;padding:0;border:0;background:none;color:var(--ac);font:inherit;font-weight:560;cursor:pointer}
+.ctfila{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 18px;padding:12px 20px;border-radius:22px;background:var(--vf);box-shadow:var(--vborda)}.ctfila[hidden]{display:none}.ctfila button{min-height:36px;padding:0;border:0;background:none;color:var(--ac);font:inherit;font-weight:560;cursor:pointer}
 .ctp{display:grid;grid-template-columns:minmax(0,1fr) 120px 132px;align-items:center;gap:8px 16px;padding:10px 0;border-top:1px solid var(--linha)}.ctp span{display:grid;line-height:1.35}.ctp small{color:var(--suave)}.ctp small.wa{color:var(--wa)}.ctp label{font-size:calc(13px*var(--tam,1))}@media(max-width:560px){.ctp{grid-template-columns:1fr 1fr}.ctp>span{grid-column:1/-1}}
 
 /* quem escolheu menos vidro em Aparência, ou pediu no aparelho, não recebe lente nem luz que atravessa */

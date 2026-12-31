@@ -289,7 +289,7 @@ const COTA = {
   }
 };
 const AXV = {
-  a: null, cv: null, de: null, sp: null, TAM: 68, CAMPO: 44,
+  a: null, cv: null, de: null, sp: null, TAM: 68, CAMPO: 44, alvo: null, indo: false,
   cria() {
     this.cv = document.createElement('canvas'); this.cv.className = 'axc'; this.a = new Axia(this.cv, { tipo: 'gota', w: this.TAM, luz: (v, a) => this.luz(v, a), falhou: () => { this.cv.remove(); this.sem(); } });
     this.sp = document.createElement('span'); this.sp.className = 'axs'; this.sp.innerHTML = '<i class="vdl" aria-hidden="true"></i><em class="axh" aria-hidden="true"></em><span class="axn"></span>'; if (this.a.ok) this.ha = new LUZ.Halo($('.axh', this.sp), 132, 26, .95); (window.requestIdleCallback || setTimeout)(() => !calmo.matches && this.a.ok && GRAV.ensaia(this.a));
@@ -298,6 +298,16 @@ const AXV = {
   meio(e) { const r = cx(e); return r ? { x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width } : null; },
   antes() { this.de = GRAV.agora() || this.meio(this.cv) || this.meio($('#menu .meio[data-a=ia]')); if (this.de && this.de.w > 80) this.de.w = 52; },
   pousa() { GRAV.para(); this.cv.style.visibility = ''; },
+  // onde fica a ponta do campo nesta janela, medido antes de precisar dele. O campo sobe ao aparecer: vale o lugar onde ele para, não o do meio do caminho
+  campo() { const p = this.meio($('.cxp .axl')); if (p) { const m = new DOMMatrixReadOnly(getComputedStyle($('.cxp')).transform); p.x -= m.m41; p.y -= m.m42; } return p; },
+  mira(p = this.campo()) { if (p) this.alvo = { x: p.x, y: p.y, w: this.CAMPO, k: innerWidth + 'x' + innerHeight }; },
+  chegou() { this.cv.style.visibility = ''; if (this.dep) this.fala(); else this.estado(); },
+  /* ao abrir, ela larga no mesmo instante do clique e a conversa se monta enquanto ela voa: montar primeiro deixava a Gota esperando.
+     Só vale quando o lugar de chegada já é conhecido; se não, o caminho é o de sempre, em poe() */
+  larga(abre) {
+    if (this.indo) return true; const p = this.alvo, a = this.a, de = a?.ok && (noCanto() ? !a.fora && this.meio(this.cv) : this.meio($('#menu .meio[data-a=ia]'))); if (de?.w > 80) de.w = 52; if (!de || !p || p.k !== innerWidth + 'x' + innerHeight || calmo.matches || janela() || GRAV.voando || !GRAV.voa(a, de, p, { quente: true, fim: () => this.chegou() })) return false;
+    this.cv.style.visibility = 'hidden'; this.luz(0); this.indo = true; let foi = false; const vai = () => { if (foi) return; foi = true; try { abre(); } finally { this.indo = false; if (!aberta()) { this.pousa(); this.estado(); } } }; requestAnimationFrame(() => setTimeout(vai)); setTimeout(vai, 150); return true;
+  },
   luz(v, a = this.a) { const on = aberta(); v *= GRAV.chegou * (on ? 1 : a.vi); CP?.luz(on ? v : 0, a); this.ha?.pinta(on ? 0 : v, a); },
   // o vidro de verdade embaixo dela, que curva a tela como no menu; só enquanto ela está transparente
   vidro() { if (!this.vd && noCanto()) { this.vd = true; lente(this.sp, 56, 56, 28, 28, 15); } iab.classList.toggle('claro', !aberta() && this.a?.e === 'calma'); },
@@ -306,8 +316,8 @@ const AXV = {
     if (!temIA() || !X.eu()) return; if (!this.a) this.cria(); if (this.sp.parentNode !== iab) iab.append(this.sp); const on = aberta(); iab.classList.add('viva'); if (!this.a.ok) return this.sem();
     if (!on && !noCanto()) { this.pousa(); this.a.fora = true; return; } const a = this.a, c = this.cv, casa = on ? $('.cxp .axl') : $('.axn', this.sp), w = on ? this.CAMPO : this.TAM; a.fora = false; a.pronta = on ? .5 : 0; a.canto = !on; a.perto = !on && (iab.matches(':hover') || porTab()); this.vidro(); if (!on) a.base = 0;
     if (c.parentNode !== casa) {
-      this.dep = false; const de = this.de; this.de = null; this.pousa(); c.style.width = c.style.height = w + 'px'; casa.append(c); const pa = this.meio(c); this.luz(a.lu);
-      if (de && pa && !calmo.matches && GRAV.voa(a, de, pa, { quente: on, fim: () => { c.style.visibility = ''; if (this.dep) this.fala(); else this.estado(); } })) c.style.visibility = 'hidden';
+      this.dep = false; const de = this.de; this.de = null; if (!(this.indo && on)) this.pousa(); c.style.width = c.style.height = w + 'px'; casa.append(c); const pa = on ? this.campo() : this.meio(c); if (on) this.mira(pa);
+      if (this.indo && on && GRAV.voando) { if (pa) GRAV.acerta(pa); } else if (de && pa && !calmo.matches && GRAV.voa(a, de, pa, { quente: on, fim: () => this.chegou() })) c.style.visibility = 'hidden'; this.luz(a.lu);
     }
     this.estado(); COTA.poe();
   },
@@ -337,9 +347,9 @@ const ligaAxia = () => {
   const aqueceIA = () => (window.requestIdleCallback || setTimeout)(() => {
     if (LEVE.on || calmo.matches) return; if (!temIA() || !X.eu() || X.ocupado() || janela() || aberta() || document.visibilityState !== 'visible') return void setTimeout(aqueceIA, 3000);
     GRAV.ensaia(AXV.a); const sg = $('#sug'), vz = !sg.childElementCount, hd = sg.hidden; if (vz) { sg.innerHTML = '<button type="button" tabindex="-1">Pergunta</button>'.repeat(3); sg.hidden = false; } ia.classList.add('aq'); ia.inert = true;
-    try { ia.showPopover(); } catch { } let n = 0; const sai = () => { if (++n < 4 && !aberta()) return requestAnimationFrame(sai); ia.inert = false; if (vz && !aberta()) { sg.replaceChildren(); sg.hidden = hd; } if (!aberta()) try { ia.hidePopover(); } catch { } ia.classList.remove('aq'); }; requestAnimationFrame(sai);
+    try { ia.showPopover(); AXV.mira(); } catch { } let n = 0; const sai = () => { if (++n < 4 && !aberta()) return requestAnimationFrame(sai); ia.inert = false; if (vz && !aberta()) { sg.replaceChildren(); sg.hidden = hd; } if (!aberta()) try { ia.hidePopover(); } catch { } ia.classList.remove('aq'); }; requestAnimationFrame(sai);
   });
-  setTimeout(aqueceIA, 1200);
+  setTimeout(aqueceIA, 1200); let tr; addEventListener('resize', () => { clearTimeout(tr); tr = setTimeout(aqueceIA, 700); }); { const ia0 = A.ia; A.ia = function () { const f = () => ia0.apply(this, arguments); return !aberta() && AXV.larga(f) ? 1 : f(); }; }
   const w = document.createElement('div'); w.className = 'iaw'; w.setAttribute('aria-hidden', 'true'); w.innerHTML = JAN; ia.prepend(w); poeJan(w);
   perg.addEventListener('input', () => { CP.letra(); AXV.ouve(); }); addEventListener('keydown', e => { tabK = e.key === 'Tab'; }, true); addEventListener('pointerdown', () => { tabK = false; }, true);
   iab.addEventListener('pointerenter', e => { pertoA(true); if (AXV.a?.ok) AXV.a.pulso(); if (e.pointerType === 'mouse') ARX.toque(); }); iab.addEventListener('focus', () => porTab() && pertoA(true)); iab.addEventListener('blur', () => pertoA(iab.matches(':hover')));
