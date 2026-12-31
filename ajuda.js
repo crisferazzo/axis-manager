@@ -513,7 +513,100 @@ admin master|A pessoa que cuida do sistema. Existe uma só, e ela pode tudo.
 admin|Dono ou gerente. Vê a loja inteira e cuida da equipe.
 atendente|Quem vende e atende no balcão. Vê só as próprias vendas.
 financeiro|Quem cuida das contas a pagar, a receber e do resultado. Não vende.
-rh|Quem cuida das pessoas, da escala e dos documentos. Essa parte ainda está sendo construída.`;
+rh|Quem cuida das pessoas, da escala e dos documentos. Essa parte ainda está sendo construída.
+fornecedor ou nome da conta|Para quem a loja vai pagar.|"Companhia de luz", "Aluguel do galpão".
+documento ou descricao|O número da nota ou do boleto, ou uma palavra que ajude a lembrar.|"Boleto 123", "Conta de janeiro".
+de onde sai o dinheiro|O banco, o cofre ou o caixa que vai pagar. O saldo dele diminui.
+pagar so uma parte|Marque quando a loja paga um pedaço agora e o resto depois.|A conta é de R$ 500,00 e hoje só dá para pagar R$ 300,00.
+valor pago|Quanto saiu de verdade, já com juros ou desconto.
+dia do pagamento|O dia em que o dinheiro saiu.
+o resto vence em|A nova data para pagar o que faltou.
+numero de parcelas|Em quantas vezes a conta foi dividida. O sistema cria uma conta para cada mês.
+boleto ou nota foto ou pdf, se quiser;boleto ou nota (foto ou pdf, se quiser);foto ou pdf|Guarda o papel junto com a conta, para achar depois. Pode ser uma foto do celular.
+chave pix|O Pix de quem vai receber. Um admin confere antes de valer.
+em nome de quem|O nome que aparece no banco quando você digita a chave ou a conta.
+ou banco, agencia e conta|Use quando o fornecedor não tem Pix.
+recado para o admin se quiser;recado para o admin (se quiser)|Conte por que a conta precisa ser paga.
+por que? quem pediu vai ler;por que? (quem pediu vai ler)|Explique o motivo. A resposta chega para quem pediu.
+mudar tambem as proximas desta conta|Marque para a mudança valer também nos meses que ainda vão chegar.
+parar de repetir: cancela tambem as proximas|Marque para esta conta parar de se repetir todo mês.
+em qual conta|O banco onde o dinheiro caiu.
+valor que entrou|Quanto o cliente pagou. Pode ser menos que a dívida.
+dia em que entrou|O dia em que o dinheiro caiu no banco.
+como|De que jeito o cliente pagou.
+dispensar os juros|Marque para o cliente pagar sem os juros do atraso.
+mensagem|O texto para mandar ao cliente. Pode mudar antes de copiar.
+o que aconteceu|Escolha o que mais combina com o que houve.
+para que dia|O dia em que o cliente prometeu pagar. No dia, ele volta para a lista.
+quanto se for so uma parte;quanto (se for so uma parte)|Preencha se o cliente prometeu só um pedaço.
+do que se trata|Diga de onde vem a dívida.|"Aluguel da betoneira", "Frete combinado".
+valor de cada parcela|Quanto o cliente paga em cada vez.
+parcelas|Em quantas vezes o cliente vai pagar.
+novo vencimento|A nova data combinada.
+saldo de hoje|Quanto tem nesta conta agora. Olhe no aplicativo do banco.
+saldo no banco|O número que aparece agora no aplicativo do banco.
+esta no negativo;a conta esta no negativo|Marque se o banco mostra o saldo com sinal de menos.
+o pix recebido no caixa cai nesta conta|Marque no banco que recebe o Pix das vendas. O saldo dele passa a subir sozinho.
+encerrar esta conta. o saldo precisa estar zerado|A conta some das listas. O extrato antigo continua guardado.
+quantas vezes|Se a conta vem uma vez só, dividida em parcelas ou todo mês.|A internet é todo mês. A geladeira nova foi em 5 parcelas.
+sai de|De onde o dinheiro sai.
+entra em|Para onde o dinheiro vai.
+quem|A pessoa da loja a que isto se refere.
+quem e qual periodo|A pessoa e o ano de trabalho que deu direito a estas férias.
+primeiro dia|O dia em que as férias começam.
+quantos dias|Quantos dias seguidos de descanso. Cada parte tem de 5 a 30.
+dias vendidos|Dias que a pessoa trabalha e recebe em dinheiro. No máximo um terço das férias.|De 30 dias, dá para vender 10.
+de;ate|O primeiro e o último dia. Se foi um dia só, deixe os dois iguais.
+foto ou pdf do atestado|Tire uma foto do papel. Só abre para quem tem essa permissão.
+nome completo|O nome igual ao do documento.
+cpf|O número do documento da pessoa, com 11 algarismos.
+nascimento|O dia em que a pessoa nasceu.
+cargo|O que a pessoa faz na loja.|"Vendedora", "Entregador".
+setor;setores, separados por virgula|A parte da loja onde a pessoa trabalha.|Balcão, Caixa, Depósito.
+vinculo|O tipo de contrato: CLT, estágio, aprendiz, temporário ou sócio.
+admissao|O primeiro dia de trabalho, igual ao do contrato.
+fim da experiencia|O último dia do contrato de experiência. O sistema avisa antes.|Em geral, 45 ou 90 dias.
+avisar em emergencia nome e telefone;avisar em emergencia (nome e telefone)|Para quem ligar se a pessoa passar mal.|"Maria, mãe, 11 90000-0000".
+rg|O número do documento de identidade.
+pis|O número do trabalhador no governo. Está na carteira de trabalho.
+carteira de trabalho|O número da carteira. Na digital, é o próprio CPF.
+onde recebe pix ou conta;onde recebe (pix ou conta)|Onde a pessoa recebe o salário.
+horas por semana, se for diferente|Preencha só se esta pessoa trabalha menos ou mais horas que a regra da loja.
+proximo exame|O dia do próximo exame médico do trabalho.
+usuario do axis|O acesso desta pessoa no sistema. Com ele ligado, ela vê a própria escala.
+segunda;terca;quarta;quinta;sexta;sabado;domingo|O turno de costume neste dia da semana.
+horas por semana|O máximo de horas que uma pessoa trabalha na semana. Confira com o contador.
+folgas por semana|Quantos dias de folga cada pessoa tem, no mínimo.
+aviso de ferias, em dias antes|Com quantos dias a pessoa precisa ser avisada das férias. A lei pede 30.
+entrada|A hora em que o turno começa.
+saida|A hora em que o turno termina.
+pausa, em minutos|O tempo de almoço ou de descanso. Não conta como hora trabalhada.
+nao usar mais este turno|O turno some das escolhas. As escalas antigas não mudam.
+o que|Escolha o que lançar na folha desta pessoa.
+horas;minutos|O tempo a mais que a pessoa trabalhou.
+pagar no dia|Quando o Financeiro deve pagar este adiantamento.
+salario por mes|O valor do contrato, sem descontos.
+a partir de|O primeiro dia em que o valor novo vale.
+total a pagar|O total que o contador calculou, somando a equipe inteira.
+ultimo dia de trabalho|Até este dia a pessoa trabalha. Depois dele, o acesso acaba sozinho.
+motivo so o rh e os admins leem;motivo (so o rh e os admins leem)|Conte o que houve, em poucas palavras.
+para confirmar, escreva|É uma trava contra engano. Escreva o nome igual ao da tela.
+comissoes conferido|Marque depois de olhar as comissões na lista de baixo.
+faltas e atestados conferido|Marque depois de olhar as faltas e os atestados.
+horas extras conferido|Marque depois de olhar as horas a mais.
+adiantamentos conferido|Marque depois de olhar os adiantamentos.
+descontos e bonus conferido|Marque depois de olhar os descontos e os bônus.
+salario|O valor do mês, sem comissão nem descontos.
+faltas|Dias que a pessoa faltou sem justificar.
+afastado;dias afastado|Dias de atestado, licença ou falta justificada.
+ferias;dias de ferias|Dias de férias dentro deste mês.
+horas extras|O tempo trabalhado além do turno.
+adiantamento|Dinheiro que a pessoa já recebeu antes do dia do pagamento.
+bonus|Um valor a mais, combinado com a loja.
+escolher|Marque as contas que quer pagar juntas.
+fornecedor|Para quem a loja paga.
+buscar funcionario|Procure pelo nome, pelo cargo ou pelo setor.
+buscar cliente na cobranca|Procure um cliente na lista de atrasados.`;
 // ---------- cadastros e documentos: código | explicação | exemplo ----------
 const MODS=String.raw`pes|Mostra todas as pessoas cadastradas em um lugar só: clientes, fornecedores e funcionários.|É como a agenda de telefones da loja.
 for|Guarda os dados de quem vende mercadoria para a loja.|O depósito de cimento, a fábrica de tintas.
@@ -734,7 +827,18 @@ ia|Assistente|Pergunte sobre a loja com as suas palavras. Ele procura nos dados 
 menu|Mais funções|Mostra tudo o que dá para fazer nesta parte da loja. O menu mostra só o que se usa todo dia.||acharfuncao|
 apa|Aparência|Aqui você deixa o sistema do seu jeito: cor, tamanho da letra, ícones, gráficos e tabelas.|É como arrumar a sua mesa: cada pessoa gosta de um jeito.|aparencia|
 equipe|Equipe|Aqui os admins cuidam de quem entra no sistema e do que cada pessoa pode fazer.|É o quadro de chaves da loja.|acessos|Usuários e permissões
-meu|Início|A sua tela de entrada. O que o seu acesso inclui aparece no menu.||pediracesso|`;
+meu|Minha escala e férias|Mostra os dias em que você trabalha e as suas férias. O que o seu acesso inclui aparece no menu.||minhaescala|
+fin|Financeiro|Junta as contas a pagar, o que os clientes devem e o saldo dos bancos em um lugar só.|É o caderno de contas da loja, com a conta já feita.|previsao|Controle bancário
+fin.resumo|Visão do dinheiro|Mostra quanto dinheiro a loja vai ter nos próximos dias e avisa se vai faltar.|É como olhar a previsão do tempo antes de sair de casa.|previsao|
+fin.cobranca|Cobrança|Mostra quem está com a conta atrasada, em ordem de quem cobrar primeiro.|É a caderneta do fiado, aberta na página de quem atrasou.|cobrar|Duplicatas a receber
+fin.bancos|Contas bancárias|Mostra o saldo de cada banco e do cofre, com tudo o que entrou e saiu.|É o extrato do banco, só que anotado pela loja.|contasbanco|Controle bancário
+rh|RH|Cuida da equipe: quem está na loja, escala, fichas, férias e folha do mês.|É o armário de pastas dos funcionários.|fichafunc|Funcionários
+rh.hoje|Hoje na loja|Mostra quem trabalha hoje, em que horário, e os prazos que estão chegando.|É o quadro de horários da parede, sempre em dia.|ausencia|
+rh.escala|Escala|Mostra o turno de cada pessoa, dia por dia. Toque em um dia para mudar.|É a folha da escala que fica no mural.|escala|
+rh.pessoas|Funcionários|A lista de quem trabalha na loja. Toque no nome para abrir a ficha.||fichafunc|Funcionários
+rh.ficha|Ficha do funcionário|Junta tudo sobre uma pessoa: dados, documentos, horário, férias e ausências.|É a pasta do funcionário, no computador.|fichafunc|Funcionários
+rh.ferias|Férias|Mostra quem tem férias para tirar e até quando. Depois da data, a loja paga em dobro.||feriasrh|
+rh.folha|Folha do mês|Junta comissão, faltas, horas extras e adiantamentos de cada pessoa para mandar ao contador.|É conferir a lista antes de ir ao mercado: o contador só faz a conta.|folhames|`;
 // ---------- quadros, abas e títulos ----------
 const PARTES=String.raw`vendidos hoje|A soma de todas as vendas de hoje. Clique em "Abrir" nos quadros para ver mais.
 no mes|Tudo o que a loja vendeu neste mês, comparado com o mês passado.
@@ -883,7 +987,81 @@ ultimas entradas|Quem entrou, quando e por qual aparelho. O sinal de atenção m
 nome do aparelho|Um nome fácil de reconhecer na lista.|Balcão 1, Escritório, Celular da Ana.
 este aparelho e novo|O Axis ainda não conhece este computador ou celular. Um admin da loja libera.||aparelhonovo
 duas etapas para entrar|Além da senha, os admins digitam um código do celular.
-teto da loja|O máximo que a loja gasta com a Axia no mês, somando todos.`;
+teto da loja|O máximo que a loja gasta com a Axia no mês, somando todos.
+menor saldo nos proximos dias|O dia em que a loja vai ter menos dinheiro, e quanto vai sobrar nele. Vermelho quer dizer que vai faltar.|Se faltar, adie uma conta ou cobre quem deve.|previsao
+e se adiar uma conta|Marque uma conta para ver no gráfico como ficaria pagando depois. Nenhuma conta muda de verdade.
+pendencias para resolver;pendencia para resolver|O que está parado esperando alguém: pagamento para aprovar, Pix para conferir, dívida antiga.
+nenhuma pendencia|Está tudo resolvido por enquanto.
+contas a pagar|O que vence nos próximos dias.
+quem cobrar primeiro|Os clientes atrasados, em ordem. Quem deve mais e há mais tempo vem antes.||cobrar
+prometeram pagar|Clientes que marcaram um dia para pagar. Se o dia passar, eles voltam para a lista.
+dividas antigas a conferir|Contas que vieram do sistema antigo. Confira no papel antes de cobrar.||dividasantigas
+baixadas nos ultimos dias|Dívidas que saíram da lista sem pagamento, com o motivo.
+contas que se repetem todo mes|O sistema lança estas contas sozinho, até você parar.
+extrato de|Tudo o que entrou e saiu desta conta, do mais novo para o mais antigo.||contasbanco
+arquivos|O boleto, a nota e o comprovante guardados nesta conta.
+contatos anteriores|As vezes em que alguém da loja já falou com este cliente.
+mudancas|Quem mudou esta conta, quando e por quê.
+lancar conta a pagar|Anota uma conta que a loja vai pagar.||novaconta
+pagar contas;pagar|Anota o pagamento e diminui o saldo do banco. O pagamento em si você faz no aplicativo do banco.||pagar
+pedir aprovacao para|O valor passa do que você paga sozinho. Um admin diz sim ou não.||pediraprovacao
+para onde pagar|O Pix ou a conta do fornecedor. Uma mudança só vale depois que outra pessoa confere.|É o jeito de não cair no golpe do Pix trocado.|pixfornecedor
+estornar o pagamento de|Desfaz o pagamento. A conta volta a ficar aberta, e o dinheiro volta para o saldo.
+conferir as dividas de|Diga quais dívidas antigas ainda valem e quais já foram pagas.||dividasantigas
+contato com|Anote o que o cliente respondeu. Assim ninguém cobra duas vezes.||cobrar
+recebido de|O cliente pagou direto no banco. As contas dele são baixadas.||recebernobanco
+baixar contas;baixar conta|Tira da lista uma dívida que não vai ser paga. Fica guardado quem fez e por quê.
+desfazer a baixa|A dívida volta para a conta do cliente.
+lancar conta avulsa|Uma dívida que não veio de uma venda.|Aluguel de betoneira, frete combinado.
+mudar o vencimento|Combina uma data nova para esta conta.
+lancar movimento|Anota dinheiro que entrou, saiu ou mudou de lugar.||movimentobanco
+estornar este lancamento|Desfaz o lançamento. Ele continua no extrato, riscado.
+cadastrar conta|Um banco, um cofre ou outro lugar onde a loja guarda dinheiro.||contasbanco
+anexar em|Guarda um papel junto desta conta.
+prazos e avisos|O que o RH precisa resolver, em ordem de data. O que está perto fica destacado.
+folha de|Mostra quantos itens da folha do mês já foram conferidos.||folhames
+aniversarios|Quem faz aniversário nos próximos 15 dias.
+registrar ausencia|Anota uma falta, um atestado ou uma licença.||ausencia
+turnos e regras|Os horários que a loja usa e o limite de horas da semana.||escala
+regras da loja|Vale para todos os funcionários. Confira com o contador.
+criar turno;turno|Um horário com nome, para usar na escala.|"Manhã", das 8h às 17h.
+publicar com avisos|A escala tem alguém com horas demais ou folgas de menos. Confira antes.
+semana de costume de;semana de costume|O horário que se repete toda semana. A escala já vem pronta com ele.||escala
+sair sem guardar a escala|Você mudou a escala e ainda não guardou.
+adicionar funcionario|Cria a ficha de uma pessoa da equipe.||fichafunc
+dados de;dados|Documento, telefone, endereço e outros dados da pessoa.
+trabalho|Dia da admissão, horário e o usuário desta pessoa no sistema.
+meu salario|O valor registrado pelo RH. Só você e quem cuida da folha veem.
+salario de|O valor antigo continua guardado, com a data e o motivo da mudança.||salariorh
+documentos|Fotos e PDFs guardados nesta ficha.
+guardar documento de|Põe uma foto ou um PDF na ficha.
+ausencias|Faltas, atestados e licenças dos últimos dois anos.
+quem olhou|Quem abriu o salário, um atestado ou um documento desta pessoa.
+admissao feitos|Os passos para contratar alguém, cada um com o seu prazo.||admissao
+saida feitos|Os passos para encerrar o contrato, cada um com o seu prazo.||desligar
+marcar ferias|Escolha a pessoa, o primeiro dia e quantos dias.||feriasrh
+quem tem dias para tirar|Quem já completou um ano de trabalho e ainda não descansou. A data é o último dia para terminar as férias.
+marcadas|Férias que já têm data.
+desmarcar estas ferias|Tira a data. Os dias voltam para a pessoa.
+estas ferias ja foram tiradas|Use para férias de antes do Axis Manager.
+conferir|Olhe cada item na lista de baixo e marque o que está certo.||folhames
+enviar|Fecha a conferência e baixa o arquivo para o contador.||folhames
+situacao|Em que ponto está a folha deste mês.
+por pessoa|O que vai para o contador, uma linha por funcionário.
+lancar em|Põe na folha uma hora extra, um adiantamento, um desconto ou um bônus.||folhames
+enviar a folha de|Depois de enviar, o mês fica guardado do jeito que está.
+total da folha de|O valor que o contador calculou. Vira uma conta a pagar.
+reabrir a folha|Volta a permitir mudanças. Se já virou conta a pagar, ela é cancelada.
+desligar|Registra a saída da pessoa e abre a lista de prazos.||desligar
+desfazer a saida de|A pessoa volta para a equipe, com o mesmo acesso.
+usuario de|Liga a ficha ao acesso da pessoa no sistema.
+continua na loja|A experiência acabou e a pessoa vai ficar.
+exame de|Anota quando é o próximo exame médico do trabalho.
+pedir acesso para|Um admin recebe o pedido e cria o convite.||admissao
+atestado|Os dias do atestado e a foto do papel.
+tirar este documento;tirar esta ausencia|Sai da ficha. O histórico guarda quem tirou.
+esta semana;semana de|Os seus dias de trabalho, um por um.||minhaescala
+o que aconteceu na conta|O histórico desta conta.`;
 // ---------- botões: ação ou ação:valor | explicação | exemplo ----------
 const BOTOES=String.raw`ir|Abre esta parte do sistema.
 fecha|Fecha esta janela. Nada é gravado.
@@ -1137,7 +1315,79 @@ eqle|Tenta buscar a equipe de novo.
 axpede|Pede a um admin alguma coisa que o seu acesso não tem.
 axpessoa|Pede a um admin o acesso de uma pessoa nova.
 ax2f|Liga o código do celular na sua entrada. Assim, só a senha não basta.
-vbusca|Procura esta venda, mesmo que seja de um colega. A consulta fica anotada.`;
+vbusca|Procura esta venda, mesmo que seja de um colega. A consulta fica anotada.
+fin|Abre esta parte do Financeiro.
+finle|Tenta buscar os dados de novo.
+finpz|Muda até quando a previsão vai.
+finfx|Mostra só os clientes desta faixa de atraso. Toque de novo para ver todos.
+finmais|Mostra mais linhas da lista.
+finmaisf|Mostra mais clientes da lista.
+finsol|Desmarca as contas escolhidas.
+finbc|Mostra o extrato desta conta.
+finextm|Mostra os lançamentos mais antigos.
+finvc|Mostra só as contas que já venceram.
+finver|Abre a conta, com arquivos, histórico e o Pix do fornecedor.
+finnova|Anota uma conta que a loja vai pagar.
+finpg|Anota que esta conta foi paga.
+finpgv|Paga de uma vez todas as contas marcadas.
+finpe|O valor passa do que você paga sozinho. O pedido vai para um admin.
+finest|Desfaz este pagamento. A conta volta a ficar aberta.
+finap|Diz sim ao pagamento. Quem pediu já pode pagar.
+finre|Diz não ao pagamento. Quem pediu lê o motivo.
+finde|Desiste do pedido. Nada é pago.
+finfs|O Pix está certo e passa a valer para este fornecedor.|Ligue para o fornecedor antes, no telefone de sempre.
+finfn|O Pix não vale. Continua o que já estava.
+fincob|Abre a dívida do cliente, com uma mensagem pronta para mandar.
+finck|Diz quais dívidas antigas ainda valem.
+finavu|Lança uma dívida que não veio de uma venda.
+finrea|A dívida volta para a conta do cliente.
+finbco|Cadastra ou muda um banco ou um cofre.
+finmov|Anota dinheiro que entrou, saiu ou mudou de lugar.
+finconf|Compara o saldo do sistema com o do aplicativo do banco.
+finesb|Desfaz este lançamento. Ele continua no extrato, riscado.
+rh|Abre esta parte do RH.
+rhle|Tenta buscar os dados de novo.
+rhmle|Tenta buscar os dados de novo.
+rhex|Escolhe entre quem está na loja e quem já saiu.
+rhsem|Muda a semana que aparece na tela.
+rhmes|Muda o mês que aparece na tela.
+rhdia|Muda o turno desta pessoa neste dia.
+rhgra|Grava as mudanças da escala.
+rhdes|Joga fora as mudanças que ainda não foram gravadas.
+rhpub|Mostra esta semana para a equipe. Cada pessoa vê só os próprios dias.
+rhtur|Mostra os horários da loja e o limite de horas da semana.
+rhcos|Muda o horário que se repete toda semana.
+rhnovo|Cria a ficha de uma pessoa da equipe.
+rhedi|Muda os dados desta ficha.
+rhaus|Anota uma falta, um atestado ou uma licença.
+rhsai|Registra a saída desta pessoa da loja.
+rhsaic|Desfaz a saída. A pessoa volta para a equipe.
+rhlig|Escolhe qual usuário do sistema é desta pessoa.
+rhexp|A experiência acabou e a pessoa vai ficar.
+rhexa|Anota que o exame foi feito e marca o próximo.
+rhtar|Marca este passo como feito.
+rhace|Pede a um admin o acesso desta pessoa.
+rhsal|Mostra o salário. Fica anotado que você olhou.
+rhsam|Registra o salário ou um aumento.
+rhmsa|Mostra o seu salário, só para você.
+rhfer|Marca as férias de uma pessoa.
+rhfav|Anota que a pessoa já recebeu o aviso de férias.
+rhfex|Tira a data destas férias.
+rhfan|Use para férias de antes do Axis Manager.
+rhane|Guarda uma foto ou um PDF nesta ficha.
+rhdoc|Abre o documento. Fica anotado que você olhou.
+rhdox|Tira o documento da ficha.
+rhaux|Tira esta ausência da ficha. Fica guardado o motivo.
+rhatv|Abre o atestado. Fica anotado que você olhou.
+rhate|Abre o atestado para você dizer se está certo.
+rhlan|Põe na folha uma hora extra, um adiantamento, um desconto ou um bônus.
+rhlis|Mostra o que foi lançado para esta pessoa no mês.
+rhvsa|Mostra ou esconde os salários. Fica anotado que você olhou.
+rhenv|Fecha a conferência e baixa o arquivo para o contador.
+rharq|Baixa de novo o arquivo do contador.
+rhtot|Informa o total que o contador calculou. Vira uma conta a pagar.
+rhrea|Volta a permitir mudanças na folha.
+meu|Mostra os seus dias de trabalho e as suas férias.`;
 // ---------- passo a passo ----------
 // # código | assunto | título | resumo | comparação | ação que abre a tela | valor | 1 = só na Gestão
 // > passo | onde fica na tela (* na frente: abrir a tela já faz este passo)      ! dúvida | resposta
@@ -1360,16 +1610,20 @@ const GUIAS=String.raw`# vender|venda|Vender para um cliente|Do primeiro produto
 ! Um produto não aparece|Só entram os que têm Reposição (mínimo) no cadastro. E quem está com saldo negativo precisa ser contado antes.
 # novaconta|pagar|Anotar uma conta da loja|Luz, água, aluguel, salário.|Anote no dia em que ela chega. O sistema lembra você antes de vencer.|novac||1
 > *No menu, toque em Duplicatas a pagar.|[data-a=ir][data-v=pagar]
-> *Toque em Lançar conta.|#main [data-a=novac]
+> *Toque em Lançar conta.|#main [data-a=novac],#main [data-a=finnova]
 > Escreva o nome da conta, o valor e o dia de pagar.
-> É igual todo mês? Em Repetir todo mês, escolha quantas vezes.
-> Toque em Lançar.
+> É igual todo mês? Em Quantas vezes, escolha Todo mês. O sistema lança sozinho até você parar.
+> Tem o boleto? Guarde uma foto junto da conta.
+> Toque em Lançar conta.
+! O aluguel mudou de valor|Toque no nome da conta e em Mudar. Marque para valer também nos próximos meses.
 # pagar|pagar|Marcar que uma conta foi paga|O sistema anota. O pagamento em si você faz no banco.||ir|pagar|1
 > *No menu, toque em Duplicatas a pagar.|[data-a=ir][data-v=pagar]
-> Ache a conta e toque em Pagar, na mesma linha.|#main [data-a=pag1]
-> Teve juros ou desconto? Escreva o valor.
-> Escolha de onde o dinheiro saiu: banco ou caixa.
-> Toque em Registrar pagamento.
+> Ache a conta e toque em Pagar, na mesma linha.|#main [data-a=pag1],#main [data-a=finpg]
+> Escolha de onde o dinheiro saiu: banco, cofre ou caixa.
+> Teve juros ou desconto? Mude o valor pago.
+> Toque em Confirmar pagamento.
+! Só tenho uma parte do dinheiro|Marque Pagar só uma parte e diga quando paga o resto.
+! Aparece Pedir aprovação no lugar de Pagar|O valor passa do que você paga sozinho. Toque ali e um admin responde.
 ! Quero pagar várias juntas|Marque cada uma na lista e toque em Pagar escolhidas.
 ! Marquei a conta errada|Abra a aba Pagas, ache a conta e toque em Estornar.
 # notafiscal|pagar|Nota fiscal|Por enquanto, a nota não sai pelo Axis Manager.|É como uma linha de telefone nova: precisa ser ligada pela empresa antes de usar.|ir|fiscal|1
@@ -1566,7 +1820,137 @@ const GUIAS=String.raw`# vender|venda|Vender para um cliente|Do primeiro produto
 > Tenha o arquivo da logo no computador. Serve PNG, SVG ou PDF.
 > Em Aparência, toque em Logo da loja.
 > Toque em Colocar a logo da loja e escolha o arquivo.|[data-a=lgarq]
-> Olhe como ficou no claro e no escuro. Gostou? Toque em Usar esta logo.|[data-a=lgusa]`;
+> Olhe como ficou no claro e no escuro. Gostou? Toque em Usar esta logo.|[data-a=lgusa]
+# previsao|financeiro|Ver se vai faltar dinheiro|A previsão dos próximos 7, 30 ou 90 dias.|É como saber que vai chover antes de sair de casa.|fin|resumo|1
+> *No menu, abra Visão do dinheiro.|[data-a=fin][data-v=resumo]
+> Leia a frase do alto. Ela já diz se vai faltar e em que dia.
+> No gráfico, a linha mostra quanto dinheiro vai sobrar em cada dia.
+> Vai faltar? Marque uma conta em "E se adiar uma conta?" e veja como fica. Nada muda de verdade.
+> Toque em 7, 30 ou 90 dias para ver mais perto ou mais longe.|#main [data-a=finpz]
+! O número não bate com o banco|Abra Contas bancárias e toque em Conferir saldo.
+! As vendas de amanhã entram na conta?|Entram depois de algumas semanas de uso, pela média de cada dia da semana.
+# contasbanco|financeiro|Cadastrar os bancos da loja|Para o sistema saber quanto dinheiro existe.|É como anotar quanto tem em cada bolso.|fin|bancos|1
+> *No menu, abra Contas bancárias.|[data-a=fin][data-v=bancos]
+> Toque em Cadastrar conta.|#main [data-a=finbco]
+> Escreva o nome do banco e os últimos números da conta.
+> Escreva o saldo que aparece agora no aplicativo do banco.
+> É a conta que recebe o Pix das vendas? Marque a caixinha. O saldo passa a subir sozinho.
+> Toque em Guardar.
+! Preciso pôr a senha do banco?|Não. O Axis nunca pede senha de banco e não mexe no dinheiro.
+# conferirsaldo|financeiro|Conferir o saldo com o banco|Uma vez por semana já ajuda muito.|É contar o dinheiro da gaveta, só que do banco.|fin|bancos|1
+> *No menu, abra Contas bancárias.|[data-a=fin][data-v=bancos]
+> Toque no banco e em Conferir saldo.|#main [data-a=finconf]
+> Abra o aplicativo do banco e escreva o saldo que está lá.
+> Bateu? Pronto. Não bateu? O sistema mostra a diferença.
+! O que costuma dar diferença?|Tarifa do banco, um Pix que ninguém anotou ou uma conta paga e não marcada.
+# movimentobanco|financeiro|Anotar tarifa, transferência ou depósito|Dinheiro que mudou de lugar.|Tirou R$ 500,00 do caixa e pôs no banco.|fin|bancos|1
+> *No menu, abra Contas bancárias.|[data-a=fin][data-v=bancos]
+> Toque em Lançar movimento.|#main [data-a=finmov]
+> Escolha o que aconteceu e de onde o dinheiro saiu ou entrou.
+> Escreva o valor e toque em Lançar.
+! Lancei errado|No extrato, toque em Estornar. O lançamento fica riscado, com o motivo.
+# cobrar|financeiro|Cobrar quem está atrasado|A lista já vem na ordem certa.|É ligar primeiro para quem deve mais e há mais tempo.|fin|cobranca|1
+> *No menu, abra Cobrança.|[data-a=fin][data-v=cobranca]
+> Toque em Cobrar no primeiro da lista.|#main [data-a=fincob]
+> Leia a mensagem pronta. Mude se quiser e toque em Copiar mensagem, ou em Abrir no WhatsApp.
+> Depois de falar com o cliente, toque em Registrar o contato e diga o que ele respondeu.
+> Ele prometeu um dia? Escreva a data. O cliente some da lista e volta se não pagar.
+! Ele diz que já pagou|Confira no extrato do banco. Se pagou, toque em Recebi no banco.
+! A mensagem vai sozinha?|Não. Só vai quando você envia.
+# recebernobanco|financeiro|O cliente pagou direto no banco|Pix ou boleto que não passou pelo caixa.|O cliente mandou o comprovante pelo WhatsApp.|fin|cobranca|1
+> *No menu, abra Cobrança.|[data-a=fin][data-v=cobranca]
+> Toque no nome do cliente e em Recebi no banco.
+> Confira no banco se o dinheiro caiu. Comprovante sozinho não vale.
+> Escolha o banco, escreva quanto entrou e confirme.
+! Ele pagou só uma parte|Escreva o valor que entrou. O resto continua na conta dele.
+# dividasantigas|financeiro|Conferir as dívidas do sistema antigo|Antes de cobrar, veja se ainda valem.|É olhar a caderneta velha e riscar o que já foi pago.|fin|cobranca|1
+> *No menu, abra Cobrança.|[data-a=fin][data-v=cobranca]
+> Ache Dívidas antigas a conferir e toque em Conferir.|#main [data-a=finck]
+> Marque as que ainda valem e confirme. Elas entram na cobrança.
+> Já foram pagas? Marque, escolha "As marcadas já foram pagas" e escreva o motivo.
+# pediraprovacao|financeiro|Pagar uma conta acima do meu limite|Um admin precisa dizer sim.|É mostrar o boleto para o dono antes de pagar.|ir|pagar|1|contas
+> *No menu, toque em Duplicatas a pagar.|[data-a=ir][data-v=pagar]
+> Na conta, toque em Pedir aprovação.|#main [data-a=finpe]
+> Escreva um recado, se quiser, e envie.
+> Quando o admin aprovar, o botão Pagar aparece na mesma linha.
+! Quanto eu posso pagar sozinho?|O valor está na sua ficha. Só um admin muda.
+# aprovarpagamento|financeiro|Aprovar um pagamento|Alguém pediu para pagar uma conta alta.|É assinar o cheque que o Financeiro preencheu.|fin|resumo|1|admin&contas2
+> *Quando alguém pede, o sino mostra um aviso. Abra Visão do dinheiro.|[data-a=fin][data-v=resumo]
+> Em pendências para resolver, toque no nome da conta para ver o boleto e o histórico.
+> Toque em Aprovar, ou em Recusar e diga o motivo.
+! Aprovei. Já foi pago?|Ainda não. Quem pediu paga e marca a conta.
+# pixfornecedor|financeiro|Trocar o Pix de um fornecedor|Uma pessoa muda e outra confere.|Um golpe comum é o email falso dizendo "mudamos de conta".|ir|pagar|1|contas
+> *No menu, toque em Duplicatas a pagar.|[data-a=ir][data-v=pagar]
+> Toque no nome da conta e em Para onde pagar.
+> Escreva a chave Pix e o nome que aparece no banco.
+> Um admin liga para o fornecedor, no telefone de sempre, e toca em Está certo.
+! Enquanto isso, qual Pix vale?|O de antes. O novo aparece com a palavra conferir.
+# minhaescala|rh|Ver a minha escala e as minhas férias|Os dias em que você trabalha.|É a folha da escala, só com o seu nome.|meu||
+> *Toque na sua letra, no alto da tela, e em Minha escala e férias.|#quem
+> A primeira frase já diz o seu horário de hoje.
+> Embaixo, veja as próximas semanas e até quando tirar as férias.
+! Não aparece nada|O RH ainda não publicou a semana, ou não ligou o seu usuário à sua ficha.
+! Outras pessoas veem o meu salário?|Só quem cuida da folha. E o sistema anota quem olhou.
+# escala|rh|Montar a escala da semana|A semana já vem pronta. Você muda só o que foge.|É a folha do mural, sem precisar escrever tudo de novo.|rh|escala|1
+> *No menu, abra Escala.|[data-a=rh][data-v=escala]
+> Toque no dia de uma pessoa e escolha o turno ou a folga.|#main [data-a=rhdia]
+> Toque em Guardar escala, no pé da tela.
+> Está certa? Toque em Publicar semana. Cada pessoa vê os próprios dias.|#main [data-a=rhpub]
+! Apareceu um aviso de horas|A pessoa passou do limite da semana. Mude um turno, ou publique assim mesmo com o seu nome.
+! O horário dela mudou para sempre|Abra a ficha da pessoa e mude a Semana de costume.
+! Preciso de um horário novo|Toque em Turnos e regras e em Criar turno.
+# ausencia|rh|Registrar falta, atestado ou licença|A escala e a folha se ajustam sozinhas.|A pessoa ligou avisando que está doente.|rh|hoje|1
+> *No menu, abra Hoje na loja.|[data-a=rh][data-v=hoje]
+> Toque em Registrar ausência.|#main [data-a=rhaus]
+> Escolha a pessoa, o tipo e os dias.
+> É atestado? Tire uma foto do papel e guarde junto.
+> Toque em Registrar.
+! Escrevo a doença?|Não. Isso é particular da pessoa. A foto já fica protegida.
+! Registrei errado|Abra a ficha da pessoa e, em Ausências, toque em Tirar.
+# fichafunc|rh|Criar a ficha de um funcionário|Cada pessoa da equipe tem uma.|É a pasta do funcionário, no computador.|rh|pessoas|1
+> *No menu, abra Funcionários.|[data-a=rh][data-v=pessoas]
+> Toque em Adicionar funcionário.|#main [data-a=rhnovo]
+> Já trabalha na loja? Deixe a primeira opção marcada.
+> Escolha o usuário dela no Axis, se já tiver. Assim ela vê a própria escala.
+> Escreva nome, cargo e o dia da admissão, e toque em Criar ficha.
+> Na ficha, defina a Semana de costume e guarde os documentos.
+! Férias antigas aparecem como atrasadas|Na ficha, toque em Já foram tiradas.
+# admissao|rh|Contratar uma pessoa|O sistema lembra cada passo e o prazo.|É a lista de tarefas presa na porta da geladeira.|rh|pessoas|1
+> *No menu, abra Funcionários.|[data-a=rh][data-v=pessoas]
+> Toque em Adicionar funcionário e escolha Está entrando agora.|#main [data-a=rhnovo]
+> Escreva os dados e o dia em que a pessoa começa.
+> A ficha mostra os passos: documentos, exame, contador, contrato. Marque cada um quando terminar.
+> Vai usar o sistema? Toque em Pedir acesso. Um admin cria o convite.
+! Quem pode convidar alguém para o RH?|Só o admin master, ou um admin que também vê salários.
+# feriasrh|rh|Marcar férias|Veja quem precisa tirar logo.|Depois do limite, a loja paga os dias em dobro.|rh|ferias|1
+> *No menu, abra Férias.|[data-a=rh][data-v=ferias]
+> A lista começa por quem tem o prazo mais perto. Toque em Marcar.|#main [data-a=rhfer]
+> Escolha o primeiro dia e quantos dias.
+> Apareceu um aviso? Leia e ajuste. Se for isso mesmo, toque de novo.
+> Entregue o aviso para a pessoa assinar e toque em Entreguei o aviso.
+! Posso dividir?|Sim, em até três partes. Uma delas precisa ter 14 dias ou mais.
+! Quem calcula o pagamento?|O contador.
+# folhames|rh|Fechar a folha do mês|Você confere, o contador calcula.|É separar os papéis antes de levar ao contador.|rh|folha|1
+> *No menu, abra Folha do mês.|[data-a=rh][data-v=folha]
+> Teve hora extra, adiantamento, desconto ou bônus? Toque em Lançar na folha.|#main [data-a=rhlan]
+> Olhe a lista por pessoa e marque os cinco itens.
+> Toque em Enviar ao contador. O arquivo é baixado, e você manda para ele.|#main [data-a=rhenv]
+> Quando o contador devolver, toque em Informar o total. Vira uma conta a pagar.
+! De onde vem a comissão?|Das vendas que a pessoa fez no mês, menos as devoluções.
+! Esqueci uma coisa e já enviei|Toque em Reabrir, corrija e envie de novo.
+! O Financeiro vê o salário de cada um?|Não. Ele recebe uma conta só, com o total.
+# salariorh|rh|Registrar ou ver um salário|Tudo o que é olhado fica anotado.|É uma gaveta com chave e caderno de visitas.|rh|pessoas|1|salario2
+> *No menu, abra Funcionários e toque no nome da pessoa.|[data-a=rh][data-v=pessoas]
+> Toque em Mostrar salário. Fica guardado que você olhou.
+> Mudou? Toque em Registrar mudança, escreva o valor, a data e o motivo.
+! Posso mudar o meu?|Não. Outra pessoa do RH ou um admin registra o seu.
+# desligar|rh|Uma pessoa saiu da loja|Registrar a saída e seguir os prazos.|É devolver a chave e fechar a pasta.|rh|pessoas|1
+> *No menu, abra Funcionários e toque no nome da pessoa.|[data-a=rh][data-v=pessoas]
+> Toque em Desligar.
+> Escolha o último dia e o tipo de saída, e escreva o nome para confirmar.
+> Siga a lista de prazos na ficha: exame, contas, documentos.
+! E o acesso dela ao sistema?|Acaba sozinho no fim do último dia. Se a pessoa é admin, peça ao admin master.
+! Mudou de ideia|Na ficha, toque em Desfazer a saída.`;
 
 const {A,I,AX,AJ,MD,RL,DICA,ic,esc,$,abrir,fechar,fpop,avisa,tudo,chefe,trilha}=x;
 const S=new Proxy({},{get:(_,k)=>x.S()[k],set:(_,k,v)=>{x.S()[k]=v;return true}}), D=()=>x.D();
@@ -1578,18 +1962,18 @@ const TM=mapa(TERMOS), PT=mapa(PARTES), BT=mapa(BOTOES,k=>k), MO=mapa(MODS,k=>k)
 const TE=new Map(lin(TELAS).map(([k,t,a,e,g,ant])=>[k,{t,x:a,e,g,ant}]));
 const DC=new Map(Object.entries(DICA).map(([k,v])=>[nz(k),{x:v}]));
 
-const ASS=[['venda','Vender','venda'],['receber','Receber','livro'],['caixa','Caixa','dinheiro'],['clientes','Clientes','pessoa'],['produtos','Produtos','caixa'],['estoque','Estoque','lista'],['compras','Compras','baixar'],['pagar','Contas da loja','data'],['relatorios','Relatórios','barras'],['equipe','Equipe e regras','cadeado'],['aparelho','Este aparelho','tela'],['problemas','Deu problema?','lampada']];
+const ASS=[['venda','Vender','venda'],['receber','Receber','livro'],['caixa','Caixa','dinheiro'],['clientes','Clientes','pessoa'],['produtos','Produtos','caixa'],['estoque','Estoque','lista'],['compras','Compras','baixar'],['pagar','Contas da loja','data'],['financeiro','Financeiro','painel'],['rh','RH','clientes'],['relatorios','Relatórios','barras'],['equipe','Equipe e regras','cadeado'],['aparelho','Este aparelho','tela'],['problemas','Deu problema?','lampada']];
 const GU=new Map();{let g;for(const l of GUIAS.trim().split('\n')){const p=l.slice(1).trim().split('|');if(l[0]=='#'){const[k,as,t,s,m,a,v,ges,pm]=p;GU.set(k,g={k,as,t,s,m,a,v:v||'',ges:ges=='1',pm,p:[],d:[]})}else if(l[0]=='>')g.p.push({x:p[0].replace(/^\*/,''),s:p[1]||'',ok:p[0][0]=='*'});else if(l[0]=='!')g.d.push({q:p[0],r:p[1]})}}
 // palavras que as pessoas usam e que não estão nos títulos
-const FALAS={vender:'venda balcao atender passar produto fazer',fiado:'prazo caderneta pendurar pendura crediario conta depois',espera:'orcamento reserva guardar carrinho preco cotacao depois segurar',desconto:'abatimento abaixar barato menos',corrigir:'errado errei erro mudar alterar trocar reabrir editar consertar',cancelar:'desistiu apagar excluir anular estornar desfazer',devolver:'devolver devolveu devolucao troca trocar voltar defeito quebrado trouxe',verpreco:'quanto custa valor tem saldo consulta',receber:'pagou pagamento divida deve devendo fiado baixa quitar cobrar',parcelar:'dividir vezes acordo renegociar parcela reparcelar',abrircaixa:'troco comecar dia turno troco iniciar',gaveta:'dinheiro troco sangria retirada retirar cofre troco despesa suprimento tirar',fecharcaixa:'caixa nao bateu fechamento bateu falta sobra diferenca conferir turno fim',encerrardia:'fechar loja fim do dia encerrar reabrir ontem',entregadepois:'entrega futura entregar levar outro dia caminhao separar guardar expedir montar buscar',comissao:'vendedor ganha percentual porcentagem quanto ganhou premio',novocliente:'cadastro cadastrar pessoa freguesa fregues',limite:'credito bloquear liberar quanto pode',novoproduto:'cadastro cadastrar mercadoria item',unidade:'saco metro peca milheiro medida sigla quilo caixa',mudarpreco:'trocar preco mudo mudar preco aumentar abaixar valor reajuste margem',etiqueta:'prateleira imprimir adesivo codigo barras',verestoque:'produto saldo quantidade tem acabando acabou falta faltando sem zerado negativo',movimentos:'historico extrato sumiu saldo errado',contar:'inventario contagem acertar acerto saldo errado conferir',perda:'saco quebrado quebrou estragou molhou venceu sumiu uso consumo doacao',chegou:'nota fornecedor xml entrada compra caminhao descarga recebi mercadoria',oquecomprar:'reposicao pedido lista falta acabando',novaconta:'boleto luz agua aluguel salario despesa lancar',pagar:'paguei quitar fornecedor boleto baixa',notafiscal:'nf nfe nfce cupom danfe emitir contador',relatorio:'planilha excel imprimir lista numeros lucro filtro',inicio:'painel numeros lucro margem dono',liberar:'aprovar autorizar permissao gerente pedido aviso esperando resposta',liberarcliente:'fiado devendo divida antiga atrasado confiar periodo dias credito prazo',limitestodos:'credito fiado media calcular lote todos clientes regra',novousuario:'funcao cargo gerente promover desconto saiu funcionario acesso login senha bloquear demitido equipe pessoa convite convidar admin atendente financeiro rh',acessos:'permissao permissoes bloquear venda esconder valores totais margem lucro impedir liberar perfil acesso funcionario',sairequipe:'demitido demitir saiu ferias bloquear excluir remover funcionario',limiteaxia:'axia tokens cota limite dia semana gasto assistente',vercomo:'testar conferir ver tela outra pessoa',pediracesso:'nao aparece sumiu botao permissao liberar pedir',duasetapas:'seguranca celular codigo aplicativo autenticador senha',emergencia:'master perdeu acesso codigo dono',trocar:'sair usuario outra pessoa login',config:'configuracao juros multa comissao regra ajuste',aparencia:'cor cores escuro claro noite letra fonte tamanho maior aumentar tema icone visual enxergar pequena personalizar',celular:'aplicativo app instalar telefone android iphone',acharfuncao:'onde procurar buscar menu',usarajuda:'informacao explicacao duvida suporte',seminternet:'caiu conexao rede wifi lento gravou',engano:'errado errei desfazer apagar querer',apagado:'nao funciona cinza travado clicar',senha:'trocar mudar entrar esqueci login acesso'};
+const FALAS={previsao:'fluxo caixa futuro falta sobra saldo dinheiro proximos dias',contasbanco:'banco conta corrente cofre saldo cadastrar',conferirsaldo:'conciliar banco nao bate diferenca extrato',movimentobanco:'tarifa transferencia deposito retirada saque pix sangria',cobrar:'inadimplente atrasado devendo whatsapp mensagem cobranca ligar',recebernobanco:'pix boleto caiu comprovante transferencia cliente pagou',dividasantigas:'pitagoras antigo caderneta velha conferir baixar',pediraprovacao:'limite pagar nao deixa aprovar valor alto',aprovarpagamento:'autorizar pagamento pedido boleto sim',pixfornecedor:'chave conta banco fornecedor golpe trocar',minhaescala:'horario turno folga trabalho ferias meu salario quando trabalho',escala:'turno horario folga semana trabalho domingo',ausencia:'falta faltou atestado doente medico licenca maternidade',fichafunc:'funcionario cadastro documentos pasta empregado',admissao:'contratar contratacao novo funcionario exame contrato',feriasrh:'descanso vencida dobro vender dias',folhames:'pagamento salario contador hora extra adiantamento vale holerite',salariorh:'aumento reajuste ganha quanto',desligar:'demitir demissao rescisao saiu mandar embora pediu conta',vender:'venda balcao atender passar produto fazer',fiado:'prazo caderneta pendurar pendura crediario conta depois',espera:'orcamento reserva guardar carrinho preco cotacao depois segurar',desconto:'abatimento abaixar barato menos',corrigir:'errado errei erro mudar alterar trocar reabrir editar consertar',cancelar:'desistiu apagar excluir anular estornar desfazer',devolver:'devolver devolveu devolucao troca trocar voltar defeito quebrado trouxe',verpreco:'quanto custa valor tem saldo consulta',receber:'pagou pagamento divida deve devendo fiado baixa quitar cobrar',parcelar:'dividir vezes acordo renegociar parcela reparcelar',abrircaixa:'troco comecar dia turno troco iniciar',gaveta:'dinheiro troco sangria retirada retirar cofre troco despesa suprimento tirar',fecharcaixa:'caixa nao bateu fechamento bateu falta sobra diferenca conferir turno fim',encerrardia:'fechar loja fim do dia encerrar reabrir ontem',entregadepois:'entrega futura entregar levar outro dia caminhao separar guardar expedir montar buscar',comissao:'vendedor ganha percentual porcentagem quanto ganhou premio',novocliente:'cadastro cadastrar pessoa freguesa fregues',limite:'credito bloquear liberar quanto pode',novoproduto:'cadastro cadastrar mercadoria item',unidade:'saco metro peca milheiro medida sigla quilo caixa',mudarpreco:'trocar preco mudo mudar preco aumentar abaixar valor reajuste margem',etiqueta:'prateleira imprimir adesivo codigo barras',verestoque:'produto saldo quantidade tem acabando acabou falta faltando sem zerado negativo',movimentos:'historico extrato sumiu saldo errado',contar:'inventario contagem acertar acerto saldo errado conferir',perda:'saco quebrado quebrou estragou molhou venceu sumiu uso consumo doacao',chegou:'nota fornecedor xml entrada compra caminhao descarga recebi mercadoria',oquecomprar:'reposicao pedido lista falta acabando',novaconta:'boleto luz agua aluguel salario despesa lancar',pagar:'paguei quitar fornecedor boleto baixa',notafiscal:'nf nfe nfce cupom danfe emitir contador',relatorio:'planilha excel imprimir lista numeros lucro filtro',inicio:'painel numeros lucro margem dono',liberar:'aprovar autorizar permissao gerente pedido aviso esperando resposta',liberarcliente:'fiado devendo divida antiga atrasado confiar periodo dias credito prazo',limitestodos:'credito fiado media calcular lote todos clientes regra',novousuario:'funcao cargo gerente promover desconto saiu funcionario acesso login senha bloquear demitido equipe pessoa convite convidar admin atendente financeiro rh',acessos:'permissao permissoes bloquear venda esconder valores totais margem lucro impedir liberar perfil acesso funcionario',sairequipe:'demitido demitir saiu ferias bloquear excluir remover funcionario',limiteaxia:'axia tokens cota limite dia semana gasto assistente',vercomo:'testar conferir ver tela outra pessoa',pediracesso:'nao aparece sumiu botao permissao liberar pedir',duasetapas:'seguranca celular codigo aplicativo autenticador senha',emergencia:'master perdeu acesso codigo dono',trocar:'sair usuario outra pessoa login',config:'configuracao juros multa comissao regra ajuste',aparencia:'cor cores escuro claro noite letra fonte tamanho maior aumentar tema icone visual enxergar pequena personalizar',celular:'aplicativo app instalar telefone android iphone',acharfuncao:'onde procurar buscar menu',usarajuda:'informacao explicacao duvida suporte',seminternet:'caiu conexao rede wifi lento gravou',engano:'errado errei desfazer apagar querer',apagado:'nao funciona cinza travado clicar',senha:'trocar mudar entrar esqueci login acesso'};
 
 // ---------- do que trata cada coisa e qual passo a passo combina ----------
 const GT=new Map(Object.entries({liberarcliente:'pode comprar a prazo ate r$,por quantos dias',limitestodos:'quantas vezes a media do mes,maior limite automatico r$,dias de atraso aceitos',limite:'limite credito,limite de credito,limite,limite de atraso dias,dias de atraso permitidos,limite restante',mudarpreco:'trocar preco preco de venda,preco atual,preco novo,margem atual,margem fixa %,sugestao',unidade:'unidade comercial,unidade tributavel,unidade,und,un,medida',oquecomprar:'reposicao minimo,reposicao,minimo,abaixo do minimo,comprar,dura,venda por semana',fiado:'crediario,condicao,condicao padrao,a prazo,primeiro vencimento',desconto:'desconto geral %,desconto geral,desc %,desconto,desconto maximo %',contar:'saldo negativo,contado,o que contar,produtos tem saldo negativo',abrircaixa:'troco inicial,troco inicial na gaveta r$',fecharcaixa:'esperado,diferenca,nao entra na contagem',entregadepois:'entregar depois,entrega futura,ent futura/ord entrega',comissao:'comissao,comissao a vista %,comissao a prazo %,comissao vem de',novousuario:'perfil,senha inicial 8 caracteres ou mais',movimentos:'saldo depois,tipo de movimento',devolver:'devolvido,voltou'}).flatMap(([g,l])=>l.split(',').map(t=>[t,g])));
-const GB=Object.fromEntries(Object.entries({vender:'venda,fim,concluir,cli,tira,linha,pg,addp,sq',espera:'esp,imp',fiado:'cred',parcelar:'rep',receber:'receber,tudo,conta,ab,est',gaveta:'avu,favu',fecharcaixa:'fecx,notas',encerrardia:'dia,diap',entregadepois:'efpv,fefpv,mproc',abrircaixa:'abcx',novaconta:'novac,fnovac',pagar:'pag1,pagv,pg1,estp,pv',chegou:'axxml,axnota,lancar,dnt,vn,sgp,mant,ligar,estn,simu',perda:'acer,facer,acerk',contar:'esq:c,cgc,cgv,cgf,contn,contn2',movimentos:'esq:m,emv,estm',etiqueta:'esq:e,eqt,eql,eqm,ketq',corrigir:'corr,vver,vhj,clonv',cancelar:'cvd',devolver:'dev,dvn,dve,fdev,dvtd,festd',liberar:'lib,neglib,pedir',liberarcliente:'crlib,crenc',limitestodos:'axlimites',senha:'axsenha',novousuario:'axusuarios,axacesso,axequipe',trocar:'sai',aparencia:'tema,dens,mov,apa,av,avp,avpr,avfab,avdes,avex,avcop,avcol,avarq,avab',celular:'instalar',acharfuncao:'pal,mapa,menu,modo',usarajuda:'oque,aut',relatorio:'rcsv,rfil,rlimpa,rfav,rord,rg,impr',verpreco:'prod',engano:'canc,desf',novocliente:'novacli'}).flatMap(([g,l])=>l.split(',').map(a=>[a,g])));
+const GB=Object.fromEntries(Object.entries({previsao:'fin:resumo,finpz',contasbanco:'fin:bancos,finbco,finbc,finextm',conferirsaldo:'finconf',movimentobanco:'finmov,finesb',cobrar:'fin:cobranca,fincob,finfx',dividasantigas:'finck,finrea',pediraprovacao:'finpe,finde',aprovarpagamento:'finap,finre',pixfornecedor:'finfs,finfn',minhaescala:'meu,rhmsa',escala:'rh:escala,rhdia,rhgra,rhdes,rhpub,rhtur,rhcos,rhsem',ausencia:'rh:hoje,rhaus,rhaux,rhatv,rhate',fichafunc:'rh:pessoas,rhnovo,rhedi,rhlig,rhane,rhdoc,rhdox',admissao:'rhtar,rhace,rhexp,rhexa',feriasrh:'rh:ferias,rhfer,rhfav,rhfex,rhfan',folhames:'rh:folha,rhlan,rhlis,rhenv,rharq,rhtot,rhrea,rhvsa,rhmes',salariorh:'rhsal,rhsam',desligar:'rhsai,rhsaic',vender:'venda,fim,concluir,cli,tira,linha,pg,addp,sq',espera:'esp,imp',fiado:'cred',parcelar:'rep',receber:'receber,tudo,conta,ab,est',gaveta:'avu,favu',fecharcaixa:'fecx,notas',encerrardia:'dia,diap',entregadepois:'efpv,fefpv,mproc',abrircaixa:'abcx',novaconta:'novac,fnovac,finnova',pagar:'pag1,pagv,pg1,estp,pv,finpg,finpgv,finest,finver',chegou:'axxml,axnota,lancar,dnt,vn,sgp,mant,ligar,estn,simu',perda:'acer,facer,acerk',contar:'esq:c,cgc,cgv,cgf,contn,contn2',movimentos:'esq:m,emv,estm',etiqueta:'esq:e,eqt,eql,eqm,ketq',corrigir:'corr,vver,vhj,clonv',cancelar:'cvd',devolver:'dev,dvn,dve,fdev,dvtd,festd',liberar:'lib,neglib,pedir',liberarcliente:'crlib,crenc',limitestodos:'axlimites',senha:'axsenha',novousuario:'axusuarios,axacesso,axequipe',trocar:'sai',aparencia:'tema,dens,mov,apa,av,avp,avpr,avfab,avdes,avex,avcop,avcol,avarq,avab',celular:'instalar',acharfuncao:'pal,mapa,menu,modo',usarajuda:'oque,aut',relatorio:'rcsv,rfil,rlimpa,rfav,rord,rg,impr',verpreco:'prod',engano:'canc,desf',novocliente:'novacli'}).flatMap(([g,l])=>l.split(',').map(a=>[a,g])));
 const GD={fim:'vender',cli:'vender',imp:'espera',cred:'fiado',prod:'verpreco',avu:'gaveta',notas:'fecharcaixa',corr:'corrigir',vhj:'corrigir',verv:'corrigir',cvd:'cancelar',dev:'devolver',dvv:'devolver',dve:'devolver',rep:'parcelar',acer:'perda',novac:'novaconta',pag:'pagar',pg1:'pagar',est:'receber',estp:'pagar',estn:'chegou',inst:'celular'};
 // a chave da tela aberta: um cadastro, um relatório ou uma tela comum
 const aqui=()=>S.tela=='mod'?'m:'+S.mo.k:S.tela=='rel'&&S.rq.k?'r:'+S.rq.k:'t:'+telaK();
-const telaK=()=>S.tela=='cad'?'cad.'+S.kd.k:S.tela=='estoque'?'estoque.'+(S.ea||'p'):S.tela;
+const telaK=()=>S.tela=='cad'?'cad.'+S.kd.k:S.tela=='estoque'?'estoque.'+(S.ea||'p'):S.tela=='fin'?'fin.'+(AX.finAba?.()||'resumo'):S.tela=='rh'?((S.qa||'').startsWith('p:')?'rh.ficha':'rh.'+(AX.rhAba?.()||'hoje')):S.tela;
 const guiaTela=()=>{const d=D();if(d&&GD[d.t])return GD[d.t];if(S.tela=='mod')return 'm:'+S.mo.k;if(S.tela=='rel'&&S.rq.k)return 'r:'+S.rq.k;return (TE.get(telaK())||TE.get(S.tela)||{}).g||'usarajuda'};
 
 /* ---------- acha a explicação ----------
@@ -1618,10 +2002,10 @@ const texto=e=>{const c=e.cloneNode(true);c.querySelectorAll('kbd,svg,.aj,.gsel,
 const rotuloL=l=>{const n=[...l.childNodes].find(c=>c.nodeType==3&&c.data.trim());return n?n.data.trim():texto(l)};
 const chaveB=b=>{const n=b.closest('#menu,#pe')||b.matches('.bt,.xis')?(b.getAttribute('aria-label')||texto(b)).replace(/, \d+$/,''):texto(b)||b.getAttribute('aria-label')||b.value||'';return'b:'+[b.dataset.a||'',b.dataset.v||'',n.slice(0,70)].join('|')};
 function chaveDe(e){if(!e?.closest)return null;
- const i=e.closest('[data-inf]');if(i)return i.dataset.inf;
+ const i=e.closest('[data-inf],[data-exp]');if(i)return i.dataset.inf||i.dataset.exp;
  const ml=e.closest('.ml'),b=ml?ml.querySelector('button'):e.closest('button,[data-a]:not(tr)');
  if(b&&!b.matches('.gsel'))return b.closest('th')?'o:'+texto(b):chaveB(b);
- const cp=e.closest('input,select,textarea,.gsel'),l=e.closest('label')||cp?.labels?.[0];if(l&&rotuloL(l))return'c:'+rotuloL(l);
+ const cp=e.closest('input,select,textarea,.gsel'),l=e.closest('label')||cp?.labels?.[0];if(l&&rotuloL(l)){const r=rotuloL(l);if(!l.querySelector('[type=radio]')||!achou('c',r).fb)return'c:'+r;const g=l.closest('fieldset')?.querySelector('legend');if(g)return'c:'+texto(g)}
  const c=e.closest('td,th');if(c){const h=c.closest('table').tHead?.rows,t=h?.length&&h[h.length-1].cells[c.cellIndex];if(t&&texto(t))return'o:'+texto(t)}
  if(cp){const n=cp.getAttribute('aria-label')||cp.placeholder;if(n)return'c:'+n}
  for(let p=e;p&&p.id!='main'&&p.id!='dc';p=p.parentElement){const s=p.querySelector?.(':scope>small');if(s&&p.querySelector(':scope>b,:scope>strong,:scope>.cbv')&&texto(s))return'n:'+texto(s);const h=p.matches('h1,h2,h3')?p:p.matches('section,.qd,form,[role=dialog]')?p.querySelector('h1,h2,h3'):null;if(h)return chaveT(h)}
@@ -1630,7 +2014,7 @@ function chaveDe(e){if(!e?.closest)return null;
 function chaveT(h){const t=texto(h);if(h.nodeName=='H1'&&!h.closest('dialog')){if(S.tela=='mod'||S.tela=='rel'&&S.rq.k)return aqui();if(!PT.get(semNum(nz(t)))&&!contem(PT,semNum(nz(t))))return't:'+telaK()}const p=achou('p',t);return p?'p:'+t:aqui()}
 
 // ---------- o (i) ----------
-const NAO='.aut,.avv,#chat,#ia,.imp';
+const NAO='.aut,.avv,#chat,#ia,.imp,.saj';
 const iBot=(k,n,c='')=>cria('button',{type:'button',class:'aj'+c,'data-inf':k,'aria-label':'O que é: '+n},ic('info')), iMini=(k,c='')=>cria('i',{class:'aj'+c,'data-inf':k,'aria-hidden':'true'},ic('info'));
 AJ.poe=r=>{
  for(const h of r.querySelectorAll('h1,h2')){if(h.closest(NAO)||h.querySelector('.aj'))continue;const t=texto(h);if(t)h.append(iBot(chaveT(h),t,' h'))}
@@ -1700,7 +2084,7 @@ function guia(k){if(!k)return null;if(GU.has(k))return GU.get(k);const c=k.slice
   return{k,as:null,t:n,s:m.x,m:m.e||'',a:'mod',v:c,ges:true,p,d:q}}
  return null}
 // a pessoa só vê o assunto que o acesso dela alcança
-const pode=g=>(!g.ges||S.m=='g'||AX.modos().includes('g'))&&(!g.pm||AX.pode(g.pm))&&(!g.a||AX.podeIr(g.a,g.v));
+const pode=g=>(!g.ges||S.m=='g'||AX.modos().includes('g'))&&(!g.pm||AX.pode(g.pm))&&(!g.a||AX.podeIr(g.a,g.v))&&(g.as!='financeiro'||!!AX.temFin?.())&&(g.as!='rh'||!!AX.temRh?.());
 const VAZ=/^(como|eu|faco|fazer|faz|fazo|o|a|os|as|um|uma|de|do|da|dos|das|para|pra|por|quero|queria|preciso|que|se|no|na|em|com|e|meu|minha|ao|isso|esse|essa|foi|tem|ter|quer|nao|mais|um|saiu|esta|ta|deu|algo|coisa|onde)$/;
 function procura(q){const w=nz(q).split(' ').filter(p=>p.length>1&&!VAZ.test(p)).map(p=>p.length>7?p.slice(0,-2):p.length>5?p.slice(0,-1):p);if(!w.length)return{g:[],o:[]};
  // palavra rara vale mais que palavra comum: "devolver" diz mais que "cliente". Palavra curta vale inteira: "cor" não é "corrigir"
@@ -1712,13 +2096,14 @@ function procura(q){const w=nz(q).split(' ').filter(p=>p.length>1&&!VAZ.test(p))
  return{g,o}}
 let NM;const nomes=()=>{if(NM)return NM;NM=new Map();const p=n=>{const z=nz(n);if(z&&!NM.has(z)&&TM.has(z))NM.set(z,String(n).trim())};for(const d of Object.values(MD)){for(const f of d.fs||[])p(f?.n||'')}for(const n of x.rotulos?.()||[])p(n);return NM};
 AJ.procura=t=>procura(t).g;
+AJ.guias=()=>[...GU.values()];AJ.pode=g=>pode(g);
 AJ.nome=()=>{const g=guia(S.ag);return g?g.t:(ASS.find(a=>a[0]==S.at)||[])[1]};
 let V=null;
 const foto=()=>({s:Object.fromEntries(['m','tela','cc','ea','ep','fa','ab','rs','val','disp','mot'].map(k=>[k,S[k]])),kd:{...S.kd},mo:{...S.mo},rq:{...S.rq},D:D(),sc:$('#main').scrollTop,ax:document.querySelector('#axdlg[open]')});
 function vaiGuia(k){if(S.tela!='aut')V=foto();V?.ax?.remove();fechaTudo();S.tela='aut';S.ag=k;S.at='';S.aq='';$('#main').scrollTop=0;tudo()}
 const fechaTudo=()=>{if($('#pal').open)$('#pal').close();fechar();fpop();desliga()};
 const linG=g=>`<button type="button" class="gl" data-a="aut" data-v="${g.k}">${icon((ASS.find(a=>a[0]==g.as)||[,,'livro'])[2])}<span><b>${esc(g.t)}</b><small>${esc(g.s)}</small></span>${ic('dir')}</button>`;
-const USO={vendedor:['vender','teclado','fiado','verpreco','devolver'],caixa:['receber','abrircaixa','gaveta','fecharcaixa'],estoque:['chegou','contar','perda','oquecomprar'],dono:['inicio','vender','chegou','novousuario'],gerente:['inicio','liberar','chegou','acessos'],financeiro:['inicio','novaconta','pagar','relatorio'],rh:['pediracesso','duasetapas','usarajuda','aparencia']};
+const USO={vendedor:['vender','teclado','fiado','verpreco','devolver'],caixa:['receber','abrircaixa','gaveta','fecharcaixa'],estoque:['chegou','contar','perda','oquecomprar'],dono:['inicio','vender','chegou','novousuario'],gerente:['inicio','liberar','chegou','acessos'],financeiro:['previsao','novaconta','pagar','cobrar','relatorio'],rh:['escala','ausencia','fichafunc','folhames','pediracesso']};
 const volta=()=>V?`<button type="button" class="b" data-a="autv">${ic('volta')}Voltar para onde eu estava</button>`:'';
 AJ.tela=()=>{const g=guia(S.ag);return `<div class="aut">${g?umG(g):S.at&&!S.aq?umA(S.at):inicio()}</div>`};
 function inicio(){const q=S.aq||'',r=q.trim()?procura(q):null,us=(USO[x.papel()]||USO.vendedor).map(k=>GU.get(k)).filter(pode);

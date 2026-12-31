@@ -15,7 +15,7 @@ const temIA = () => R.hasAttribute('data-ia'), naPorta = () => !$('#portao').hid
 /* ---------- as áreas, a partir do menu do sistema ---------- */
 const areas = () => (X.S().m === 'g' ? X.NAV : X.NAVB).map(([n, f, l]) => ({ n: n || 'Início', f, l: l.filter(m => m[5] !== 2) })).filter(a => a.n !== 'Outros' && a.l.length).map((a, i) => ({ ...a, k: 'a' + i }));
 const limpo = n => n.replace(/<small>.*/, '').replace(/<.?i>/g, '');
-const atual = ([a, v]) => { const S = X.S(); return a === 'ir' && S.tela === v || a === 'kd' && S.tela === 'cad' && S.kd.k === v || a === 'equipe' && S.tela === 'equipe' && X.AX.abaEq() === v; };
+const atual = ([a, v]) => { const S = X.S(); return a === 'ir' && S.tela === v || a === 'kd' && S.tela === 'cad' && S.kd.k === v || a === 'equipe' && S.tela === 'equipe' && X.AX.abaEq() === v || a === 'fin' && S.tela === 'fin' && X.AX.finAba() === v || a === 'rh' && S.tela === 'rh' && X.AX.rhAba() === v; };
 const aqui = () => { const l = areas(), t = X.trilha()[0]; return (l.find(a => a.l.some(atual)) || l.find(a => a.n === t))?.k || (['cad', 'mod', 'dev'].includes(X.S().tela) ? '' : 'nada'); };
 
 /* o que cada tela tem de mais urgente agora, já com a ação: [título, linhas [nome, detalhe, valor, ação, alvo, cor], texto se vazio] */
@@ -34,6 +34,7 @@ const AGORA = {
   'ir|fiscal': () => ['Nota fiscal', [['Operações e impostos', '', '', 'fis', 'o'], ['Arquivos do contador', '', '', 'fis', 'x']]],
   'ir|rel': () => ['Abrir direto', ['res', 'ven', 'rep', 'rec', 'pag', 'inv'].filter(k => X.RL[k] && X.AX.podeIr('rel', k)).slice(0, 3).map(k => [X.RL[k].n, '', '', 'rel', k])],
   ...Object.fromEntries(['pessoas', 'perfis', 'axia', 'pedidos', 'historico'].map(k => ['equipe|' + k, () => X.AX.agoraEq(k)])),
+  ...Object.fromEntries(['resumo', 'cobranca', 'bancos'].map(k => ['fin|' + k, () => X.AX.agoraFin(k)])), ...Object.fromEntries(['hoje', 'escala', 'pessoas', 'ferias', 'folha'].map(k => ['rh|' + k, () => X.AX.agoraRh(k)])),
   'vhj|': () => { const S = X.S(), l = S.vds.filter(v => v.d === X.HOJE() && v.st !== 'c'); return ['As últimas de hoje', l.slice(0, 4).map(v => [X.cl(v.cli)?.n || 'Consumidor', 'venda ' + v.n.toLocaleString('pt-BR'), X.num(v.t), 'vver', v.n]), 'Nenhuma venda hoje.']; },
   'prod|': () => ['Preço e estoque', [['Consultar um produto', 'preço, saldo e onde está', '', 'prod', '']]]
 };
@@ -41,7 +42,7 @@ const VIVO = {
   'ir|painel': () => 'o mês e as decisões', 'ir|venda': () => { const n = X.S().orc.length; return n ? n + ' em espera' : 'nova pré-venda'; }, 'ir|conta': () => { if (!acs('receber2')) return 'a conta de um cliente'; const l = devem(); return l.length ? X.num(soma(l, x => x.p.ve)) + ' vencidos' : 'ninguém em atraso'; },
   'ir|caixa': () => X.cxa()?.st === 'a' ? 'turno aberto' : 'fechado', 'kd|c': () => n1(X.S().cli.filter(c => c.c !== 1000 && c.at !== false).length, 'cadastrado', 'cadastrados'), 'kd|p': () => n1(X.P().filter(p => p.at !== false).length, 'cadastrado', 'cadastrados'),
   'ir|estoque': () => { const S = X.S(), n = X.P().filter(p => S.es[p.c] < 0).length; return n ? n1(n, 'saldo negativo', 'saldos negativos') : 'saldos e contagem'; }, 'ir|nota': () => { const n = notas().length; return n ? n + ' para conferir' : 'nada para conferir'; },
-  'ir|pagar': () => { const n = X.pven().length; return n ? n1(n, 'vencida', 'vencidas') : 'nada vencido'; }, 'ir|fiscal': () => 'operações e contador', 'ir|rel': () => 'vendas, estoque e dinheiro', 'vhj|': () => 'corrigir ou devolver', 'equipe|pessoas': () => 'quem entra e o que pode', 'equipe|perfis': () => 'o que cada um já vem podendo', 'equipe|axia': () => 'quem usa e quanto', 'equipe|pedidos': () => { const n = X.AX.pedidos(); return n ? n1(n, 'esperando', 'esperando') : 'nenhum esperando'; }, 'equipe|historico': () => 'quem mudou o quê', 'prod|': () => 'consultar'
+  'ir|pagar': () => { const n = X.pven().length; return n ? n1(n, 'vencida', 'vencidas') : 'nada vencido'; }, 'ir|fiscal': () => 'operações e contador', 'ir|rel': () => 'vendas, estoque e dinheiro', 'vhj|': () => 'corrigir ou devolver', 'fin|resumo': () => { const n = X.AX.finEspera(); return n ? n + ' para aprovar' : 'previsão e pendências'; }, 'fin|cobranca': () => 'quem cobrar primeiro', 'fin|bancos': () => 'saldo e extrato', 'rh|hoje': () => 'quem está na loja', 'rh|escala': () => 'turnos da semana', 'rh|pessoas': () => 'fichas e admissão', 'rh|ferias': () => 'prazos e datas', 'rh|folha': () => 'conferir e enviar', 'equipe|pessoas': () => 'quem entra e o que pode', 'equipe|perfis': () => 'o que cada um já vem podendo', 'equipe|axia': () => 'quem usa e quanto', 'equipe|pedidos': () => { const n = X.AX.pedidos(); return n ? n1(n, 'esperando', 'esperando') : 'nenhum esperando'; }, 'equipe|historico': () => 'quem mudou o quê', 'prod|': () => 'consultar'
 };
 const agora = t => { const f = AGORA[t]; if (!f) return ''; const [h, l, z] = f(); return `<h3>${h}</h3>${l.map(([n, s, v, a, w, k]) => bot('mal', a, w, `<span><b>${esc(n)}</b>${s ? `<small>${esc(s)}</small>` : ''}</span><em class="${k || ''}">${v || ''}</em>`)).join('') || `<p class="mut">${z || ''}</p>`}`; };
 const linhaT = (m, on) => { const [a, v, n, i, k] = m, t = a + '|' + v; return bot('mtl' + (on ? ' on' : ''), a, v, `<span class="im">${ic(i)}</span><span><b>${limpo(n)}</b><small>${VIVO[t]?.() || ''}</small></span>${tec(k)}`, `data-tl="${t}"${atual(m) ? ' aria-current="page"' : ''}`); };
@@ -162,9 +163,9 @@ const teclado = () => {
 };
 const poeAcoes = () => {
   Object.assign(A, {
-    aream(v, e) { const a = areas().find(x => x.k === v), m = a?.l[0]; if (!m) return 1; if (!/^(ir|kd|equipe)$/.test(m[0]) || matchMedia('(hover:none)').matches && a.l.length > 1 && PN.k !== v) { mostra(v, e, true); return 1; } PN.mudo = v; solta(); return A[m[0]](m[1], e); },
+    aream(v, e) { const a = areas().find(x => x.k === v), m = a?.l[0]; if (!m) return 1; if (!/^(ir|kd|equipe|fin|rh)$/.test(m[0]) || matchMedia('(hover:none)').matches && a.l.length > 1 && PN.k !== v) { mostra(v, e, true); return 1; } PN.mudo = v; solta(); return A[m[0]](m[1], e); },
     tudom(v, e) { PN.k === 'tudo' && PN.fixo ? solta() : mostra('tudo', e, true); return 1; },
-    inim() { return A.ir(X.AX.casa(X.S().m)[1]); },
+    inim() { const t = X.AX.casa(X.S().m)[1]; return /^(fin|rh)$/.test(t) ? A[t]('') : A.ir(t); },
     gespera(v) { X.fechar(); return A.pimpv(v); }, gnota(v) { X.S().nt = X.S().nfs.find(n => String(n.id) === v)?.id; return A.ir('nota'); },
     cotap() { if (X.novo9()) return A.equipe('axia'); COTA.painel(); return 1; }, cotapede() { if (X.novo9()) { X.AX.pedeMais(() => COTA.le()); return 1; } X.API.rpc('ia_cota_pedir').then(() => { X.avisa('Pedido enviado à gerência.'); return COTA.le(); }, e => X.avisa(e.message)); return 1; },
     rapido(v, e) { QE.grava = QE.msg = QE.q = ''; const g = $('#qk .qm'); if (!g?.offsetWidth) { X.avisa('O atalho rápido aparece em telas maiores.'); return 1; } if (PN.k === 'rapido' && PN.fixo) { solta(true); return 1; } setTimeout(() => { mostra('rapido', g, true); $('#rq')?.focus({ preventScroll: true }); }); return 1; },
@@ -242,12 +243,12 @@ const mo = (f, t, ms, confete) => [{ f, t, ms, confete }];
 // só conta o que o servidor confirmou
 const CONTA = {
   venda_concluir: p => mo('estrela', p ? 'Primeira venda' : 'Venda concluída', p ? 2800 : 2200, p), receber: () => mo('dinheiro', 'Conta recebida', 2000), orcamento_salvar: () => mo('pausa', 'Em espera', 1800), venda_cancelar: () => mo('errado', 'Venda cancelada', 1700), nota_lancar: () => mo('chegando', 'Chegou compra', 2200),
-  liberacao_pedir: () => mo('atencao', 'Pede liberação', 2200), liberacao_decidir: () => mo('feito', 'Resolvido', 1600), caixa_fechar: () => mo('encerrado', 'Caixa fechado', 2400), caixa_dia_encerrar: () => mo('encerrado', 'Dia encerrado', 2400), pagar_quitar: () => mo('feito', 'Conta paga', 1700), devolver: () => mo('feito', 'Devolvido', 1700)
+  liberacao_pedir: () => mo('atencao', 'Pede liberação', 2200), liberacao_decidir: () => mo('feito', 'Resolvido', 1600), caixa_fechar: () => mo('encerrado', 'Caixa fechado', 2400), caixa_dia_encerrar: () => mo('encerrado', 'Dia encerrado', 2400), pagar_quitar: () => mo('feito', 'Conta paga', 1700), fin_pagar: () => mo('feito', 'Conta paga', 1700), fin_receber: () => mo('dinheiro', 'Conta recebida', 2000), devolver: () => mo('feito', 'Devolvido', 1700)
 };
 const contaRpc = () => {
   const r0 = X.API.rpc, abertos = new Set(); let t;
   X.API.rpc = function (n, a) {
-    if (/^(ia_cota|avisos|acesso_estado|equipe_abrir|equipe_historico)$/.test(n)) return r0.apply(this, arguments); const pri = n === 'venda_concluir' && !X.S().vds.some(v => v.d === X.HOJE() && v.st !== 'c'), k = {}; abertos.add(k); clearTimeout(t); t = setTimeout(() => abertos.size && LGV.faz(l => l.liga('carregando', 'carregando', /^(carregar|abrir|cliente_conta|cliente_ficha|venda_ver|equipe_ver_como)$/.test(n) ? 'Carregando' : 'Gravando')), 400);
+    if (/^(ia_cota|avisos|acesso_estado|equipe_abrir|equipe_historico|fin_abrir|banco_extrato|rh_(abrir|ficha|minha|folha|consultas))$/.test(n)) return r0.apply(this, arguments); const pri = n === 'venda_concluir' && !X.S().vds.some(v => v.d === X.HOJE() && v.st !== 'c'), k = {}; abertos.add(k); clearTimeout(t); t = setTimeout(() => abertos.size && LGV.faz(l => l.liga('carregando', 'carregando', /^(carregar|abrir|cliente_conta|cliente_ficha|venda_ver|equipe_ver_como|fin_anexo|rh_(anexo|atestado|salario|meu_salario))$/.test(n) ? 'Carregando' : 'Gravando')), 400);
     const p = r0.apply(this, arguments), fim = () => { abertos.delete(k); if (!abertos.size) { clearTimeout(t); LGV.faz(l => l.desliga('carregando')); } };
     p.then(() => { fim(); const c = CONTA[n] || (/(_salvar|_lancar|_contagem|_abrir)$/.test(n) ? () => mo('feito', 'Salvo', 1500) : null); if (c) LGV.faz(l => l.conta(c(pri))); }, fim); return p;
   };

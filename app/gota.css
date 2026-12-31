@@ -70,7 +70,7 @@ body,body.curta{grid-template:62px minmax(0,1fr)/minmax(0,1fr)!important}.latera
 :is(.qp,.qm,.qr .qt,.qr .xis){border:0;background:none;padding:0;font:inherit;cursor:pointer}.qp{font-size:calc(14.5px*var(--tam,1))}.ach{display:flex;align-items:center;gap:12px;width:100%;text-align:left}.ach:hover b{color:var(--ac)}.ach span:not(.im){flex:1}.ach b{font-weight:530}.bq{display:flex;align-items:center;gap:10px;min-height:44px;border-bottom:1.5px solid var(--campo)}.bq:focus-within{border-color:var(--ac)}.bq input{flex:1;border:0;outline:0;background:none;font:inherit;font-size:calc(16px*var(--tam,1));color:inherit}.bq svg.ic{width:18px;height:18px;color:var(--suave)}
 .qmp{padding-bottom:12px}.qmp>div{display:flex;flex-wrap:wrap;gap:0 24px}.qmp .ach{width:auto}.qmp h2{padding-bottom:4px}
 @media(max-width:1440px){.qk[data-n="1"] .qp .im{display:none}.topo #abre kbd{display:none}}
-@media(max-width:1340px){.topo #abre span{display:none}}
+@media(max-width:1340px){.topo #abre span{display:none}}@media(max-width:1560px){.topo:has([data-pn=a5]) #abre span{display:none}}
 @media(max-width:1240px){.nvm{gap:clamp(11px,1.4vw,20px)}.lgt{display:none!important}.qk[data-n="0"] .qm span{display:none}.s1{font-size:calc(15px*var(--tam,1))}.topo #abre span{display:none}}
 @media(max-width:1100px){#qkp{display:none}.topo .seg button{padding:0 9px}}
 
