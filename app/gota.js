@@ -361,7 +361,7 @@ const alto1 = () => {
 };
 return {
   liga(x) {
-    X = x; ({ A, I, ic, esc } = x); LEVE.comeca(); X.AX.mare = { ...MARE, vidro: p => { $('.nvv', p).innerHTML = LAM; const l = $('.nvv', p), f = () => p.offsetWidth && lente(l, l.offsetWidth, l.offsetHeight, parseFloat(getComputedStyle(l).borderTopLeftRadius) || 29, 22, 40); f(); new ResizeObserver(f).observe(l); } }; monta(); poeAcoes(); ouve(); teclado(); contaRpc(); ligaAxia(); entrada();
+    X = x; ({ A, I, ic, esc } = x); LEVE.comeca(); X.AX.mare = { ...MARE, vidro: p => { $('.nvv', p).innerHTML = LAM; const l = $('.nvv', p), f = () => p.offsetWidth && lente(l, l.offsetWidth, l.offsetHeight, parseFloat(getComputedStyle(l).borderTopLeftRadius) || 29, 20, 38); f(); new ResizeObserver(f).observe(l); } }; monta(); poeAcoes(); ouve(); teclado(); contaRpc(); ligaAxia(); entrada();
     x.troca.painel(painel); x.troca.graf(graf); x.troca.pop(poePop); x.troca.chat(poeChat); x.troca.pendencias(f => () => [...COTA.pedidos.map(c => ['ia', `${c.n} pediu mais uso da Axia`, `às ${c.pediu}, só para hoje`, 'cotap', '']), ...f()]);
     x.troca.depois(d0 => () => { d0(); if (!X.eu() || naPorta() && !$('#portao').classList.contains('indo')) return; R.dataset.tela = X.S().tela; alto1(); LGV.poe(); avisoNovo(); if (temIA() && COTA.quem !== X.eu()) COTA.le(); });
     if (location.hostname === 'localhost') window.AXIS_G = { PN, LGV, AXV, ARX, COTA, LEVE, GRAV, CP: () => CP, mostra, solta, decide, acoes, QK: () => QK };
