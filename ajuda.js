@@ -1022,7 +1022,7 @@ tema|Muda a cor da tela: clara, escura ou igual à do computador.
 dens|Deixa as linhas das tabelas mais juntas ou mais separadas.
 mov|Liga ou desliga os movimentos da tela.
 instalar|Coloca o Axis Manager na tela do celular, como um aplicativo.
-cli|Abre a lista para escolher o cliente.
+cli|Abre a lista para escolher o cliente. Digite parte do nome, ande com as setas e aperte Enter.
 precos|Mostra os produtos que ficaram mais caros na compra e ainda têm o preço antigo.
 neg|Mostra os produtos com saldo errado, com tracinho na frente.
 contn|Abre a contagem só com os produtos que estão com saldo negativo.
