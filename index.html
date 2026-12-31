@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-4y1ZfmoMmR3fu28J8BFzx6fQWAi93obEKJ3eEGI+YPg=' 'sha256-IOwU6G4bTUFhDiv7dpA6kPXW8jsnwqauNG8bNRz8Xz4=' 'sha256-98ABKvSogT37hkb0HA3mCr4HM03iWX0uiuleH80eL0I=' 'sha256-eW99JH2vYLhLIp2kKRh6IbldQb/V/IPQZUCOPslSg4M='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' https://qjqajyuvothgreuwipcz.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-4y1ZfmoMmR3fu28J8BFzx6fQWAi93obEKJ3eEGI+YPg=' 'sha256-IOwU6G4bTUFhDiv7dpA6kPXW8jsnwqauNG8bNRz8Xz4=' 'sha256-98ABKvSogT37hkb0HA3mCr4HM03iWX0uiuleH80eL0I=' 'sha256-DnTNT4fhOcXgotKNZnJGA1vmXmOVg2L3kyT1m0ifJJ8='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' https://qjqajyuvothgreuwipcz.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <title>Axis Manager</title>
@@ -2442,7 +2442,6 @@ let CTL={
     { "id": "gemini-3.5-flash-lite", "p": "gemini", "nome": "Gemini 3.5 Flash-Lite", "niveis": [1], "esforcos": ["minimal", "low", "medium", "high"], "auto": { "1": "low" }, "precos": [{ "de": "2026-01-01", "ent": 0.3, "cache": 0.03, "sai": 2.5 }] },
     { "id": "gemini-3.8-flash", "p": "gemini", "nome": "Gemini 3.8 Flash", "niveis": [2, 3], "esforcos": ["low", "medium", "high"], "auto": { "2": "medium", "3": "high" }, "precos": [{ "de": "2026-01-01", "ent": 0.75, "cache": 0.075, "sai": 3.75 }, { "de": "2027-01-01", "ent": 1.5, "cache": 0.15, "sai": 7.5 }] },
     { "id": "gemini-helium", "p": "gemini", "nome": "Gemini Helium", "niveis": [], "esforcos": ["minimal", "low", "medium", "high", "xhigh"], "auto": { "1": "low", "2": "medium", "3": "high" }, "precos": [{ "de": "2026-01-01", "ent": 1.5, "cache": 0.075, "sai": 7.5 }] },
-    { "id": "gemini-4-hydrogen", "p": "gemini", "nome": "Gemini 4 Hydrogen", "niveis": [], "esforcos": ["low", "medium", "high", "xhigh"], "auto": { "1": "low", "2": "medium", "3": "high" }, "precos": [{ "de": "2026-01-01", "ent": 1.5, "cache": 0.075, "sai": 7.5 }] },
     { "id": "gemini-4-neon", "p": "gemini", "nome": "Gemini 4 Neon", "niveis": [], "esforcos": ["low", "medium", "high", "xhigh"], "auto": { "1": "low", "2": "medium", "3": "high" }, "precos": [{ "de": "2026-01-01", "ent": 3, "cache": 0.15, "sai": 15 }] },
     { "id": "gemini-4-carbon", "p": "gemini", "nome": "Gemini 4 Carbon", "niveis": [], "esforcos": ["low", "medium", "high"], "auto": { "1": "low", "2": "medium", "3": "high" }, "precos": [{ "de": "2026-01-01", "ent": 4, "cache": 0.2, "sai": 20 }] }
   ]
@@ -2632,10 +2631,9 @@ const QUANDO={
  'gemini-3.5-flash-lite':()=>['O mais rápido e barato. Para saldos, listas, totais e abrir telas.','Qual o saldo do cimento?','Os números vêm direto do Axis: um modelo mais caro daria o mesmo saldo. Troque quando quiser uma explicação.'],
  'gemini-3.8-flash':()=>['Para resumos e explicações simples do dia a dia.','Resuma as vendas de hoje',mesmoP()?'O Helium custa o mesmo e é mais novo. Prefira o Helium.':'Se a resposta sair rasa, passe para o Helium.'],
  'gemini-helium':()=>['Rápido e mais inteligente que os Flash. Para cruzar informações.','Analise quais clientes compram muito, mas pagam com atraso','Bom ponto de partida para análises. Se faltar profundidade, passe para o Neon, que custa o dobro.'],
- 'gemini-4-hydrogen':()=>['A versão anterior do Helium, pelo mesmo preço. Prefira o Helium.','O Helium falhou? Refaça a mesma pergunta aqui','Serve de reserva, ou para comparar duas respostas.',1],
  'gemini-4-neon':()=>['Pensa mais fundo. Para achar a causa de um problema com várias partes.','Por que a margem caiu? Compare descontos, custos e categorias','Mais rápido e mais barato que o Carbon. Só suba para o Carbon se a resposta não convencer.'],
  'gemini-4-carbon':()=>['O que mais pensa, o mais caro e o mais demorado. Para decisões importantes.','Recomende o que comprar nos próximos 3 meses, vendo giro, saldo e contas a pagar','Use quando errar custa caro e dá para esperar. No dia a dia, é gasto à toa.']};
-const quandoM=x=>{const q=QUANDO[x.id]?.();return q?`<small>${q[0]}</small><small class="jex">${q[3]?q[1]+'.':`Ex.: “${q[1]}”`}</small>${J.p.m==x.id?`<small class="jtr">${q[2]}</small>`:''}`:''};
+const quandoM=x=>{const q=QUANDO[x.id]?.();return q?`<small>${q[0]}</small><small class="jex">Ex.: “${q[1]}”</small>${J.p.m==x.id?`<small class="jtr">${q[2]}</small>`:''}`:''};
 const TAM={c:['Curta','Só a conclusão, em até 2 frases','responda em até 2 frases, só a conclusão, sem lista nem tabela'],n:['Normal','Conclusão, pontos principais e um próximo passo','comece pela conclusão, depois até 3 pontos e uma sugestão do que fazer'],d:['Detalhada','Com tabela e como foi calculado','explique em detalhe, com tabela e como os números foram calculados']};
 const jeitoT=m=>` Tamanho da resposta: ${TAM[m?.op?.t||J.p.t]?.[2]||TAM.n[2]}.${J.p.sg?' Explique cada sigla na primeira vez que ela aparecer.':''}`;
 function jeito(){const m=J.p.m=='auto'?null:mod(J.p.m),es=['auto',...(m?m.esforcos:['low','medium','high'])],bt=(k,v,on,h,d)=>`<button type="button" data-a="iaj" data-v="${k}:${v}" aria-pressed="${!!on}"${d?` data-dica="${d}"`:''}>${h}</button>`;
@@ -3240,7 +3238,7 @@ const ro=new ResizeObserver(()=>{graf();gsal();depois()});ro.observe($('#main'))
 const comeca=d=>{if(d&&d.cli&&d.tur&&d.mov&&d.kd&&d.dvs&&d.mo&&d.tb&&d.rq.fx)S=d;else S.chat=[{h:R.resumo()}];tudo()};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>S);hot?.ready?hot.ready(comeca):comeca(hot?.data);
 // a versao e trocada por versao.ps1 a cada mudanca do codigo: nao edite a mao
-const VERSAO='2.1.0';for(const e of document.querySelectorAll('.ver'))e.textContent='v'+VERSAO;
+const VERSAO='2.1.1';for(const e of document.querySelectorAll('.ver'))e.textContent='v'+VERSAO;
 const LOGIN=(()=>{
 /* ---------- movimento: segue o Windows, ou a escolha da pessoa neste navegador ---------- */
 const regrasM=[];for(const f of document.styleSheets)try{(function le(l){for(const r of l){if(r.media&&/prefers-reduced-motion/.test(r.media.mediaText))regrasM.push([r,r.media.mediaText]);if(r.cssRules)le(r.cssRules)}})(f.cssRules)}catch{}
