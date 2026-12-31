@@ -2,13 +2,13 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-4y1ZfmoMmR3fu28J8BFzx6fQWAi93obEKJ3eEGI+YPg=' 'sha256-IOwU6G4bTUFhDiv7dpA6kPXW8jsnwqauNG8bNRz8Xz4=' 'sha256-98ABKvSogT37hkb0HA3mCr4HM03iWX0uiuleH80eL0I=' 'sha256-dd91WdES+3qnIMt05p7TaMdbnCkEp9NVKPbfQ0iijHg='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' https://qjqajyuvothgreuwipcz.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-4y1ZfmoMmR3fu28J8BFzx6fQWAi93obEKJ3eEGI+YPg=' 'sha256-mSDO1myaoB7oHPnqONObtnBhO3pxlgCWYA7HE15eoak=' 'sha256-98ABKvSogT37hkb0HA3mCr4HM03iWX0uiuleH80eL0I=' 'sha256-g4Puawh9ViZntkTYBNWcEWFEWCHN6Zu3CrFtPTPlEbY='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' https://qjqajyuvothgreuwipcz.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <title>Axis Manager</title>
 <link rel="icon" href="app/favicon.png" sizes="48x48" type="image/png"><link rel="icon" href="app/favicon.svg" sizes="any" type="image/svg+xml">
 <script>if(top!==self){document.documentElement.innerHTML='';throw new Error('quadro')}</script>
-<script>addEventListener('pagereveal',e=>{const t=e.viewTransition;let o=null;try{o=JSON.parse(sessionStorage.axvira||'null');sessionStorage.removeItem('axvira')}catch{}if(!t)return;if(!o)return t.skipTransition();document.documentElement.dataset.vira='';const n=document.createElement('div');n.id='nvlm';document.documentElement.append(n);window.AXIS_VIRA={t,o,fim:setTimeout(()=>t.skipTransition(),9000)}})</script>
+<script>addEventListener('pagereveal',e=>{const t=e.viewTransition;let o=null;try{o=JSON.parse(sessionStorage.axvira||'null');sessionStorage.removeItem('axvira')}catch{}if(!t)return;if(!o)return t.skipTransition();document.documentElement.dataset.vira='';window.AXIS_VIRA={t,fim:setTimeout(()=>t.skipTransition(),9000)}})</script>
 <style>html:not([data-ok]) body>:not(#portao){display:none!important}</style>
 <meta name="claude:search" content="Protótipo navegável de um sistema de gestão (ERP) para loja de materiais de construção, em português. Tem painel do dono, tela de venda, conta do cliente e assistente de IA com respostas simuladas, nos modos Gestão e Balcão. Todos os dados são fictícios. Visual denso, com barra azul, tabelas e atalhos de teclado.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content"><meta name="theme-color" media="(prefers-color-scheme:light)" content="#eff2f2"><meta name="theme-color" media="(prefers-color-scheme:dark)" content="#0a1113"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Axis Manager">
@@ -468,10 +468,9 @@ dialog{padding-top:env(safe-area-inset-top,0px)}dialog .lin>.go{min-height:52px}
 /* o aviso sobe, um fio de luz dá uma volta na borda e tudo repousa. Enquanto atualiza, o fio segue girando: aí ele quer dizer andamento */
 #nova:not([hidden]) .nvf{animation:nvsobe calc(.6s*var(--ve,1)) cubic-bezier(.2,.9,.25,1) backwards}@keyframes nvsobe{0%{transform:translateY(18px)}}/* a transparência entra peça por peça: no conjunto, ela desligaria o desfoque do vidro */#nova:not([hidden]) :is(.nvf>:not(.nvv),.nvv>i){animation:nvsurge calc(.4s*var(--ve,1)) ease-out backwards}@keyframes nvsurge{0%{opacity:0}}
 .nvfz{position:absolute;inset:0;border-radius:inherit;padding:1.5px;overflow:hidden;pointer-events:none;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}.nvfz i{position:absolute;left:0;top:0;width:150px;height:56px;offset-path:inset(0 round 29px);offset-rotate:auto;background:radial-gradient(closest-side,light-dark(#5336ee,#fff),light-dark(#8a5cff,#b9a8ff) 40%,light-dark(#ff3f7f66,#ff7fae66) 70%,#0000);opacity:0;animation:nvfio 2.6s cubic-bezier(.45,.05,.3,1) .45s 1}@keyframes nvfio{0%{offset-distance:0%;opacity:0}12%,78%{opacity:1}to{offset-distance:100%;opacity:0}}.nvf:has(.nvb:disabled) .nvfz i{animation:nvgira 1.5s linear infinite;opacity:1}@keyframes nvgira{to{offset-distance:100%}}@media(prefers-reduced-motion:reduce){#nova *{animation:none!important}}
-.nvveu{position:fixed;z-index:99;border-radius:50%;background:var(--fundo);box-shadow:0 0 0 2px #cbbfff80,0 0 60px 20px #8a6cff59}
-/* da versão velha para a nova: a tela antiga espera por cima, e a onda abre a nova de dentro para fora */
+/* da versão velha para a nova: a tela antiga espera parada e a nova aparece por cima, sem distorcer nada */
 @view-transition{navigation:auto}
-html[data-vira]::view-transition{background:var(--fundo)}html[data-vira]::view-transition-group(root){animation:nvsegura 1s linear infinite}html[data-vira]::view-transition-old(root),html[data-vira]::view-transition-new(root){animation:none;opacity:1;mix-blend-mode:normal}html[data-vira]::view-transition-new(root){opacity:0;mask:radial-gradient(closest-side,#000 74%,#0000 80%) 0 0/0 0 no-repeat}#nvlm{position:fixed;inset:0;pointer-events:none;view-transition-name:mare}html[data-vira]::view-transition-group(mare){animation:none;z-index:2;backdrop-filter:url(#mare-t)}html[data-vira]::view-transition-new(mare){animation:none;opacity:0}@keyframes nvsegura{to{--nvsg:1}}
+html[data-vira]::view-transition{background:var(--fundo)}html[data-vira]::view-transition-group(root){animation:nvsegura 1s linear infinite}html[data-vira]::view-transition-old(root),html[data-vira]::view-transition-new(root){animation:none;opacity:1;mix-blend-mode:normal}html[data-vira]::view-transition-new(root){opacity:0}@keyframes nvsegura{to{--nvsg:1}}
 html[data-nova] #main{padding-bottom:104px}
 #novad{width:min(460px,calc(100vw - 28px));height:fit-content;margin:auto;padding:24px;border:0;border-radius:calc(20px*var(--can,1));background:var(--papel);color:var(--tinta);box-shadow:var(--som3)}#novad p{margin:8px 0 0}#novad ul{list-style:none;margin:14px 0;padding:0;border:1px solid var(--linha);border-radius:calc(12px*var(--can,1))}#novad li{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:46px;padding:6px 14px;font-weight:550}#novad li+li{border-top:1px solid var(--linha)}#novad .nvp{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 0;padding:0}.nvp .b{flex:1 1 auto;justify-content:center;min-height:46px}.nvr{color:var(--cr)!important}
 @media(prefers-reduced-motion:no-preference){#nova{animation:nvchega calc(.5s*var(--ve,1)) var(--sai) backwards}}
@@ -600,8 +599,8 @@ html[data-an="3"] :is(.hb i b,.avbr i){animation:estica calc(.7s*var(--ve,1)) cu
 @media(hover:none){#pop .cl9k{display:none}}
 #axdlg{width:min(480px,calc(100vw - 32px))!important;height:fit-content;max-height:calc(100dvh - 32px);inset:0;margin:auto!important;padding:24px 26px 22px!important;border-radius:20px!important;overflow:auto}#axdlg form{width:100%!important;padding:0;gap:15px}#axdlg h2{font-size:21px;letter-spacing:-.02em}#axdlg .c{min-height:46px;font-size:15.5px}#axdlg .lin{display:grid;grid-template-columns:1fr 1fr}#axdlg .lin .b{min-height:48px;font-size:15.5px;border-radius:12px}#axdlg .axerro{min-height:0;color:var(--cr)}#axdlg .axerro:empty{display:none}
 </style>
-<link rel="stylesheet" href="app/vidro.css?v=2.3.5">
-<link rel="stylesheet" href="app/gota.css?v=2.3.5">
+<link rel="stylesheet" href="app/vidro.css?v=2.3.6">
+<link rel="stylesheet" href="app/gota.css?v=2.3.6">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute;display:block!important" aria-hidden="true"><defs></defs><symbol id="ax" viewBox="0 0 48 48"><path d="M9.374 7.558L19.125 7.558C20.287 7.558 21.421 10.139 22.275 14.727C23.425 20.909 24.575 27.091 25.725 33.273C26.579 37.861 27.713 40.442 28.875 40.442L19.125 40.442C17.962 40.442 16.828 37.861 15.975 33.273C14.825 27.091 13.674 20.909 12.524 14.727C11.671 10.139 10.537 7.558 9.374 7.558Z" fill="#3a1cc0"/><path d="M28.875 7.558L38.626 7.558C39.788 7.558 40.922 10.139 41.776 14.727C43.234 22.566 44.693 30.405 46.151 38.243C46.388 39.519 45.637 40.442 44.361 40.442L39.008 40.442C37.733 40.442 36.638 39.519 36.4 38.243C34.942 30.405 33.484 22.566 32.025 14.727C31.172 10.139 30.038 7.558 28.875 7.558Z" fill="#c4185c"/><path d="M9.374 7.558L19.125 7.558C17.962 7.558 16.828 10.139 15.975 14.727C14.516 22.566 13.058 30.405 11.6 38.243C11.362 39.519 10.267 40.442 8.992 40.442L3.639 40.442C2.363 40.442 1.612 39.519 1.849 38.243C3.307 30.405 4.766 22.566 6.224 14.727C7.078 10.139 8.212 7.558 9.374 7.558Z" fill="#6a48ff"/><path d="M28.875 7.558L38.626 7.558C37.463 7.558 36.329 10.139 35.476 14.727C34.326 20.909 33.175 27.091 32.025 33.273C31.172 37.861 30.038 40.442 28.875 40.442L19.125 40.442C20.287 40.442 21.421 37.861 22.275 33.273C23.425 27.091 24.575 20.909 25.725 14.727C26.579 10.139 27.713 7.558 28.875 7.558Z" fill="#ff3f7f"/></symbol><symbol id="sb" viewBox="343 249 282 252"><path d="M391 333h38v166h-38z" fill="currentColor"/><path d="M438.667 286h38.5v213h-38.5z" fill="currentColor"/><path d="M486.833 392.5l41-35.5v142h-41z" fill="currentColor"/><path d="M537.5 251 577 286v213h-39.5z" fill="currentColor"/><path d="M344.5 406.5 482 270 623 407.5h-32L482.300 299 375 406.500z" fill="#f15a29"/></symbol><linearGradient id="gvis" x1="0" y1="0" x2="0" y2="1"><stop style="stop-color:var(--s1)"/><stop offset="1" style="stop-color:var(--s1);stop-opacity:.15"/></linearGradient></svg>
@@ -626,15 +625,15 @@ html[data-an="3"] :is(.hb i b,.avbr i){animation:estica calc(.7s*var(--ve,1)) cu
 <div id="pop"></div><dialog id="dlg"><div id="dc"></div></dialog>
 <dialog id="pal" aria-label="Busca rápida"><div><div class="palb"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.800 4.500a6.300 6.300 0 1 0 0 12.600 6.300 6.300 0 0 0 0-12.600zM15.500 15.500L20 20"/></svg><input id="busca" type="search" autocomplete="off" placeholder="Cliente, produto, venda ou função" aria-label="Buscar cliente, produto, venda ou função" aria-controls="palr"><kbd>Esc</kbd></div><div id="palr"></div><div class="palf"><span><kbd>↑</kbd><kbd>↓</kbd>escolher</span><span><kbd>Enter</kbd>abrir</span></div></div></dialog>
 <div id="aviso" role="status"></div><div id="tt" popover="manual" role="tooltip"></div>
-<script src="config.js?v=2.3.5"></script>
-<script src="api.js?v=2.3.5"></script>
-<script src="ajuda.js?v=2.3.5"></script>
-<script src="app/entrada.js?v=2.3.5"></script>
-<script src="app/vidro.js?v=2.3.5"></script>
-<script src="aparencia.js?v=2.3.5"></script>
-<script src="app/icones.js?v=2.3.5"></script>
-<script src="app/formas.js?v=2.3.5"></script>
-<script src="app/gota.js?v=2.3.5"></script>
+<script src="config.js?v=2.3.6"></script>
+<script src="api.js?v=2.3.6"></script>
+<script src="ajuda.js?v=2.3.6"></script>
+<script src="app/entrada.js?v=2.3.6"></script>
+<script src="app/vidro.js?v=2.3.6"></script>
+<script src="aparencia.js?v=2.3.6"></script>
+<script src="app/icones.js?v=2.3.6"></script>
+<script src="app/formas.js?v=2.3.6"></script>
+<script src="app/gota.js?v=2.3.6"></script>
 <script>
 {
 /* ---------- utilitários ---------- */
@@ -3288,7 +3287,7 @@ const ro=new ResizeObserver(()=>{graf();gsal();depois()});ro.observe($('#main'))
 const comeca=d=>{if(d&&d.cli&&d.tur&&d.mov&&d.kd&&d.dvs&&d.mo&&d.tb&&d.rq.fx)S=d;else S.chat=[{h:R.resumo()}];tudo()};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>S);hot?.ready?hot.ready(comeca):comeca(hot?.data);
 // a versao e trocada por versao.ps1 a cada mudanca do codigo: nao edite a mao
-const VERSAO='2.3.5';for(const e of document.querySelectorAll('.ver'))e.textContent='v'+VERSAO;
+const VERSAO='2.3.6';for(const e of document.querySelectorAll('.ver'))e.textContent='v'+VERSAO;
 const LOGIN=(()=>{
 /* ---------- movimento: segue o Windows, ou a escolha da pessoa neste navegador ---------- */
 const regrasM=[];for(const f of document.styleSheets)try{(function le(l){for(const r of l){if(r.media&&/prefers-reduced-motion/.test(r.media.mediaText))regrasM.push([r,r.media.mediaText]);if(r.cssRules)le(r.cssRules)}})(f.cssRules)}catch{}
@@ -4000,7 +3999,7 @@ const Nova = (() => {
   function aparece() {
     lugarP(); if (!p.hidden) return;
     p.innerHTML = `<div class="nvf"><span class="nvv" aria-hidden="true"></span><span class="nvfz" aria-hidden="true"><i></i></span><i class="nvm0" aria-hidden="true"></i><span class="nvt"><b>O sistema foi atualizado</b><small>Nova versão disponível</small></span><button type="button" class="nvb" data-nv="vai">Atualizar agora</button><button type="button" class="nvx" data-nv="depois" aria-label="Lembrar mais tarde" title="Lembrar mais tarde">${ic('x')}</button></div>`;
-    mostra(false); AX.mare?.vidro(p);
+    mostra(false); AX.troca?.vidro(p);
   }
   // só avisa quando a tela nova já pode mesmo ser baixada
   async function olha(ja) {
@@ -4019,7 +4018,7 @@ const Nova = (() => {
     catch { b.disabled = false; b.textContent = 'Atualizar agora'; return avisa('Não foi possível atualizar. Confira a internet e tente de novo.'); }
     // enquanto baixava, a pessoa pode ter começado alguma coisa
     if (ocupado || !AX.indo && pendencias().length) { b.disabled = false; b.textContent = 'Atualizar agora'; return ocupado ? avisa('Espere um instante: ainda estou gravando.') : pergunta(); }
-    AX.indo = true; AX.mare ? AX.mare.parte(p) : location.reload();
+    AX.indo = true; AX.troca ? AX.troca.parte() : location.reload();
   }
   function pergunta() {
     const l = pendencias(); if (!l.length) return atualiza();
@@ -4049,7 +4048,7 @@ addEventListener('beforeunload', e => { if (!AX.indo && (ocupado || pendencias()
 
 AX.iniciar = () => {
   // logo depois de atualizar, a tela velha espera por cima: a nova só aparece pronta
-  const temS = API.temSessao(), vira = AX.mare?.chega(() => { if (temS && !DADOS) LOGIN.aguarda(); });
+  const temS = API.temSessao(), vira = AX.troca?.chega(() => { if (temS && !DADOS) LOGIN.aguarda(); });
   if (!temS) { telaEntrada(); return vira?.(); }
   if (!vira) LOGIN.aguarda();
   comeca().then(() => LOGIN.entrar(true)).catch(e => API.sair().then(() => telaEntrada(e.message))).finally(() => vira?.());
