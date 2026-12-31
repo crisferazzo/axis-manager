@@ -27,11 +27,13 @@ const le=(h,bg,min,d)=>{const c=lch(h);for(let i=0;i<80&&con(hex(c),bg)<min;i++)
 const K='axis-visual', leT=()=>{try{return JSON.parse(localStorage.getItem(K))||{}}catch{return{}}};
 const hora=/^([01]\d|2[0-3]):[0-5]\d$/, cor=/^#[0-9a-f]{6}$/i;
 function limpa(o){const c={...FAB};if(!o||typeof o!='object')return c;for(const k in FAB){let v=o[k];if(v==null)continue;if(LIM[k]){v=Math.round(+v);if(Number.isFinite(v))c[k]=Math.max(LIM[k][0],Math.min(LIM[k][1],v))}else if(OP[k]){const x=OP[k].find(y=>String(y)==String(v));if(x!==undefined)c[k]=x}else if(/^(pri|ac|menu)$/.test(k)){if(v===''||cor.test(v))c[k]=String(v).toLowerCase()}else if(/^(de|ate)$/.test(k)){if(hora.test(v))c[k]=v}else if(/^f[tn]$/.test(k)){if(v==='arquivo'||FT.some(f=>f[0]==v))c[k]=v}}return c}
+// quem tinha gravado as duas cores de fábrica antigas passa para o azul novo, uma vez só; outras escolhas ficam como estão
+try{const g=leT();if(g.d&&!g.z){for(const v of[g.d,...Object.values(g.u||{})]){if(v?.pri=='#0b7285')v.pri='';if(v?.ac=='#0b5fc4')v.ac=''}g.z=1;localStorage.setItem(K,JSON.stringify(g))}}catch{}
 let quem='', G=leT(), C=limpa(G.d), ant=null;
 // quem já usava os ajustes antigos não perde nada
 if(!G.d)try{const t=localStorage.getItem('axis-tema'),d=localStorage.getItem('axis-dens'),m=localStorage.getItem('axis-mov');C=limpa({tema:t||'',li:d=='c'?32:42,an:m=='s'?'2':m=='n'?'0':''})}catch{}
 for(const k of['axis-tema','axis-dens'])try{localStorage.removeItem(k)}catch{}
-const grava=()=>{G=leT();G.d=C;if(quem)(G.u||={})[quem]=C;try{localStorage.setItem(K,JSON.stringify(G))}catch{}};
+const grava=()=>{G=leT();G.d=C;G.z=1;if(quem)(G.u||={})[quem]=C;try{localStorage.setItem(K,JSON.stringify(G))}catch{}};
 
 /* ---------- monta as regras ---------- */
 const est=document.createElement('style');est.id='visual';document.head.append(est);
