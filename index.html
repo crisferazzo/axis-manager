@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-4y1ZfmoMmR3fu28J8BFzx6fQWAi93obEKJ3eEGI+YPg=' 'sha256-mSDO1myaoB7oHPnqONObtnBhO3pxlgCWYA7HE15eoak=' 'sha256-98ABKvSogT37hkb0HA3mCr4HM03iWX0uiuleH80eL0I=' 'sha256-g4Puawh9ViZntkTYBNWcEWFEWCHN6Zu3CrFtPTPlEbY='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' https://qjqajyuvothgreuwipcz.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-4y1ZfmoMmR3fu28J8BFzx6fQWAi93obEKJ3eEGI+YPg=' 'sha256-mSDO1myaoB7oHPnqONObtnBhO3pxlgCWYA7HE15eoak=' 'sha256-98ABKvSogT37hkb0HA3mCr4HM03iWX0uiuleH80eL0I=' 'sha256-07g0IjbPa0W4h6bIc2d4KNJBRdCnRYYkcs+2qEliaSs='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' https://qjqajyuvothgreuwipcz.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <title>Axis Manager</title>
@@ -414,7 +414,7 @@ main tbody tr.vai{cursor:pointer}main tbody tr.vai:hover td{background:var(--den
 
 /* ===== celular: pensado para o polegar ===== */
 @media(max-width:959px){
-#iab{display:none!important}#main{padding-bottom:28px}#trilha{display:block!important;min-width:0;flex:1}#trilha>*{display:none!important}#trilha::before{content:attr(data-t);display:block;font-size:calc(18px*var(--tam,1));font-weight:560;letter-spacing:-.025em;color:var(--tinta);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#iab{display:none!important}#main{padding-bottom:28px}#trilha{display:block!important;min-width:0;flex:1 1 auto}#trilha>*{display:none!important}#trilha::before{content:attr(data-t);display:block;font-size:calc(18px*var(--tam,1));font-weight:560;letter-spacing:-.025em;color:var(--tinta);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #volta:disabled{display:none}.topo #abre{margin:0}
 .lateral{border-top:0;box-shadow:0 -1px 0 var(--linha),0 -10px 30px -18px #10303a40;padding:6px 10px calc(6px + env(safe-area-inset-bottom,0px));overflow:visible}
 #menu [data-v=painel],.bal #menu [data-v=venda]{order:1}#menu [data-v=venda]{order:2}#menu .meio{order:3}#menu [data-v=conta]{order:4}#menu [data-a=mapa],.bal #menu [data-v=caixa]{order:5}.bal #menu [data-v=conta]{order:2}.bal #menu [data-a=prod]{order:6}.bal #menu [data-a=vhj]{display:none}html[data-ia] #menu .meio[data-a=aut]{display:none}
@@ -599,8 +599,9 @@ html[data-an="3"] :is(.hb i b,.avbr i){animation:estica calc(.7s*var(--ve,1)) cu
 @media(hover:none){#pop .cl9k{display:none}}
 #axdlg{width:min(480px,calc(100vw - 32px))!important;height:fit-content;max-height:calc(100dvh - 32px);inset:0;margin:auto!important;padding:24px 26px 22px!important;border-radius:20px!important;overflow:auto}#axdlg form{width:100%!important;padding:0;gap:15px}#axdlg h2{font-size:21px;letter-spacing:-.02em}#axdlg .c{min-height:46px;font-size:15.5px}#axdlg .lin{display:grid;grid-template-columns:1fr 1fr}#axdlg .lin .b{min-height:48px;font-size:15.5px;border-radius:12px}#axdlg .axerro{min-height:0;color:var(--cr)}#axdlg .axerro:empty{display:none}
 </style>
-<link rel="stylesheet" href="app/vidro.css?v=2.3.6">
-<link rel="stylesheet" href="app/gota.css?v=2.3.6">
+<link rel="stylesheet" href="app/vidro.css?v=2.4.0">
+<link rel="stylesheet" href="app/gota.css?v=2.4.0">
+<link rel="stylesheet" href="app/equipe.css?v=2.4.0">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute;display:block!important" aria-hidden="true"><defs></defs><symbol id="ax" viewBox="0 0 48 48"><path d="M9.374 7.558L19.125 7.558C20.287 7.558 21.421 10.139 22.275 14.727C23.425 20.909 24.575 27.091 25.725 33.273C26.579 37.861 27.713 40.442 28.875 40.442L19.125 40.442C17.962 40.442 16.828 37.861 15.975 33.273C14.825 27.091 13.674 20.909 12.524 14.727C11.671 10.139 10.537 7.558 9.374 7.558Z" fill="#3a1cc0"/><path d="M28.875 7.558L38.626 7.558C39.788 7.558 40.922 10.139 41.776 14.727C43.234 22.566 44.693 30.405 46.151 38.243C46.388 39.519 45.637 40.442 44.361 40.442L39.008 40.442C37.733 40.442 36.638 39.519 36.4 38.243C34.942 30.405 33.484 22.566 32.025 14.727C31.172 10.139 30.038 7.558 28.875 7.558Z" fill="#c4185c"/><path d="M9.374 7.558L19.125 7.558C17.962 7.558 16.828 10.139 15.975 14.727C14.516 22.566 13.058 30.405 11.6 38.243C11.362 39.519 10.267 40.442 8.992 40.442L3.639 40.442C2.363 40.442 1.612 39.519 1.849 38.243C3.307 30.405 4.766 22.566 6.224 14.727C7.078 10.139 8.212 7.558 9.374 7.558Z" fill="#6a48ff"/><path d="M28.875 7.558L38.626 7.558C37.463 7.558 36.329 10.139 35.476 14.727C34.326 20.909 33.175 27.091 32.025 33.273C31.172 37.861 30.038 40.442 28.875 40.442L19.125 40.442C20.287 40.442 21.421 37.861 22.275 33.273C23.425 27.091 24.575 20.909 25.725 14.727C26.579 10.139 27.713 7.558 28.875 7.558Z" fill="#ff3f7f"/></symbol><symbol id="sb" viewBox="343 249 282 252"><path d="M391 333h38v166h-38z" fill="currentColor"/><path d="M438.667 286h38.5v213h-38.5z" fill="currentColor"/><path d="M486.833 392.5l41-35.5v142h-41z" fill="currentColor"/><path d="M537.5 251 577 286v213h-39.5z" fill="currentColor"/><path d="M344.5 406.5 482 270 623 407.5h-32L482.300 299 375 406.500z" fill="#f15a29"/></symbol><linearGradient id="gvis" x1="0" y1="0" x2="0" y2="1"><stop style="stop-color:var(--s1)"/><stop offset="1" style="stop-color:var(--s1);stop-opacity:.15"/></linearGradient></svg>
@@ -625,15 +626,16 @@ html[data-an="3"] :is(.hb i b,.avbr i){animation:estica calc(.7s*var(--ve,1)) cu
 <div id="pop"></div><dialog id="dlg"><div id="dc"></div></dialog>
 <dialog id="pal" aria-label="Busca rápida"><div><div class="palb"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.800 4.500a6.300 6.300 0 1 0 0 12.600 6.300 6.300 0 0 0 0-12.600zM15.500 15.500L20 20"/></svg><input id="busca" type="search" autocomplete="off" placeholder="Cliente, produto, venda ou função" aria-label="Buscar cliente, produto, venda ou função" aria-controls="palr"><kbd>Esc</kbd></div><div id="palr"></div><div class="palf"><span><kbd>↑</kbd><kbd>↓</kbd>escolher</span><span><kbd>Enter</kbd>abrir</span></div></div></dialog>
 <div id="aviso" role="status"></div><div id="tt" popover="manual" role="tooltip"></div>
-<script src="config.js?v=2.3.6"></script>
-<script src="api.js?v=2.3.6"></script>
-<script src="ajuda.js?v=2.3.6"></script>
-<script src="app/entrada.js?v=2.3.6"></script>
-<script src="app/vidro.js?v=2.3.6"></script>
-<script src="aparencia.js?v=2.3.6"></script>
-<script src="app/icones.js?v=2.3.6"></script>
-<script src="app/formas.js?v=2.3.6"></script>
-<script src="app/gota.js?v=2.3.6"></script>
+<script src="config.js?v=2.4.0"></script>
+<script src="api.js?v=2.4.0"></script>
+<script src="ajuda.js?v=2.4.0"></script>
+<script src="app/entrada.js?v=2.4.0"></script>
+<script src="app/vidro.js?v=2.4.0"></script>
+<script src="aparencia.js?v=2.4.0"></script>
+<script src="app/icones.js?v=2.4.0"></script>
+<script src="app/formas.js?v=2.4.0"></script>
+<script src="app/gota.js?v=2.4.0"></script>
+<script src="app/equipe.js?v=2.4.0"></script>
 <script>
 {
 /* ---------- utilitários ---------- */
@@ -762,7 +764,7 @@ function novo(){let id=0;return{
  log:LOG.map(([d,h,q,k,t])=>({d,h,q,k,t})),ea:'p',ep:1001,em:'',ef:{q:'',k:'',s:'',l:''},cg:{s:'n',st:0,it:{},mo:''},eq:{m:'g',q:'',s:[9001,1001,5001,3001]},tb:{},mo:{k:'cfg',id:null,ab:0,r:null,mu:[],li:{},ln:{},q:'',q2:'',cp:'',op:'c',at:true,st:'',de:'',ate:'',mc:false,sel:[]},rq:{k:'',g:'',q:'',per:'t',o:null,o2:'',md:0,fx:{},de:'',ate:'',dk:'',ft:null,qb:'',nd:'',dd:'',fav:['res','luc','rec','inv']},
  pag:APG.map(([fo,dc,ca,ve,x],i)=>({id:900+i,fo,dc,ca,d:mais(ve,-30)>HOJE?HOJE:mais(ve,-30),ve,x:Math.round(x*100),st:'a'})),bco:[{n:'Conta corrente',x:8430000},{n:'Aplicação',x:3000000}],pf:{v:'a',per:'t',ca:'',q:''},ps:[],kd:{k:'c',id:null,ab:0,q:'',cp:'',op:'c',at:true,mc:false,dr:{},ln:{}},cv:{},np:[],cl:JSON.parse(JSON.stringify(CLX))}}
 let S=novo(), D=null, U=null, busy=false;
-let ub='Bruno',quemE='Helena';const AX={eDono:()=>false,descDe:()=>5};let eu=()=>ub, cl=porCod(()=>S.cli), ab=c=>c.ct.filter(x=>x.st=='a').sort((a,b)=>a.ve<b.ve?-1:1);
+let ub='Bruno',quemE='Helena';const AX={eDono:()=>false,descDe:()=>5,pode:()=>true,so:l=>l};let eu=()=>ub, cl=porCod(()=>S.cli), ab=c=>c.ct.filter(x=>x.st=='a').sort((a,b)=>a.ve<b.ve?-1:1);
 
 /* ---------- regras ---------- */
 // conta trazida do sistema antigo não tem número de venda: vale a data em que foi feita
@@ -775,14 +777,16 @@ function tot(v){const l=v.itens.map(i=>{const b=Math.round(i.q*i.pr);return{...i
  l.forEach((x,k)=>{const q=k==l.length-1?r:(s?Math.round(dg*x.l/s):0);r-=q;x.f=x.l-q});return{l,b:soma(l,x=>x.b),s,dg,t:s-dg,cu:soma(l,x=>x.cu)}}
 const mg=(r,c)=>c?(r/c-1)*100:0, prazo=v=>soma(v.pays.filter(p=>p.t=='cr'||p.t=='bo'),p=>p.x);
 // numa correção, a conta da venda original não conta contra o limite, e o que já foi aceito nela não pede liberação de novo
+// liberação por período: o gerente deixa o cliente comprar até um valor, mesmo devendo. Quem liberou não usa
+const perDe=c=>S.per?.find(x=>x.c==c&&x.ate>=HOJE);
 function credito(v,x,quem){const c=cl(v.cli),p=pos(c),o=v.cor&&vnd(v.cor.n),mm=o&&o.cli==c.c;if(mm)p.ab-=soma(c.ct.filter(y=>y.st=='a'&&o.ct.includes(y.id)),y=>y.x);
- const rest=c.lim-p.ab,mo=[],ja=mm&&x<=soma(o.pays.filter(y=>y.t=='cr'||y.t=='bo'),y=>y.x);
- if(x>0){if(c.c==1000)mo.push('Venda a prazo exige um cliente cadastrado');else if(!ja){if(p.at>c.d)mo.push(`Atraso de ${p.at} dias, acima dos ${c.d} permitidos`);if(x>rest)mo.push(`Valor a prazo de ${brl(x)} acima do limite restante de ${brl(rest)}`)}}
+ const rest=c.lim-p.ab,mo=[],cr=[],pr=perDe(c.c),usP=pr?pr.x-pr.us+(mm&&`${o.d} ${o.h}`>=pr.em?prazo(o):0):0;let per=null;const ja=mm&&x<=soma(o.pays.filter(y=>y.t=='cr'||y.t=='bo'),y=>y.x);
+ if(x>0){if(c.c==1000)mo.push('Venda a prazo exige um cliente cadastrado');else if(c.rs){if(v.pl)mo.push(...v.pl)}else if(!ja){if(p.at>c.d)cr.push(`Atraso de ${p.at} dias, acima dos ${c.d} permitidos`);if(x>rest)cr.push(`Valor a prazo de ${brl(x)} acima do limite restante de ${brl(rest)}`);if(cr.length){if(pr&&!pr.eu&&x<=usP)per=pr;else mo.push(...cr)}}}
  // desconto já aceito só vale para o mesmo produto, até a quantidade que teve esse desconto
  const qp=(l,g,p,x)=>soma(l.filter(i=>i.p==p&&dEf(i)+g>=x-1e-9),i=>i.q),ac=i=>{const x=dEf(i)+v.desc;return !!o&&qp(v.itens,v.desc,i.p,x)<=qp(o.l,o.desc,i.p,x)+1e-9},mx=dmF(quem),li=v.itens.filter(i=>!ac(i)),d=Math.max(0,v.itens.length?0:v.desc,...li.map(i=>dEf(i)+v.desc));if(d>mx)mo.push(`Desconto de ${dec(d)}% acima dos ${qtd(mx)}% do perfil`);
  // a dona segue só o próprio limite; os demais seguem também o do produto, do cliente e da condição
  else if(!AX.eDono(quem))for(const i of li){const[lm,q]=dmI(i.p,v,x>0),e=dEf(i)+v.desc;if(e>lm+1e-9){mo.push(`Desconto de ${dec(e)}% em ${pd(i.p).n}, acima dos ${qtd(lm)}% ${q}`);break}}
- return{c,p,rest,mo,bloq:x>0&&c.c==1000}}
+ return{c,p,rest,mo,per,usP,bloq:x>0&&c.c==1000}}
 function concluir(v){const T=tot(v),c=cl(v.cli),x=prazo(v),pg=pagos(v,T.t),o=v.cor&&vnd(v.cor.n),an=o&&{...o};
  if(o)desfaz(o,v.cor.mo,'Correção',v.cor.q);
  const n=o?o.n:S.nv++,nm='Venda '+nmil(n),ct=[],l=T.l.map(({p,q,pr,d,b,f,cu,cun,gr,pt})=>({p,q,pr,d,b,f,cu,cun:cun??pd(p).cu,k:pd(p).k,...(gr?{gr}:{}),...(pt?{pt}:{}),pc:pcO({p,t:x?'cr':'di',cnd:v.cnd,vd:v.vend,cli:c.c})}));
@@ -839,7 +843,7 @@ function morfa(o,n){let x=o.firstChild,y=n.firstChild,py;
   x=x.nextSibling}
  while(x){const q=x.nextSibling;x.remove();x=q}}
 // no celular, as duplicatas têm nome curto: A receber e A pagar. Só troca quando o texto inteiro é o nome
-const CEL=matchMedia('(max-width:959px)'), nomeCel=h=>CEL.matches?String(h).replace(/>(\s*)(Ver |Abrir )?duplicatas a (receber|pagar)(\s*)</gi,(m,a,v,q,b)=>`>${a}${v?v+'a':'A'} ${q}${b}<`).replace(/(aria-label|data-dicac)="Duplicatas a (receber|pagar)\b/g,'$1="A $2'):h;
+const CEL=matchMedia('(max-width:959px)'), nomeCel=h=>(h=AX.limpa?.(h)??h,CEL.matches)?String(h).replace(/>(\s*)(Ver |Abrir )?duplicatas a (receber|pagar)(\s*)</gi,(m,a,v,q,b)=>`>${a}${v?v+'a':'A'} ${q}${b}<`).replace(/(aria-label|data-dicac)="Duplicatas a (receber|pagar)\b/g,'$1="A $2'):h;
 CEL.addEventListener('change',()=>{if(document.documentElement.dataset.ok&&!document.querySelector('dialog[open]'))tudo()});
 function paint(el,h,tela){const a=document.activeElement,dn=a&&el.contains(a),id=dn&&a.id,da=dn&&a.dataset.a,dv=dn&&a.dataset.v,tx=dn&&a.matches('input:not([type=checkbox]),textarea')?a.value:null,p=tx!=null?a.selectionStart:0;h=nomeCel(pre(h));
  if(tela!=null&&el.dataset.tela!==tela){el.dataset.tela=tela;el.innerHTML=h;AJ.poe?.(el);el.id=='main'&&window.AXIS_VIDRO?AXIS_VIDRO.entra(el):mexeu(el,[{opacity:0,transform:'translateY(6px)'},{}],180)}else{const t=document.createElement('template');t.innerHTML=h;AJ.poe?.(t.content);morfa(el,t.content)}
@@ -899,7 +903,7 @@ function venda(){const v=S.v,T=tot(v),g=S.m=='g',k=credito(v,T.t,eu()),c=k.c,o=v
  ${T.l.length?`<div class="brv"><div><small>${T.l.length} ${T.l.length==1?'item':'itens'}</small><b data-pul>${brl(T.t)}</b></div><button class="b go" data-a="fim">Receber</button></div>`:''}<section class="tot vt"><div><small>${o?'Total da correção':g?'Total da pré-venda':'Total a pagar'}</small><div class="t">${din(T.t)}</div></div>
  <div class="rs">${[['Nº itens',T.l.length],['Qtde itens',qtd(r3(soma(T.l,x=>x.q)))],['Produtos',num(T.b)],['Descontos',(T.b-T.t?'−':'')+num(T.b-T.t)],o&&['Venda original',num(o.t)],...(g?[['Custo',num(T.cu)],['Margem',dec(mg(T.t,T.cu))+'%']]:[])].filter(Boolean).map(([n,x])=>`<div ${n=='Margem'?`data-dica="${MARG}"`:''}><small>${n}</small><b data-pul>${x}</b></div>`).join('')}</div>
  ${btn('fim','<kbd>F11</kbd>'+(o?'Concluir correção':g?'Encerra':'Encerrar venda'),'go','',T.l.length?'':'disabled')}
- ${c.c!=1000?(()=>{const us=c.lim-k.rest,p=x=>c.lim?Math.max(0,Math.min(100,x/c.lim*100)):0,fi=k.rest-T.t;return `<div class="crd"><b>Crédito do cliente</b>${k.mo.length?et('cr','A prazo pede liberação'):et('ok','Pode comprar a prazo')}<div class="lim ${fi<0?'x':''}" role="img" aria-label="${dec(p(us),0)}% do limite usado"><i class="u" style="width:${p(us)}%"></i><i class="n" style="width:${Math.min(100-p(us),p(T.t))}%"></i></div><small>${!T.t?`Limite de ${num(c.lim)}`:fi<0?`A prazo, esta venda passa ${num(-fi)} do limite`:`A prazo, esta venda deixa ${num(fi)} de limite`}</small><div class="l"><span>Limite restante</span><span>${num(k.rest)}</span></div><div class="l"><span>Vencido</span><span>${num(k.p.ve)}</span></div><button class="lk" data-a="conta" data-v="${c.c}">Abrir conta do cliente</button></div>`})():''}</section></div>`}
+ ${c.c!=1000&&!c.rs?(()=>{const us=c.lim-k.rest,p=x=>c.lim?Math.max(0,Math.min(100,x/c.lim*100)):0,fi=k.rest-T.t;return `<div class="crd"><b>Crédito do cliente</b>${k.mo.length?et('cr','A prazo pede liberação'):et('ok',k.per?`Liberado até ${dm(k.per.ate).slice(0,5)}`:'Pode comprar a prazo')}<div class="lim ${fi<0?'x':''}" role="img" aria-label="${dec(p(us),0)}% do limite usado"><i class="u" style="width:${p(us)}%"></i><i class="n" style="width:${Math.min(100-p(us),p(T.t))}%"></i></div><small>${k.per?`A prazo, ainda pode comprar ${num(k.usP)}`:!T.t?`Limite de ${num(c.lim)}`:fi<0?`A prazo, esta venda passa ${num(-fi)} do limite`:`A prazo, esta venda deixa ${num(fi)} de limite`}</small><div class="l"><span>Limite restante</span><span>${num(k.rest)}</span></div><div class="l"><span>Vencido</span><span>${num(k.p.ve)}</span></div><button class="lk" data-a="conta" data-v="${c.c}">Abrir conta do cliente</button></div>`})():''}</section></div>`}
 
 /* ---------- cabeça das telas: um número principal e o que o explica ---------- */
 const cabn=(r,v,s,l,x='')=>`<section class="qd cbn"><div class="cb1"><small>${r}</small><div class="cbv">${v}</div>${s?`<p>${s}</p>`:''}</div><div class="cb2">${l.filter(Boolean).map(([n,v,s,k,d])=>`<div class="${k||''}" ${d?`data-dica="${d}"`:''}><small>${n}</small><b data-pul>${v}</b>${s?`<small>${s}</small>`:''}</div>`).join('')}</div>${x?`<div class="cb3">${x}</div>`:''}</section>`;
@@ -911,7 +915,7 @@ const passos=(n,t)=>`<div class="psx" role="img" aria-label="${n} de ${t}">${Arr
 const grupoP=x=>x.ve<HOJE?'Vencidas':x.ve==HOJE?'Vencem hoje':x.ve<=mais(HOJE,7)?'Próximos 7 dias':'Depois';
 /* ---------- celular: cada linha de tabela vira um cartão, com o nome da coluna junto do dado ---------- */
 const cel7=matchMedia('(max-width:700px)');
-function rotula(){if(!cel7.matches)return;const ti0=$('#trilha').dataset.t,h0=$('#main>.lin h1');if(h0)h0.classList.toggle('rep',h0.textContent.trim()==ti0);for(const t of document.querySelectorAll('#main .scroll>table,#dc .scroll>table')){const hs=[...t.querySelectorAll('thead th')].map(h=>[h.textContent.trim(),h.classList.contains('r')]);if(hs.length<4||t.closest('.ven')||t.closest('.bal .vd,.dvl')||t.classList.contains('cat'))continue;t.classList.add('crt');
+function rotula(){AX.custos?.();if(!cel7.matches)return;const ti0=$('#trilha').dataset.t,h0=$('#main>.lin h1');if(h0)h0.classList.toggle('rep',h0.textContent.trim()==ti0);for(const t of document.querySelectorAll('#main .scroll>table,#dc .scroll>table')){const hs=[...t.querySelectorAll('thead th')].map(h=>[h.textContent.trim(),h.classList.contains('r')]);if(hs.length<4||t.closest('.ven')||t.closest('.bal .vd,.dvl')||t.classList.contains('cat'))continue;t.classList.add('crt');
   let ti=hs.findIndex(([n])=>/^(produto|nome|fornecedor|cliente|lançamento|descrição|forma|arquivo|operação|categoria|razão social)/i.test(n));if(ti<0)ti=hs.findIndex(([n,r])=>n&&!r&&!/^(código|data|hora|nota|cód|emissão|vencimento|pago em)/i.test(n));if(ti<0)ti=hs.findIndex(([n])=>n);
   let vi=-1;hs.forEach(([n,r],i)=>{if(r&&/^(valor|total|subtotal|preço|p\. ?venda|saldo|esperado|em aberto|a pagar)/i.test(n)&&(vi<0||/^(valor|total)$/i.test(n)))vi=i});if(vi<0)hs.forEach(([n,r],i)=>{if(r&&n)vi=i});
   for(const tr of t.querySelectorAll('tbody tr,tfoot tr')){let c=0;for(const d of tr.children){const n=+d.getAttribute('colspan')||1,i=c;c+=n;if(n>1||!hs[i]){d.classList.add('in');continue}const vz=!d.textContent.trim()&&!d.querySelector('input,select,svg,button');d.dataset.l=i==ti||i==vi?'':hs[i][0];d.classList.toggle('vz0',vz);if(i==ti)d.classList.add('tt');else if(i==vi)d.classList.add('vp');else if(!hs[i][0]&&d.querySelector('input[type=checkbox]'))d.classList.add('ck1');else if(d.querySelector('.c'))d.classList.add('cp')}
@@ -928,29 +932,29 @@ const FALAR=[['venda','Vender','vender '],['livro','Receber','receber do @'],['l
 const fala=()=>`<section class="fala"><button type="button" class="fl1" data-a="falar" data-v="">${ic('ia')}<span>O que você precisa fazer?</span></button><div class="fl2">${FALAR.map(([i,n,t])=>`<button type="button" data-a="falar" data-v="${t}">${ic(i)}<span>${n}</span></button>`).join('')}</div></section>`;
 // atalhos do ícone do aplicativo
 addEventListener('load',()=>{const v=(location.search.match(/[?&]ir=(vender|receber|falar)\b/)||[])[1];if(!v)return;v=='falar'?A.falar(''):A.ir(v=='vender'?'venda':'conta');tudo()});
-function conta(){const c=cl(S.cc),p=pos(c),g=S.m=='g',D2=dist(),rest=c.lim-p.ab,us=c.lim?p.ab/c.lim*100:0;
+function conta(){const c=cl(S.cc),p=pos(c),so1=!AX.pode('receber2'),adm=AX.pode('admin'),g=S.m=='g',D2=dist(),rest=c.lim-p.ab,us=c.lim?p.ab/c.lim*100:0;
  const PO=new Map,po=x=>{let v=PO.get(x);if(!v)PO.set(x,v=pos(x));return v},cf=sem(S.cf),og=S.cog||'',vo=x=>og?soma(ab(x).filter(y=>orR(y,og)),y=>y.x):po(x).ab,mk=S.cli.flatMap(x=>x.ct.filter(y=>y.st=='a'&&(y.al||y.de))),li=S.cli.filter(x=>x.c!=1000&&(!S.ca||po(x).ve)&&(!og||vo(x))&&(!cf||sem(x.n+x.c).includes(cf)));
  const forms=`<div class="tot rcb"><h2>Receber</h2><label>Quanto o cliente pagou?<input class="c gv" id="val" data-i="val" inputmode="decimal" autocomplete="off" placeholder="0,00" value="${esc(S.val)}"></label><div class="lin at2">${btn('tudo','Valor total: '+brl(D2.tot),'','',D2.sel.length?'':'disabled')}${p.ve&&p.ve<p.ab?btn('svenc','Só o vencido'):''}</div><div class="rps" role="radiogroup" aria-label="Forma de pagamento">${FPC(S.fp,'fpg')}</div>${S.fp=='ch'?chF(S.ch??={},'chr',''):''}${g&&+cfV('dmx',5)?`<label>Desconto %, até ${qtd(+cfV('dmx',5))}<input class="c" id="dsp" data-i="dsp" inputmode="decimal" value="${S.dsp?qtd(S.dsp):''}"></label>`:''}${cfV('dant')||cfV('aba')?`<label class="ck"><input type="checkbox" id="dsa" data-i="dsa" ${S.dsa?'checked':''}>Desconto por antecipação</label>`:''}${soma(D2.sel,dscX)?`<small>Desconto de ${brl(soma(D2.sel,dscX))}, só nas contas pagas por inteiro.</small>`:''}
- ${g?`<label class="ck"><input type="checkbox" id="disp" data-i="disp" ${S.disp?'checked':''}>Dispensar juros</label>${S.disp?`<label>Motivo da dispensa<input class="c" id="mot" data-i="mot" value="${esc(S.mot)}"></label>`:''}`:''}
+ ${g&&adm?`<label class="ck"><input type="checkbox" id="disp"data-i="disp" ${S.disp?'checked':''}>Dispensar juros</label>${S.disp?`<label>Motivo da dispensa<input class="c" id="mot" data-i="mot" value="${esc(S.mot)}"></label>`:''}`:''}
  ${D2.pg&&D2.pg<D2.min?et('wa','Mínimo '+brl(D2.min)+' (juros)'):''}${D2.so?et('wa','Troco de '+brl(D2.so)):''}
  ${D2.pg>=D2.min&&D2.pg<D2.tot?`<label>O que sobra (${brl(D2.tot-D2.pg)})<select class="c" id="rest" data-i="rest"><option value="m" ${S.rest=='m'?'selected':''}>Mantém o vencimento<option value="r" ${S.rest=='r'?'selected':''}>Novo prazo de 30 dias</select></label>`:''}
  ${D2.pg>=D2.min?`<small>${brl(D2.J)} de juros e ${brl(D2.pg-D2.J-D2.so)} de dívida.</small>`:''}
  ${btn('receber','<kbd>F11</kbd>Baixar recebimento','go','',D2.pg>=D2.min&&D2.sel.length&&!(S.disp&&!S.mot.trim())&&!(S.fp=='ch'&&!chOk(S.ch))?'':'disabled')}</div>`;
- const lo=[...li].sort((a,b)=>(og?0:po(b).ve-po(a).ve)||vo(b)-vo(a)),nv=S.cli.filter(x=>x.c!=1000&&po(x).ve).length;return `<div class="ct ctn"><section class="lista ${og?'og':''}"><div class="lh"><small>${og?'A receber, '+ORR.find(o=>o[0]==og)[1].toLowerCase():'Todos os clientes devem'}</small><b>${brl(soma(S.cli,vo))}</b></div>${mk.length||og?`<select class="c" id="cog" data-i="cog" aria-label="Origem da conta"><option value="">Todas as origens${ORR.filter(([k])=>k==og||mk.some(y=>orR(y,k))).map(([k,n])=>`<option value="${k}" ${og==k?'selected':''}>${n}: ${brl(soma(mk.filter(y=>orR(y,k)),y=>y.x))}`).join('')}</select>`:''}<input class="c" id="cf" data-i="cf" type="search" placeholder="Procurar cliente" aria-label="Procurar cliente" value="${esc(S.cf)}"><label class="ck pfi"><input type="checkbox" id="ca" data-i="ca" ${S.ca?'checked':''}><span>Só com atraso</span><small>${nv}</small></label>${lo.slice(0,lim('conta')).map(x=>{const q=po(x);return `<button class="it ${x.c==S.cc?'on':''}" data-a="conta" data-v="${x.c}">${ava(x.n,q.at>x.d?'cr':q.ve?'wa':'')}<span class="in1"><b>${esc(x.n)}</b><small class="${q.at>x.d?'cr':q.ve?'wa':''}">${q.ve?`Atraso ${q.at} ${q.at==1?'dia':'dias'}`:q.ab?'Em dia':'Sem dívida'}</small></span>${vo(x)?`<span class="iv">${num(vo(x))}</span>`:''}</button>`}).join('')||'<p class="mut">Nenhum cliente encontrado.</p>'}${vmais('conta',lo.length)}</section>
- <section><header class="pes">${ava(c.n,p.at>c.d?'cr':p.ve?'wa':'').replace('class="av','class="av g')}<div><h1>${esc(c.n)}</h1><p class="mut">Código ${c.c}, ${esc(c.b)}</p></div><span class="fim lin">${g?btn('kfic','Abrir cadastro','','c'+c.c):''}${btn('vpara','Vender','',c.c,'data-dica="Começar uma venda para este cliente"')}${g?btn('perg','Resumir','','cliente','data-dica="Pedir ao assistente um resumo desta conta"'):''}</span></header>${lst('c'+c.c+'obs').map(o=>`<div class="avs">${et('wa',o[2]?'Cobrança':'Aviso')}<span>${esc(o[0])}</span></div>`).join('')}
+ const lo=[...li].sort((a,b)=>(og?0:po(b).ve-po(a).ve)||vo(b)-vo(a)),nv=S.cli.filter(x=>x.c!=1000&&po(x).ve).length;return `<div class="ct ctn"><section class="lista ${og?'og':''}">${so1?'<div class="lh"><small>Escolha o cliente para ver a conta</small></div>':`<div class="lh"><small>${og?'A receber, '+ORR.find(o=>o[0]==og)[1].toLowerCase():'Todos os clientes devem'}</small><b>${brl(soma(S.cli,vo))}</b></div>`}${mk.length||og?`<select class="c" id="cog" data-i="cog" aria-label="Origem da conta"><option value="">Todas as origens${ORR.filter(([k])=>k==og||mk.some(y=>orR(y,k))).map(([k,n])=>`<option value="${k}" ${og==k?'selected':''}>${n}: ${brl(soma(mk.filter(y=>orR(y,k)),y=>y.x))}`).join('')}</select>`:''}<input class="c" id="cf" data-i="cf" type="search" placeholder="Procurar cliente" aria-label="Procurar cliente" value="${esc(S.cf)}">${so1?'':`<label class="ck pfi"><input type="checkbox" id="ca" data-i="ca" ${S.ca?'checked':''}><span>Só com atraso</span><small>${nv}</small></label>`}${lo.slice(0,lim('conta')).map(x=>{const q=po(x);return `<button class="it ${x.c==S.cc?'on':''}" data-a="conta" data-v="${x.c}">${so1?ava(x.n):ava(x.n,q.at>x.d?'cr':q.ve?'wa':'')}<span class="in1"><b>${esc(x.n)}</b><small class="${so1?'':q.at>x.d?'cr':q.ve?'wa':''}">${so1?esc(x.b||'Código '+x.c):q.ve?`Atraso ${q.at} ${q.at==1?'dia':'dias'}`:q.ab?'Em dia':'Sem dívida'}</small></span>${vo(x)&&!so1?`<span class="iv">${num(vo(x))}</span>`:''}</button>`}).join('')||'<p class="mut">Nenhum cliente encontrado.</p>'}${vmais('conta',lo.length)}</section>${c.rs||c.c==1000?`<section><div class="vz">${ic('livro')}<b>${S.cb?'Buscando a conta':'Nenhum cliente escolhido'}</b><span>${S.cb?'Um instante.':'Procure o nome na lista e toque nele.'}</span></div></section></div>`:`
+ <section><header class="pes">${ava(c.n,p.at>c.d?'cr':p.ve?'wa':'').replace('class="av','class="av g')}<div><h1>${esc(c.n)}</h1><p class="mut">Código ${c.c}, ${esc(c.b)}</p>${perDe(c.c)?et('ok',`Liberado até ${dm(perDe(c.c).ate)}`):''}</div><span class="fim lin">${g?btn('kfic','Abrir cadastro','','c'+c.c):''}${btn('vpara','Vender','',c.c,'data-dica="Começar uma venda para este cliente"')}${g?btn('perg','Resumir','','cliente','data-dica="Pedir ao assistente um resumo desta conta"'):''}</span></header>${lst('c'+c.c+'obs').map(o=>`<div class="avs">${et('wa',o[2]?'Cobrança':'Aviso')}<span>${esc(o[0])}</span></div>`).join('')}
  ${cabn('Em aberto',din(p.ab),p.at>c.d?`<span class="ruim">Atraso de ${p.at} dias</span>, acima dos ${c.d} permitidos`:p.ve?`Atraso de ${p.at} dias, dentro dos ${c.d} permitidos`:p.ab?'Em dia':'Nada a receber',[['Vencido',num(p.ve),'',p.ve?'cr':''],['Juros até hoje',num(p.ju)],['Limite restante',num(rest),'',rest<0?'cr':'','O que ainda pode comprar a prazo.']],barLim(c,p))}
- ${tabs('ab',S.ab,[['aberto','Em aberto'],['extrato','Extrato'],...(g?[['cad','Crédito']]:[])])}<div class="vista" data-vi="${S.cc}${S.ab}">
- ${S.ab=='aberto'?`<div class="rc"><div class="qd" style="padding-top:0"><div class="scroll"><table><thead><tr><th><th>Documento<th>Vencimento<th class="r">Valor<th class="r">Juros<th class="r">Será pago<th class="r">Fica</thead><tbody>${D2.a.map(x=>{const on=D2.sel.includes(x),q=D2.m[x.id]||0,ok=D2.pg>=D2.min;return `<tr><td><input type="checkbox" id="s${x.id}" data-i="cs" data-v="${x.id}" aria-label="Incluir ${x.v==null?nvd(x):'venda '+x.v}" ${on?'checked':''}><td>${nvd(x)}${x.pai?' <small>restante</small>':''}${etR(x)?`<br>${etR(x)}`:''}<td>${dm(x.ve)}${vencida(x)?`<small class="q">há ${dias(x.ve,HOJE)} dias</small>`:''}<td class="r">${num(x.x)}<td class="r">${num(on&&S.disp?0:juros(x))}<td class="r">${on&&ok&&q?'<b>'+num(q)+'</b>':''}<td class="r">${on&&ok?num(q&&q>=neX(x)?0:x.x-q):''}`}).join('')||'<tr><td colspan="8" class="mut" style="padding:24px 8px">Nenhuma conta em aberto.'}</tbody>${D2.sel.length?`<tfoot><tr><td colspan="3">${D2.sel.length} selecionadas<td class="r">${num(D2.tot-D2.J)}<td class="r">${num(D2.J)}<td class="r">${D2.pg>=D2.min?num(D2.pg-D2.J-D2.so):''}<td class="r">${D2.pg>=D2.min?num(D2.tot-D2.pg+D2.so):''}</tfoot>`:''}</table></div><p style="margin-block:10px"><small>Juros simples de ${dec2(+cfV('jur',.14))}% ao dia sobre o valor vencido${+cfV('mul',0)?`, mais multa de ${dec2(+cfV('mul',0))}%`:''}${+cfV('tol',0)?`, depois de ${qtd(+cfV('tol',0))} dias de tolerância`:''}. O pagamento cobre os juros e depois a conta mais antiga.</small></p>${btn('rep','<kbd>F3</kbd>Reparcelar selecionadas','','',D2.sel.length?'':'disabled')}</div>${forms}</div>`
+ ${tabs('ab',S.ab,[['aberto','Em aberto'],['extrato','Extrato'],...(g&&AX.pode('admin|credito')?[['cad','Crédito']]:[])])}<div class="vista" data-vi="${S.cc}${S.ab}">
+ ${S.ab=='aberto'?`<div class="rc"><div class="qd" style="padding-top:0"><div class="scroll"><table><thead><tr><th><th>Documento<th>Vencimento<th class="r">Valor<th class="r">Juros<th class="r">Será pago<th class="r">Fica</thead><tbody>${D2.a.map(x=>{const on=D2.sel.includes(x),q=D2.m[x.id]||0,ok=D2.pg>=D2.min;return `<tr><td><input type="checkbox" id="s${x.id}" data-i="cs" data-v="${x.id}" aria-label="Incluir ${x.v==null?nvd(x):'venda '+x.v}" ${on?'checked':''}><td>${nvd(x)}${x.pai?' <small>restante</small>':''}${etR(x)?`<br>${etR(x)}`:''}<td>${dm(x.ve)}${vencida(x)?`<small class="q">há ${dias(x.ve,HOJE)} dias</small>`:''}<td class="r">${num(x.x)}<td class="r">${num(on&&S.disp?0:juros(x))}<td class="r">${on&&ok&&q?'<b>'+num(q)+'</b>':''}<td class="r">${on&&ok?num(q&&q>=neX(x)?0:x.x-q):''}`}).join('')||'<tr><td colspan="8" class="mut" style="padding:24px 8px">Nenhuma conta em aberto.'}</tbody>${D2.sel.length?`<tfoot><tr><td colspan="3">${D2.sel.length} selecionadas<td class="r">${num(D2.tot-D2.J)}<td class="r">${num(D2.J)}<td class="r">${D2.pg>=D2.min?num(D2.pg-D2.J-D2.so):''}<td class="r">${D2.pg>=D2.min?num(D2.tot-D2.pg+D2.so):''}</tfoot>`:''}</table></div><p style="margin-block:10px"><small>Juros simples de ${dec2(+cfV('jur',.14))}% ao dia sobre o valor vencido${+cfV('mul',0)?`, mais multa de ${dec2(+cfV('mul',0))}%`:''}${+cfV('tol',0)?`, depois de ${qtd(+cfV('tol',0))} dias de tolerância`:''}. O pagamento cobre os juros e depois a conta mais antiga.</small></p>${btn('rep','<kbd>F3</kbd>Reparcelar selecionadas','','',D2.sel.length?'':'disabled')}</div>${AX.pode('caixa')?forms:''}</div>`
  :S.ab=='extrato'?`<div class="qd scroll"><table><thead><tr><th>Data<th>Lançamento<th>Por<th class="r">Valor<th></thead><tbody>${c.ex.map((e,i)=>`<tr><td>${dm(e.d)}<td>${esc(e.t)}<td>${esc(e.q||'')}<td class="r">${e.x==null?'':num(e.x)}<td class="r">${e.ids&&!e.es&&e.fi.every(f=>c.ct.find(x=>x.id==f)?.st=='a')&&!comDev(e)?`<button class="lk" data-a="est" data-v="${i}">Estornar</button>`:e.es?'<small>estornado</small>':comDev(e)?'<small>venda com devolução</small>':''}`).join('')||'<tr><td colspan="5" class="mut">Sem lançamentos.'}</tbody></table></div><p style="margin-top:8px"><small>Nada é apagado. Um estorno aparece como nova linha, com autor e motivo.</small></p>`
- :`<div class="cab"><label>Limite de crédito<input class="c" id="lim" data-i="lim" inputmode="decimal" value="${num(c.lim)}"></label><label>Dias de atraso permitidos<input class="c" id="ld" data-i="ld" inputmode="numeric" value="${c.d}"></label></div><p style="margin-top:12px">Comprou ${brl(c.t)} em 12 meses, média de ${brl(Math.round(c.t/12))} por mês.</p>`}</div></section></div>`}
+ :`<div class="cab"><label>Limite de crédito<input class="c" id="lim" data-i="lim" inputmode="decimal" value="${num(c.lim)}"></label><label>Dias de atraso permitidos<input class="c" id="ld" data-i="ld" inputmode="numeric" value="${c.d}"></label></div><p style="margin-top:12px">Comprou ${brl(c.t)} em 12 meses, média de ${brl(Math.round(c.t/12))} por mês.</p>${AX.perC?.(c)||''}`}</div></section></div>`}`}
 
 /* ---------- caixa, notas e duplicatas a pagar ---------- */
 const P0=P.map(p=>({...p,lo:LOCS[p.k],fa:FAB[p.k],at:true})), sincP=()=>{P.length=P0.length;P.forEach((p,i)=>Object.assign(p,P0[i],S.pp[p.c]));S.np.forEach(n=>P.push({...n,...S.pp[n.c]}))}, poe=(c,o)=>{S.pp[c]={...S.pp[c],...o};sincP()};
 const nct=n=>n+(n==1?' conta':' contas'), FX=FP.slice(0,5), nf=f=>FP.find(x=>x[0]==f)[1], cxa=()=>S.tur.at(-1);
 const agora=()=>{S.rel+=3;return String(Math.floor(S.rel/60)).padStart(2,'0')+':'+String(S.rel%60).padStart(2,'0')};
-const lanca=(k,t,f,x)=>cxa().mv.unshift({h:agora(),k,t,f,x}), smv=(t,f,ks)=>soma(t.mv.filter(m=>m.f==f&&(!ks||ks.includes(m.k))),m=>m.x);
+const lanca=(k,t,f,x)=>cxa().mv.unshift({h:agora(),k,t,f,x}), smv=(t,f,ks)=>t.rs&&f=='di'&&!ks?1e12:soma(t.mv.filter(m=>m.f==f&&(!ks||ks.includes(m.k))),m=>m.x);
 const dif=t=>soma(FX,([f])=>t.cont[f]==null?0:t.cont[f]-smv(t,f)), falta=t=>FX.filter(([f])=>t.cont[f]==null&&smv(t,f));
-const cxOk=()=>{if(cxa().st=='a')return true;fechar();S.tela='caixa';avisa(S.dia?'O dia já foi encerrado. Reabra o dia para continuar.':'O caixa está fechado. Abra um novo turno para continuar.');return false};
+const cxOk=()=>{if(cxa().st=='a')return true;fechar();if(!AX.pode('caixa')){avisa(S.dia?'O dia já foi encerrado. Fale com a gerência.':'O caixa está fechado. Peça para quem cuida do caixa abrir um turno.');return false}S.tela='caixa';avisa(S.dia?'O dia já foi encerrado. Reabra o dia para continuar.':'O caixa está fechado. Abra um novo turno para continuar.');return false};
 // a direção recebe os turnos do mês: nas contas do dia entram só os de hoje e o que estiver aberto
 const turH=()=>S.tur.filter(t=>!t.dia||t.dia==HOJE||t.st=='a');
 const pab=()=>S.pag.filter(x=>x.st=='a').sort((a,b)=>a.ve<b.ve?-1:a.ve>b.ve?1:0), pven=()=>pab().filter(x=>x.ve<HOJE), pag7=()=>pab().filter(x=>x.ve>=HOJE&&x.ve<=mais(HOJE,7));
@@ -1021,7 +1025,7 @@ const ATAL=g=>[['Em qualquer tela',[['Buscar em tudo','Ctrl K'],['Voltar para a 
 const depoisF=v=>setTimeout(()=>{const p=$('#perg');p.value=v;p.focus();p.setSelectionRange(v.length,v.length);p.dispatchEvent(new Event('input',{bubbles:true}))},60);
 function janela(){if(D.t=='inst')return `<div class="alca"><h2>Instalar o Axis Manager</h2><button class="xis" data-a="fecha" aria-label="Fechar">${ic('x')}</button></div><p><b>No iPhone:</b> abra no Safari, toque em Compartilhar e em Adicionar à Tela de Início.</p><p><b>No Android:</b> abra o menu do Chrome e toque em Instalar aplicativo.</p><p class="mut">O aparelho precisa abrir o Axis Manager por um endereço seguro, com https.</p>`;const f=(D.f||'').trim(),h=(t,b)=>`<div class="alca"><h2>${t}</h2><button class="xis" data-a="fecha" data-v="x" aria-label="Fechar">${ic('x')}</button></div>${b}`;
  if(D.t=='ata')return h('Atalhos do teclado',`<div class="ata">${ATAL(S.m=='g').map(([t,l])=>`<section><b>${t}</b>${l.map(([n,k])=>`<div><span>${n}</span><kbd>${k}</kbd></div>`).join('')}</section>`).join('')}</div>`);
- if(D.t=='cli')return h('Escolher cliente',`<input class="c" type="search" id="df" data-i="df" autofocus placeholder="Nome ou código" aria-label="Procurar cliente"><div class="rol lista">${S.cli.filter(c=>c.at!==false&&sem(c.n+c.c).includes(sem(f))).map(c=>{const p=pos(c);return `<button data-a="pcli" data-v="${c.c}">${ava(c.n,p.at>c.d?'cr':p.ve?'wa':'')}<b>${esc(c.n)}</b><small>${esc(c.b)}${p.ab?`, deve ${num(p.ab)}`:''}${p.ve?`, atraso de ${p.at} dias`:''}</small></button>`}).join('')||'Nenhum cliente.'}</div>`);
+ if(D.t=='cli')return h('Escolher cliente',`<input class="c" type="search" id="df" data-i="df" autofocus placeholder="Nome ou código" aria-label="Procurar cliente"><div class="rol lista">${S.cli.filter(c=>c.at!==false&&sem(c.n+c.c).includes(sem(f))).map(c=>{const p=pos(c);return `<button data-a="pcli" data-v="${c.c}">${ava(c.n,p.at>c.d?'cr':p.ve?'wa':'')}<b>${esc(c.n)}</b><small>${esc(c.b)}${p.ab&&AX.pode('receber2')?`, deve ${num(p.ab)}`:''}${p.ve&&AX.pode('receber2')?`, atraso de ${p.at} dias`:''}</small></button>`}).join('')||'Nenhum cliente.'}</div>`);
  if(D.t=='prod'&&D.tc)return janProd(h,f);
  if(D.t=='prod'){const fs=sem(f),l=P.filter(p=>(!D.neg||S.es[p.c]<0)&&(!fs||sem(p.n+' '+p.c+' '+CAT[p.k]).includes(fs)));return h(D.neg?'Produtos com saldo negativo':'Consultar produto',`${D.neg?'<p>Vendidos sem compra lançada. Lance a nota do fornecedor ou faça uma contagem.</p>':''}<input class="c" type="search" id="df" data-i="df" autofocus placeholder="Nome, código ou categoria" aria-label="Procurar produto">${S.m=='g'?`<div>${btn('ptc','Todas as colunas')}</div>`:''}<div class="rol scroll"><table><thead><tr><th>Código<th>Produto<th class="r">Preço<th class="r">Saldo${S.m=='g'?'<th class="r" data-dica="Saldo menos o que está em pedido de venda.">Disponível<th class="r">Reposição<th class="r">Último custo<th class="r">Margem<th>Última compra':''}<th></thead><tbody>${l.slice(0,lim('dprod')).map(p=>`<tr><td class="mut">${p.c}<td>${esc(p.n)}<td class="r">${num(p.pr)}<td class="r">${S.es[p.c]<0?et('cr',qtd(S.es[p.c])):S.es[p.c]<p.mi?et('wa',qtd(S.es[p.c])):qtd(S.es[p.c])} ${p.u}${S.m=='g'?`<td class="r">${qtd(r3(S.es[p.c]-epv(p.c)))}<td class="r">${qtd(p.mi)}<td class="r">${num(p.cu)}<td class="r">${dec(mg(p.pr,p.cu))}%<td>${p.uc?dm(p.uc):'nunca'}`:''}<td><button class="lk" data-a="add" data-v="${p.c}">Vender</button>`).join('')||'<tr><td colspan="10">Nenhum produto.'}</tbody></table></div>${vmais('dprod',l.length)}`)}
  if(D.t=='imp')return janImp(h);
@@ -1035,7 +1039,7 @@ function janela(){if(D.t=='inst')return `<div class="alca"><h2>Instalar o Axis M
  ${tr>din?et('wa','Só há troco para dinheiro'):''}${sd?et('cr',SEMD):''}${o&&fa<=0&&tr<=din?difH(difP(o,v,T.t)):''}${k.mo.length?`<div class="cx" style="background:var(--crb)"><b>${k.bloq?'Falta o cliente':'Precisa de liberação'}</b><br>${k.mo.map(esc).join('<br>')}</div>`:''}
  <div class="lin">${btn(k.mo.length&&!k.bloq?'pedir':'concluir',k.mo.length&&!k.bloq?'Pedir liberação':o?'Concluir correção':'Concluir venda','go','',ok?'':'disabled')}</div>`)}
  if(D.t=='feito'){const r=D.r;return h(`Venda ${nmil(r.n)} ${r.an?'corrigida':'concluída'}`,`${feito(brl(r.t))}${r.an?difH(r.df)+`<p class="mut">Antes era ${brl(r.an.t)}. A versão antiga ficou guardada no histórico da venda.</p>`:''}<table><tbody><tr><td>Estoque<td>${r.i} ${r.i==1?'item baixado':'itens baixados'}<tr><td>Caixa<td>${brl(r.t-r.x)} no caixa 01<tr><td>Conta do cliente<td>${r.x?`${brl(r.x)}, ${vctx(r.pz||[PREV])}`:'nada a receber'}</tbody></table><div class="lin">${btn('fecha','Nova venda','p')}${btn('nfe',S.m=='g'?'Emitir nota fiscal':'Pedir nota fiscal','',r.n)}${r.c!=1000?btn('conta','Ver conta do cliente','',r.c):''}${btn('corr','Corrigir esta venda','',r.n)}</div>`)}
- if(D.t=='pedido')return h('Pedido de liberação enviado',`<p>${D.cor?`A correção da venda ${nmil(D.cor.n)}, para ${brl(D.x)}, ficou guardada. Até a aprovação, vale a venda como estava.`:`A venda de ${brl(D.x)} ficou guardada e será concluída quando for aprovada.`}</p><p>${S.m=='b'?'Para ver o outro lado, troque para o modo <b>Gestão</b>: o pedido aparece no painel do dono.':'Quem pede não pode aprovar, então o pedido fica com o gerente.'}</p><div class="lin">${btn('fecha','Continuar','p')}</div>`);
+ if(D.t=='pedido')return h('Pedido de liberação enviado',`<p>${D.cor?`A correção da venda ${nmil(D.cor.n)}, para ${brl(D.x)}, ficou guardada. Até a aprovação, vale a venda como estava.`:`A venda de ${brl(D.x)} ficou guardada e será concluída quando for aprovada.`}</p><p>${AX.temCred?.()?'O gerente recebe o aviso agora. A resposta aparece aqui no alto da tela: pode continuar atendendo.':'Quem pede não pode aprovar, então o pedido fica com o gerente.'}</p><div class="lin">${btn('fecha','Continuar','p')}</div>`);
  if(D.t=='est'){const e=cl(S.cc).ex[D.i];return h('Estornar recebimento',`<p>${esc(e.t)}, ${brl(e.x)}. As contas voltam a ficar em aberto.</p><label>Motivo<input class="c" id="df" data-i="df" autofocus></label><div class="lin">${btn('fest','Confirmar estorno','go','',f?'':'disabled')}</div>`)}
  if(D.t=='canc'&&S.v.cor)return h('Descartar a correção?',`<p>A venda ${nmil(S.v.cor.n)} continua como estava. Só as mudanças que você digitou agora serão descartadas.</p><div class="lin">${btn('fcanc','Descartar correção','go')}${btn('fecha','Voltar')}</div>`);
  if(D.t=='canc')return h('Cancelar esta venda?',`<p>Ela ainda não foi concluída. Os ${S.v.itens.length} itens digitados serão descartados.</p><div class="lin">${btn('fcanc','Cancelar venda','go')}${btn('fecha','Voltar')}</div>`);
@@ -1072,18 +1076,18 @@ const NAVB=[['Vender e receber','',[['ir','venda','Vender','venda','F7'],['ir','
 // pé do menu, igual nos dois modos
 const PE=[['ia','','Assistente','ia'],['aut','','Ajuda<small>Aprenda passo a passo</small>','ajuda']];
 // onde estou: área, nome da tela e, se houver, a parte aberta
-function trilha(){const t=S.tela,K=S.kd,g=S.m=='g',f=K.id!=null&&K.k!='v';return{painel:['','Início'],aut:['','Ajuda',AJ.nome?.()],apa:['','Aparência'],venda:['Vender e receber','Vender'],conta:['Vender e receber',g||CEL.matches?'Duplicatas a receber':'Receber',cl(S.cc).n],caixa:['Vender e receber','Caixa'],dev:['Vender e receber','Devolução de venda'],nota:['Mercadoria','Chegou mercadoria'],pagar:['Dinheiro e papéis','Duplicatas a pagar'],estoque:['Mercadoria','Estoque',{m:'Movimentos',c:'Contagem',e:'Etiquetas e preços'}[S.ea]],fiscal:['Dinheiro e papéis','Nota fiscal',{o:'Operações e impostos',x:'Arquivos do contador'}[S.fa]],rel:['Dinheiro e papéis','Relatórios',RL[S.rq.k]?.n],cad:[K.k=='p'?'Mercadoria':'Vender e receber',KT[K.k][0],f&&(K.id=='novo'?'Novo':(K.k=='c'?cl(K.id):pd(K.id))?.n)],mod:[areaD(S.mo.k),MD[S.mo.k].n,S.mo.id!=null&&!MD[S.mo.k].uni&&(S.mo.id=='novo'?'Novo':mnome(MD[S.mo.k],S.mo.r))]}[t].filter(Boolean)}
+function trilha(){const t=S.tela,K=S.kd,g=S.m=='g',f=K.id!=null&&K.k!='v';return{painel:['','Início'],meu:['','Início'],equipe:['','Equipe',AX.nomeEq?.()],aut:['','Ajuda',AJ.nome?.()],apa:['','Aparência'],venda:['Vender e receber','Vender'],conta:['Vender e receber',g||CEL.matches?'Duplicatas a receber':'Receber',cl(S.cc).n],caixa:['Vender e receber','Caixa'],dev:['Vender e receber','Devolução de venda'],nota:['Mercadoria','Chegou mercadoria'],pagar:['Dinheiro e papéis','Duplicatas a pagar'],estoque:['Mercadoria','Estoque',{m:'Movimentos',c:'Contagem',e:'Etiquetas e preços'}[S.ea]],fiscal:['Dinheiro e papéis','Nota fiscal',{o:'Operações e impostos',x:'Arquivos do contador'}[S.fa]],rel:['Dinheiro e papéis','Relatórios',RL[S.rq.k]?.n],cad:[K.k=='p'?'Mercadoria':'Vender e receber',KT[K.k][0],f&&(K.id=='novo'?'Novo':(K.k=='c'?cl(K.id):pd(K.id))?.n)],mod:[areaD(S.mo.k),MD[S.mo.k].n,S.mo.id!=null&&!MD[S.mo.k].uni&&(S.mo.id=='novo'?'Novo':mnome(MD[S.mo.k],S.mo.r))]}[t].filter(Boolean)}
 // histórico de telas para o botão Voltar
-let H=[],hu=null;const lugar=()=>({m:S.m,tela:S.tela,cc:S.cc,ea:S.ea,ep:S.ep,fa:S.fa,rk:S.rq.k,kk:S.kd.k,ki:S.kd.id,ab:S.kd.ab,mk:S.mo.k,mi:S.mo.id,mab:S.mo.ab,rg:S.rq.g,ag:S.ag||'',rq:(({fav,...r})=>r)(S.rq),sc:$('#main').scrollTop,nome:trilha().slice(-2).join(', ')}), mesmo=(a,b)=>['m','tela',...({conta:['cc'],estoque:['ea'],fiscal:['fa'],rel:['rk','rg'],cad:['kk','ki'],mod:['mk','mi'],aut:['ag']}[a.tela]||[])].every(k=>a[k]===b[k]);
+let H=[],hu=null;const lugar=()=>({m:S.m,tela:S.tela,qa:S.qa||'',cc:S.cc,ea:S.ea,ep:S.ep,fa:S.fa,rk:S.rq.k,kk:S.kd.k,ki:S.kd.id,ab:S.kd.ab,mk:S.mo.k,mi:S.mo.id,mab:S.mo.ab,rg:S.rq.g,ag:S.ag||'',rq:(({fav,...r})=>r)(S.rq),sc:$('#main').scrollTop,nome:trilha().slice(-2).join(', ')}), mesmo=(a,b)=>['m','tela',...({conta:['cc'],equipe:['qa'],estoque:['ea'],fiscal:['fa'],rel:['rk','rg'],cad:['kk','ki'],mod:['mk','mi'],aut:['ag']}[a.tela]||[])].every(k=>a[k]===b[k]);
 // o que vem depois das abas troca com uma animação curta, sem refazer o resto
 const parte=(h,k)=>{const i=h.indexOf('<!--v-->');return i<0?h:h.slice(0,i)+`<div class="vista" data-vi="${k}">`+h.slice(i+8)+'</div>'};
-const FNS=()=>({painel,venda,conta,caixa,nota,pagar,estoque,fiscal,rel:relat,cad,dev:devol,mod:modulo,aut:()=>AJ.tela?.()||'',apa:()=>AV.tela?.()||''});
-function tudo(){const g=S.m=='g',pen=S.lib.filter(l=>l.st=='p').length;sincT();sincP();if(!g&&!['venda','conta','caixa','aut','apa'].includes(S.tela))S.tela='venda';
+const FNS=()=>({painel,venda,conta,caixa,nota,pagar,estoque,fiscal,rel:relat,cad,dev:devol,mod:modulo,equipe:()=>AX.equipeH?.()||'',meu:()=>AX.meuH?.()||'',aut:()=>AJ.tela?.()||'',apa:()=>AV.tela?.()||''});
+function tudo(){const g=S.m=='g',pen=(AX.pode('credito')?S.lib.filter(l=>l.st=='p').length:0)+(AX.pedidos?.()||0);sincT();sincP();if(!g&&!['venda','conta','caixa','aut','apa'].includes(S.tela))S.tela='venda';if(AX.vale)S.tela=AX.vale(S.tela);
  document.body.className=g?'':'bal';$('#mg').setAttribute('aria-pressed',g);$('#mb').setAttribute('aria-pressed',!g);
  const on=lugar();if(hu&&!mesmo(on,hu)){S.lm={};if(hu.m!=on.m)H=[];else if(H.at(-1)&&mesmo(H.at(-1),on))H.pop();else if(!(hu.tela=='mod'&&hu.mi=='novo')&&(hu.ki!='novo'||hu.tela!='cad'||Object.keys(S.kd.dr).length)){H.push(hu);if(H.length>30)H.shift()}}hu=on;
  paint($('#volta'),ic('volta'));$('#volta').disabled=!H.length;const tr=trilha();paint($('#trilha'),tr.map((x,i)=>i?`${ic('dir')}<span>${esc(x)}</span>`:`<span>${esc(x)}</span>`).join(''));
  paint($('#abre'),`${ic('busca')}<span>Buscar em tudo</span><kbd>Ctrl K</kbd>`);paint($('#quem'),`${ava(eu())}<span><b>${eu()}</b><small>${AX.papel?.()||""}</small></span>${ic('baixo')}`);$('#quem').setAttribute('aria-label',`${eu()}: aparência, atalhos e sessão`);
- $('#sino').style.display=g?'':'none';paint($('#sino'),ic('sino')+`<b>${pen||''}</b>`);$('#sino').setAttribute('aria-label',pen?`Avisos: ${pen} ${pen>1?'liberações pendentes':'liberação pendente'}`:'Avisos');
+ $('#sino').style.display=g?'':'none';paint($('#sino'),ic('sino')+`<b>${pen||''}</b>`);$('#sino').setAttribute('aria-label',pen?`Avisos: ${pen} ${pen>1?'pedidos esperando':'pedido esperando'}`:'Avisos');
  paint($('#rec'),ic('recolhe'));$('#rec').setAttribute('aria-label',S.curta?'Mostrar o menu inteiro':'Encolher o menu');
  $('#trilha').dataset.t=tr[1]||tr[0];const nq={painel:[pen,1],nota:[S.nfs.filter(n=>n.st!='l').length],fiscal:[npe().length]};
  const atual=(a,v)=>a=='ir'&&S.tela==v||a=='kd'&&S.tela=='cad'&&S.kd.k==v||a=='mod'&&S.tela=='mod'&&S.mo.k==v||a=='aut'&&S.tela=='aut', lin=([a,v,n,i,k='',d=0])=>{if(v=='conta'&&CEL.matches)n='A receber';const q=nq[v]||[0],nm=n.replace(/<small>.*/,'').replace(/<.?i>/g,'');return `<div class="ml${d==1?' dsk':d==2?' cel':''}"><button class="${d==1?'dsk':d==2?'cel'+(a=='mapa'?'':' meio'):''}" data-a="${a}" data-v="${v}" aria-label="${nm}${q[0]?', '+q[0]:''}" data-dicac="${nm}" ${k?`data-tec="${k}"`:''} ${atual(a,v)?'aria-current="page"':''}>${ic(i)}<span>${n}</span>${q[0]?`<b class="${q[1]?'q':''}">${q[0]}</b>`:''}</button></div>`};
@@ -1119,10 +1123,10 @@ const A={
  volta(){const o=H.pop();if(!o)return 1;fechar();document.activeElement?.blur?.();if(S.tela=='cad'&&o.tela=='cad'&&S.kd.id!=null&&Object.keys(S.kd.dr).length){H.push(o);return A.ksai()}
    if(S.tela=='mod'&&S.mo.id!=null&&S.mo.mu.length){H.push(o);return A.msai()}
   // o valor digitado é do cliente que estava aberto: não pode ir junto para outro
-  Object.assign(S,{ab:'aberto',rs:null,val:'',disp:false,mot:''});if(o.tela=='cad'&&!Object.keys(S.kd.dr).length)Object.assign(S.kd,{k:o.kk,id:o.ki!=null&&o.ki!='novo'&&!(o.kk=='c'?cl(o.ki):pd(o.ki))?null:o.ki=='novo'?null:o.ki,ab:o.ab||0,ln:{}});S.tela=o.tela;S.cc=o.cc;S.ea=o.ea;S.ep=o.ep;S.fa=o.fa;S.ag=o.ag;if(o.tela=='mod'&&!S.mo.mu.length){const M=S.mo,r=o.mi!=null&&o.mi!='novo'&&acr(o.mk,o.mi);Object.assign(M,{k:o.mk,id:r?r.id:null,ab:r?o.mab:0,r:r?clona(r):null,li:{},ln:{}},M.k!=o.mk&&{q:'',q2:'',cp:'',op:'c',st:'',de:'',ate:'',sel:[]})}if(o.tela=='rel')Object.assign(S.rq,{k:o.rk,...o.rq});hu=lugar();while(H.length&&mesmo(H.at(-1),hu))H.pop();tudo();$('#main').scrollTop=o.sc||0;return 1},
+  Object.assign(S,{ab:'aberto',rs:null,val:'',disp:false,mot:''});if(o.tela=='cad'&&!Object.keys(S.kd.dr).length)Object.assign(S.kd,{k:o.kk,id:o.ki!=null&&o.ki!='novo'&&!(o.kk=='c'?cl(o.ki):pd(o.ki))?null:o.ki=='novo'?null:o.ki,ab:o.ab||0,ln:{}});S.tela=o.tela;S.qa=o.qa;S.cc=o.cc;S.ea=o.ea;S.ep=o.ep;S.fa=o.fa;S.ag=o.ag;if(o.tela=='mod'&&!S.mo.mu.length){const M=S.mo,r=o.mi!=null&&o.mi!='novo'&&acr(o.mk,o.mi);Object.assign(M,{k:o.mk,id:r?r.id:null,ab:r?o.mab:0,r:r?clona(r):null,li:{},ln:{}},M.k!=o.mk&&{q:'',q2:'',cp:'',op:'c',st:'',de:'',ate:'',sel:[]})}if(o.tela=='rel')Object.assign(S.rq,{k:o.rk,...o.rq});hu=lugar();while(H.length&&mesmo(H.at(-1),hu))H.pop();tudo();$('#main').scrollTop=o.sc||0;return 1},
  atalhos(){abrir({t:'ata'});return 1}, rola(v,e){const a=e.parentNode.querySelector('.abas');a.scrollBy({left:v*a.clientWidth*.7,behavior:calmo.matches?'auto':'smooth'});return 1},
  falar(v){S.ia=true;depoisF(v)}, svenc(){const a=ab(cl(S.cc)).filter(vencida);S.rs=a.map(x=>x.id);S.val=num(dist().tot)}, async instalar(){fpop();if(inst){const i=inst;inst=null;i.prompt();await i.userChoice;return 1}abrir({t:'inst'});return 1},
- avisos(v,e){e.setAttribute('aria-expanded','true');const l=pendencias();pop(e,l.length?l.map(([i,t,s,a,x])=>`<button data-a="${a}" data-v="${x}">${ic(i)}<span class="bl"><b>${esc(t)}</b><small>${esc(s)}</small></span></button>`).join('')+`<hr><button data-a="ir" data-v="painel">${ic('painel')}<span>Abrir o painel do dono</span></button>`:'<p>Nada pendente agora.</p>');return 1}, gr(v){S.gr=v}, dex(v){S.dx=document.getElementById("di_"+v)?.classList.contains("ab")?"-":v}, /* abrir a conversa não muda a tela atrás: refazê-la travava a Gota no começo do voo */ ia(){S.ia=!S.ia;AI.chat();return 1}, iaon(){S.ia=true;AI.chat();return 1}, zerar(){fechar();S.pp={};sincP();S=novo();H=[];hu=null;RC=[];AI.zera();S.chat=[{h:R.resumo()}];avisa('Demonstração reiniciada.')},
+ avisos(v,e){e.setAttribute('aria-expanded','true');const l=pendencias();pop(e,l.length?l.map(([i,t,s,a,x])=>`<button data-a="${a}" data-v="${x}">${ic(i)}<span class="bl"><b>${esc(t)}</b><small>${esc(s)}</small></span></button>`).join('')+`<hr><button data-a="ir" data-v="painel">${ic('painel')}<span>Abrir o Início</span></button>`:'<p>Nada pendente agora.</p>');return 1}, gr(v){S.gr=v}, dex(v){S.dx=document.getElementById("di_"+v)?.classList.contains("ab")?"-":v}, /* abrir a conversa não muda a tela atrás: refazê-la travava a Gota no começo do voo */ ia(){S.ia=!S.ia;AI.chat();return 1}, iaon(){S.ia=true;AI.chat();return 1}, zerar(){fechar();S.pp={};sincP();S=novo();H=[];hu=null;RC=[];AI.zera();S.chat=[{h:R.resumo()}];avisa('Demonstração reiniciada.')},
  atr(){S.tela='conta';S.ca=true;S.cf='';S.cog='';const c=S.cli.filter(x=>pos(x).ve).sort((a,b)=>pos(b).at-pos(a).at)[0];if(c)A.conta(c.c)},
  conta(v){fechar();document.activeElement?.blur?.();S.cc=+v;S.tela='conta';S.ab='aberto';S.rs=null;S.val='';S.disp=false;S.mot='';S.dsp=0;S.dsa=false;S.ch={};if(innerWidth<700)S.ia=false},
  vpara(v){if(S.v.cor||S.v.itens.length&&S.v.cli!=v&&S.v.cli!=1000){guarda();S.v=vazia();avisa('A venda que estava aberta ficou em espera.')}S.v.cli=+v;S.v.pays=[];S.tela='venda'},
@@ -1307,7 +1311,7 @@ Object.assign(A,{
  fnfx(){const n=S.nfe.find(x=>x.id==S.fn),m=(D.f||'').trim();if(m.length<JTM||n.st!='a'||n.d!=HOJE)return;n.st='c';S.dvs.forEach(d=>{if(n.dv&&d.n==n.dv){d.nf=!d.es;d.nfo=0}if(d.v==n.v)d.nf=false});n.ev.unshift({d:HOJE,h:agora(),t:'Cancelada: '+m,q:eu()});reg('Nota fiscal',`Cancelou a NF-e ${nmil(n.no)}: ${m}`);fechar();avisa('Nota cancelada. A venda continua valendo.')},
  fcce(){const n=S.nfe.find(x=>x.id==S.fn),m=(D.f||'').trim();if(m.length<JTM||n.st!='a')return;n.ev.unshift({d:HOJE,h:agora(),t:'Carta de correção: '+m,q:eu()});reg('Nota fiscal',`Carta de correção na NF-e ${nmil(n.no)}: ${m}`);fechar();avisa('Carta de correção registrada.')},
  rel(v){fechar();S.tela='rel';Object.assign(S.rq,RQ0(),{k:v||'',g:''});$('#main').scrollTop=0}, rfav(v){const f=S.rq.fav;S.rq.fav=f.includes(v)?f.filter(x=>x!=v):[...f,v]}, rord(v){const o=S.rq.o;S.rq.o=[+v,o&&o[0]==v?-o[1]:1]},
- rcsv(){const{r,c,l}=dadosR(),cs=(v,t)=>{t=t.toLowerCase();const s=t=='m'?(v/100).toFixed(2).replace('.',','):t=='p'?v.toFixed(2).replace('.',','):t=='q'?String(v).replace('.',','):t=='d'?dm(v):String(v);return '"'+(/^[=+@-]/.test(s)&&t=='t'?"'":'')+s.replace(/"/g,'""')+'"'},u=URL.createObjectURL(new Blob(['\ufeff'+[c.map(x=>cs(x[0],'t')),...l.map(y=>c.map(([,t],i)=>cs(y[i],t)))].map(x=>x.join(';')).join('\r\n')],{type:'text/csv'})),a=document.createElement('a');a.href=u;a.download=sem(r.n).replace(/[^a-z0-9]+/g,'-')+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(u),1e3);avisa('Planilha gerada.');return 1}});
+ rcsv(){const{r,c,l}=AX.semCusto?.(dadosR())||dadosR(),cs=(v,t)=>{t=t.toLowerCase();const s=t=='m'?(v/100).toFixed(2).replace('.',','):t=='p'?v.toFixed(2).replace('.',','):t=='q'?String(v).replace('.',','):t=='d'?dm(v):String(v);return '"'+(/^[=+@-]/.test(s)&&t=='t'?"'":'')+s.replace(/"/g,'""')+'"'},u=URL.createObjectURL(new Blob(['\ufeff'+[c.map(x=>cs(x[0],'t')),...l.map(y=>c.map(([,t],i)=>cs(y[i],t)))].map(x=>x.join(';')).join('\r\n')],{type:'text/csv'})),a=document.createElement('a');a.href=u;a.download=sem(r.n).replace(/[^a-z0-9]+/g,'-')+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(u),1e3);avisa('Planilha gerada.');return 1}});
 Object.assign(I,{ef(e,v){S.ef[v]=e.value}, ep(e){S.ep=+e.value}, em(e){S.em=e.value}, cgs(e){S.cg.s=e.value}, cgi(e,v){S.cg.it[v]=e.value}, cgm(e){S.cg.mo=e.value}, eqq(e){S.eq.q=e.value}, eqs(e,v){S.eq.s=S.eq.s.filter(x=>x!=v);if(e.checked)S.eq.s.push(+v)}, rqq(e){S.rq.q=e.value}, rqp(e){S.rq.per=e.value},
  fd(e,v){const n=S.nfe.find(x=>x.id==S.fn);if(!'pr'.includes(n.st))return 1;if(v=='nc')n.nc=e.checked;else if(v=='fr'||v=='ou')n[v]=cent(e.value);else if(v=='cli'||v=='op')n[v]=+e.value;else n[v]=e.value;if(v=='mf'&&e.value=='9')Object.assign(n,{fr:0,tr:'',pl:'',vo:'',pb:''})}});
 // ao sair do campo: mostra a quantidade já arredondada para caixas inteiras e registra mudança de limite
@@ -1494,7 +1498,7 @@ function devol(){const at=S.dvs.filter(d=>!d.es),nt=at.filter(d=>d.nf).length;re
 
 function janela5(h,f,cp){const mo=(D.mo||'').trim(),mt=l=>`<div><small>Motivo</small><div class="fk" style="margin:6px 0 10px">${l.map(m=>btn('mtv',m,D.mo==m?'p':'',m,`aria-pressed="${D.mo==m}"`)).join('')}</div>${cp('mo','Ou escreva o motivo')}</div>`;
  if(D.t=='vhj'){const l=pvs().filter(v=>v.o==null&&(!D.dv||!/^(Cancelada|Devolvida)$/.test(v.st[1]))&&sem(v.n+' '+nmil(v.n)+' '+cl(v.cli).n+' '+v.l.map(i=>pd(i.p).n).join(' ')).includes(sem(f)));
-  return h(D.dv?'Devolver itens de qual venda?':'Vendas feitas',`<input class="c larga" id="df" data-i="df" autofocus placeholder="Número da venda, cliente ou produto" aria-label="Procurar venda"><div class="rol scroll"><table><thead><tr><th>Venda<th>Quando<th>Cliente<th class="r">Valor<th>Situação<th></thead><tbody>${l.map(v=>`<tr class="vai" data-a="${D.dv?'dev':'vver'}" data-v="${v.n}"><td><button class="lk" data-a="${D.dv?'dev':'vver'}" data-v="${v.n}">${nmil(v.n)}</button><td>${v.d==HOJE?'hoje'+(v.h?', '+v.h:''):dm(v.d)}<td>${esc(cl(v.cli).n)}<td class="r">${num(v.t)}<td>${et(...v.st)}<td class="r"><button class="lk" data-a="${D.dv?'dev':'vver'}" data-v="${v.n}">${D.dv?'Escolher':'Abrir'}</button>`).join('')||'<tr><td colspan="6" class="mut">Nenhuma venda encontrada. Nesta demonstração, só algumas vendas de exemplo têm os itens cadastrados.'}</tbody></table></div>`)}
+  return h(D.dv?'Devolver itens de qual venda?':'Vendas feitas',`<input class="c larga" id="df" data-i="df" autofocus placeholder="Número da venda, cliente ou produto" aria-label="Procurar venda"><div class="rol scroll"><table><thead><tr><th>Venda<th>Quando<th>Cliente<th class="r">Valor<th>Situação<th></thead><tbody>${l.map(v=>`<tr class="vai" data-a="${D.dv?'dev':'vver'}" data-v="${v.n}"><td><button class="lk" data-a="${D.dv?'dev':'vver'}" data-v="${v.n}">${nmil(v.n)}</button><td>${v.d==HOJE?'hoje'+(v.h?', '+v.h:''):dm(v.d)}<td>${esc(cl(v.cli).n)}<td class="r">${num(v.t)}<td>${et(...v.st)}<td class="r"><button class="lk" data-a="${D.dv?'dev':'vver'}" data-v="${v.n}">${D.dv?'Escolher':'Abrir'}</button>`).join('')||AX.semVenda?.(f)||'<tr><td colspan="6" class="mut">Nenhuma venda encontrada.'}</tbody></table></div>`)}
  if(D.t=='corr'){const o=vnd(D.n);return h('Reabrir a venda '+nmil(o.n)+' para corrigir',`<p>${esc(cl(o.cli).n)}, ${brl(o.t)}, vendida às ${o.h} por ${esc(o.vd)}. Pagamento: ${frm(o.pays)}.</p>${mt(MOTC)}<p class="mut">Ela continua valendo até você concluir a correção. Depois, a versão antiga fica no histórico, com seu nome e o motivo.</p><div class="lin">${btn('fcorr','Abrir para corrigir','go','',mo?'':'disabled')}</div>`)}
  if(D.t=='cvd'){const o=vnd(D.n),a=soma(o.pays.filter(p=>p.t=='cr'||p.t=='bo'),p=>p.x),dv=o.pays.filter(p=>p.t!='cr'&&p.t!='bo'),n=nfv(o.n),ok=gav(o);return h('Cancelar a venda '+nmil(o.n),`<p>${esc(cl(o.cli).n)}, ${brl(o.t)}, vendida às ${o.h} por ${esc(o.vd)}.</p><table><tbody><tr><td>Estoque<td>${o.l.length} ${o.l.length==1?'item volta':'itens voltam'}<tr><td>Devolver ao cliente<td>${dv.length?frm(dv):'nada'}<tr><td>Conta do cliente<td>${a?brl(a)+' deixam de ser cobrados':'não muda'}${n?`<tr><td>Nota fiscal<td>${n.st=='p'?'a nota não enviada é descartada':`o número ${nmil(n.no)} precisa ser inutilizado`}`:''}</tbody></table>${ok?'':et('cr',SEMD)}${mt(MOTX)}${dv.some(p=>p.t!='di')?'<small>Faça também o estorno na maquininha ou no banco. O sistema só registra.</small>':''}<div class="lin">${btn('fcvd','Cancelar venda','go','',mo&&ok?'':'disabled')}${btn('fecha','Voltar')}</div><small>A venda não some: fica na lista como cancelada, com seu nome, a hora e o motivo.</small>`)}
  if(D.t=='dev'){const r=calcDev(),v=r.v,ou=pos(r.c).ab-soma(r.c.ct.filter(x=>x.st=='a'&&daV(x,v.n)),x=>x.x),sd=r.r&&D.fp=='di'&&r.r>smv(cxa(),'di');
@@ -2106,7 +2110,7 @@ function filR(r,c){const o=S.rq,ds=dimR(r),tem=datR(r),ab=[...(tem||r.op?.length
  return `<section class="qd nimp" aria-label="Filtros do relatório"><div class="abw" style="margin-bottom:14px"><button class="bt" data-a="rola" data-v="-1" aria-label="Filtros anteriores">${ic('dir')}</button>${tabs('rft',v,ab)}<button class="bt" data-a="rola" data-v="1" aria-label="Mais filtros">${ic('dir')}</button></div>${v=='per'?`${tem?`<div class="fcad" style="align-items:end">${r.da?.length>1?`<label>Data de<select class="c" id="rqdk" data-i="rqs" data-v="dk">${opc(r.da,o.dk||r.da[0][0])}</select></label>`:''}<label>De<input class="c" type="date" id="rqde" data-i="rqs" data-v="de" value="${o.de}"></label><label>Até<input class="c" type="date" id="rqate" data-i="rqs" data-v="ate" value="${o.ate}"></label></div><div class="fk">${[['h','Hoje'],['7','Últimos 7 dias'],['m','Este mês'],['a','Mês passado'],['t','Tudo']].map(([k,n])=>btn('rper',n,'',k)).join('')}</div>`:''}${r.op?.length?`<div class="fcad" style="margin-bottom:6px">${r.op.map(([k,n,l])=>`<label>${n}<select class="c" id="rqop${k}" data-i="rqop" data-v="${k}">${opc(l.map(x=>[x[0],x[1]]),o.op?.[k]||'')}</select></label>`).join('')}</div>`:''}`
  :v=='ord'?`<div class="fcad"><label>1º nível<select class="c" id="rqo1" data-i="rqo">${opc([['','Ordem do relatório'],...oc.flatMap(([i,n])=>[[i+1,n+', crescente'],[-i-1,n+', decrescente']])],o.o?(o.o[0]+1)*o.o[1]:'')}</select></label><label>2º nível<select class="c" id="rqo2" data-i="rqs" data-v="o2">${opc([['','Nenhum'],...oc.flatMap(([i,n])=>[[i+1,n+', crescente'],[-i-1,n+', decrescente']])],o.o2)}</select></label><label class="w2">Quebrar com subtotal por<select class="c" id="rqqb" data-i="rqs" data-v="qb">${opc([...(r.m&&mdl(r).qb?[['','Do modelo: '+mdl(r).qb],['-','Sem quebra']]:[['','Sem quebra']]),...oc.filter(([i])=>/^[td]$/.test(c[i][1]))],o.qb)}</select></label></div>`
  :`<div class="filtro" style="margin-bottom:8px"><select class="c" id="rqfc" data-i="rqs" data-v="fc" aria-label="Comparação" style="flex:0 1 170px">${opc(Object.entries(FCO).map(([k,x])=>[k,x[0]]),o.fc||'c')}</select><input class="c" type="search" id="rqfq" data-i="rqs" data-v="fq" value="${esc(o.fq||'')}" placeholder="Pesquisar em ${esc(d[1])}" aria-label="Pesquisar em ${esc(d[1])}">${btn('rtodos','Selecionar todos','',v)}${o.fx[v]?.length?btn('rnenhum','Desmarcar','',v):''}<span class="mut" role="status">${li.length} de ${d[2].length}</span></div><div class="fcad" style="max-height:236px;overflow:auto;gap:0 14px">${li.slice(0,300).map((x,i)=>`<label class="ck"><input type="checkbox" id="rx${i}" data-i="rfx" data-v="${esc(v+'|'+x)}" ${o.fx[v]?.includes(x)?'checked':''}><span>${esc(x)}</span></label>`).join('')}</div><p><small>${li.length?'':'Nada encontrado com essa pesquisa. '}${li.length>300?'Mostrando os 300 primeiros. Pesquise para ver os outros. ':''}Sem nada marcado, entram todos.</small></p>`}</section>`}
-function relat(){const o=S.rq;if(!o.k){const q=sem(o.q),ach=x=>sem(RL[x].n).includes(q),gs=RG.filter(([g])=>!o.g||g==o.g).map(([g,l])=>[g,l.filter(ach)]).filter(x=>x[1].length),fv=o.g&&o.g!='Meus relatórios'?[]:o.fav.filter(k=>RL[k]&&ach(k));
+function relat(){const o=S.rq;if(!o.k){const q=sem(o.q),ach=x=>sem(RL[x].n).includes(q),gs=RG.filter(([g])=>!o.g||g==o.g).map(([g,l])=>[g,l.filter(ach)]).filter(x=>x[1].length),fv=o.g&&o.g!='Meus relatórios'?[]:o.fav.filter(k=>RL[k]&&AX.pode('admin')|AX.podeIr?.('rel',k)&&ach(k));
   const ln=k=>`<div class="ln"><button class="lk" data-a="rel" data-v="${k}">${RL[k].n}</button>${estrela(k)}</div>`;
   return `<div class="lin"><h1>${o.g||'Relatórios'}</h1>${o.g?btn('rel','Ver todos'):`<span class="mut">${new Set(RG.flatMap(x=>x[1])).size} relatórios</span>`}<span class="fim">${btn('iaon',ic('ia')+'Perguntar em vez de procurar')}</span></div><input class="c" id="rqq" data-i="rqq" type="search" placeholder="Procurar relatório" aria-label="Procurar relatório" value="${esc(o.q)}" style="max-width:420px">
   <div class="gru">${fv.length?`<section class="qd"><h2>Meus relatórios</h2>${fv.map(ln).join('')}</section>`:''}${gs.map(([g,l])=>`<section class="qd"><h2>${g}</h2>${l.map(ln).join('')}</section>`).join('')||(fv.length?'':'<p class="mut">Nenhum relatório com esse nome.</p>')}</div>`}
@@ -2160,7 +2164,7 @@ Vendas:[['Pré-venda','ir','venda','F7'],['Orçamento','mod','orc'],['Processa O
  ['#Condicional'],['Condicional','mod','cdi'],['Condicional Retorno','mod','cdr'],
  ['#Entrega futura e carga'],['Entrega futura, Montagem','mod','efm'],['Entrega futura, Expedição','mod','efe'],['Carga, Montagem','mod','cmo'],['Carga, Expedição','mod','cex'],
  ['#Outras de venda'],['Garantia','mod','gar'],['Produto Promoção','mod','prm'],['Carnê e Promissória','mod','crn'],['Comissão','rel','cve']],
-Clientes:[['Cadastro de clientes','kd','c','F2'],['Duplicatas a receber','ir','conta','F8'],['Baixar recebimento','ir','conta'],['Reparcelar dívida','ir','conta'],['Cobrança: contas vencidas','atr'],['Análise de crédito e liberações','mod','liv'],['Visita','mod','vis'],['Agenda de Visita','mod','age']],
+Clientes:[['Cadastro de clientes','kd','c','F2'],['Duplicatas a receber','ir','conta','F8'],['Baixar recebimento','ir','conta'],['Reparcelar dívida','ir','conta'],['Cobrança: contas vencidas','atr'],['Limites de crédito de todos','axlimites'],['Análise de crédito e liberações','mod','liv'],['Visita','mod','vis'],['Agenda de Visita','mod','age']],
 Estoque:[['Saldos e produtos','esq','p'],['Movimentos do produto','esq','m'],['Contagem de estoque','esq','c'],['Etiquetas e lista de preço','esq','e'],['Produtos com saldo negativo','neg'],
  ['#Lançamentos'],['Acerto de estoque','mod','ace'],['Acerto de Estoque Produto Inventário','mod','inv'],['Outras entradas de estoque','mod','oen'],['Outras saídas de estoque','mod','osa'],['Perda, doação, uso e consumo','mod','prd'],['Lançar perda ou saída rápida','acer'],['Transferência de saída','mod','tsa'],['Transferência de entrada','mod','ten'],['Análise Histórico Produto X Estoque','rel','hpr']],
 Compras:[['Solicitação de Compra','mod','sol'],['Pedido de compra','mod','pco'],['Nota fiscal terceiros','ir','nota','F5'],['Nota digitada, sem XML','mod','ndg'],['Devolução de compra','mod','dco'],['Sugestão Compra Reposição','rel','rep'],['Produto X Fornecedor (conversão)','mod','pxf'],['Custos e preço sugerido','precos'],['Vendidos sem compra lançada','neg']],
@@ -2234,7 +2238,7 @@ const emdia=f=>f.h.length?`<div class="lin"><b>Pagou em dia ${f.ok} de ${f.h.len
 function hisP(f){const l=f.h.slice(0,12),mx=Math.max(1,...l.map(x=>Math.abs(x.da)));return l.length?`<div class="rol scroll"><table><thead><tr><th>Venda<th>Vencimento<th>Pagamento<th class="r">Valor<th>Dias<th style="width:34%">Atrasado | Adiantado</thead><tbody>${l.map(x=>`<tr><td>${nvd(x)}<td>${dm(x.ve)}<td>${dm(x.pg)}<td class="r">${num(x.x)}<td>${x.da>0?x.da+' de atraso':x.da<0?-x.da+' antes':'no dia'}<td><div class="dv"><i class="${x.da>0?'n':'p'}" style="width:${Math.abs(x.da)/mx*100}%"></i></div>`).join('')}</tbody></table></div><small>Últimas ${l.length} contas pagas.</small>`:'<p class="mut">Ainda não há contas pagas.</p>'}
 function janCred(h){const T=tot(S.v),k=credito(S.v,T.t,eu()),c=k.c;if(c.c==1000)return h('Análise de crédito','<p>Escolha um cliente cadastrado para vender a prazo.</p>');
  const f=perfC(c),pj=PJ.includes(c.c),ab=k.p.ab,g=kcod('c',c.c,'grupo'),gl=g?S.cli.filter(x=>x.c!=1000&&kcod('c',x.c,'grupo')==g):[],gm=soma(gl,x=>x.lim),ga=soma(gl,x=>x.c==c.c?ab:pos(x).ab),d=x=>x?dm(x):'nenhuma',fu=kcod('c',c.c,'fund'),ob=lst('c'+c.c+'obs');
- return h('Análise de crédito',`<p><b>${esc(c.n)}</b>, se toda a venda de ${brl(T.t)} for a prazo:</p><div class="abas" style="margin-bottom:14px">${[['c','Crédito'],['h','Histórico de pagamentos']].map(([a,t])=>`<button data-a="crab" data-v="${a}" aria-pressed="${(D.ab||'c')==a}">${t}</button>`).join('')}</div>${D.ab=='h'?emdia(f)+hisP(f):`<table><tbody><tr><td>Limite de crédito<td class="r">${num(c.lim)}<td><tr><td>A receber<td class="r">${num(ab)}<td>${pcL(ab,c.lim)} do limite<tr><td>Limite restante depois desta venda<td class="r">${num(k.rest-T.t)}<td>${k.rest>=T.t?et('ok','Dentro do limite'):et('cr','Acima do limite')}<tr><td>Vl. A Faturar, em pedidos<td class="r">${num(f.fat)}<td>${f.fat?`com eles, restam ${num(k.rest-T.t-f.fat)}`:''}<tr><td>Maior atraso<td class="r">${k.p.at} dias<td>${k.p.at<=c.d?et('ok','Permitido até '+c.d):et('cr','Permitido até '+c.d)}</tbody></table><p>${k.mo.length?'A venda a prazo vai pedir liberação a outra pessoa. À vista, segue normal.':'A venda a prazo pode ser concluída sem liberação.'}</p>${ob.map(o=>`<div class="avs">${et('wa',o[2]?'Cobrança':'Aviso')}<span>${esc(o[0])}</span></div>`).join('')}
+ return h('Análise de crédito',`<p><b>${esc(c.n)}</b>, se toda a venda de ${brl(T.t)} for a prazo:</p><div class="abas" style="margin-bottom:14px">${[['c','Crédito'],['h','Histórico de pagamentos']].map(([a,t])=>`<button data-a="crab" data-v="${a}" aria-pressed="${(D.ab||'c')==a}">${t}</button>`).join('')}</div>${D.ab=='h'?emdia(f)+hisP(f):`<table><tbody><tr><td>Limite de crédito<td class="r">${num(c.lim)}<td><tr><td>A receber<td class="r">${num(ab)}<td>${pcL(ab,c.lim)} do limite<tr><td>Limite restante depois desta venda<td class="r">${num(k.rest-T.t)}<td>${k.rest>=T.t?et('ok','Dentro do limite'):et('cr','Acima do limite')}<tr><td>Vl. A Faturar, em pedidos<td class="r">${num(f.fat)}<td>${f.fat?`com eles, restam ${num(k.rest-T.t-f.fat)}`:''}<tr><td>Maior atraso<td class="r">${k.p.at} dias<td>${k.p.at<=c.d?et('ok','Permitido até '+c.d):et('cr','Permitido até '+c.d)}</tbody></table><p>${k.mo.length?'A venda a prazo vai pedir liberação a outra pessoa. À vista, segue normal.':k.per?`Este cliente está liberado por ${esc(k.per.q)} até ${dm(k.per.ate)}. Ainda pode comprar ${brl(k.usP)} a prazo.`:'A venda a prazo pode ser concluída sem liberação.'}</p>${ob.map(o=>`<div class="avs">${et('wa',o[2]?'Cobrança':'Aviso')}<span>${esc(o[0])}</span></div>`).join('')}
  <h3>Compras e pagamentos</h3>${emdia(f)}<div style="height:12px"></div>${ficD([['Compras em 12 meses',brl(c.t)],['Número de compras',f.n],['Média por compra',brl(f.n?Math.round(c.t/f.n):0)],['Valor pago',brl(f.pago)],['Primeira compra',d(f.p1)],['Última compra',d(f.p2)],['Média de atraso',dec(f.me)+' dias'],[pj?'Fundação':'Nascimento',fu&&/^\d{4}-/.test(fu)?dm(fu):fu||'não informado']])}${gl.length>1?`<h3>Grupo ${esc(g)}, ${gl.length} clientes</h3>${ficD([['Limite somado',brl(gm)],['A receber',brl(ga)],['Comprometimento',pcL(ga,gm)],['Restante depois desta venda',brl(gm-ga-T.t)]])}`:''}`}`)}
 function estC(c){const f=perfC(c),p=f.p,d=x=>x?dm(x):'nenhuma',n=Math.min(48,Math.max(0,parseInt(SIMC.n)||0)),x=cent(SIMC.v),b=n?Math.floor(x/n):0;
  return `<section class="qd"><h2>Estatística</h2>${ficD([['Compras em 12 meses',brl(c.t)],['Número de compras',f.n],['Média por compra',brl(f.n?Math.round(c.t/f.n):0)],['Última compra',d(f.p2)],['Contas em aberto',ab(c).length+', '+brl(p.ab)],['Vencido',brl(p.ve)],['Maior atraso',p.at+' dias'],['Média de atraso',dec(f.me)+' dias'],['Juros até hoje',brl(p.ju)],['Limite restante',brl(f.rest)],['Vl. A Faturar',brl(f.fat)],['Primeira compra',d(f.p1)]])}${emdia(f)}</section>
@@ -2506,12 +2510,12 @@ const BASE={
  registro:['Registro de ações','Quem fez o quê, com hora',()=>S.log,()=>[['Data',l=>l.d,'d'],['Hora',l=>l.h,'t'],['Quem',l=>l.q,'t'],['Tipo',l=>l.k,'t'],['O que fez',l=>l.t,'t']]],
  configuracoes:['Configurações globais','Cada opção do sistema e o valor atual',()=>{const r=tbl('cfg')[0]||{};return MD.cfg.fs.map(f=>({f,v:r[f.k]}))},()=>[['Campo',x=>x.f.n,'t'],['Valor',x=>SENS.test(x.f.n)||/cpf|mail/i.test(x.f.k)?'[protegido]':x.f.t=='b'?x.v?'Sim':'Não':lab(x.f,x.v),'t']]]};
 const BAL=['clientes','produtos','vendas','parcelas_receber','caixa','mod:prm','mod:prm_itens','mod:cnd'], FORA=['usu','cfg','cfl','crn','spd','imt'];
-const IDX=()=>{const o=Object.entries(BASE).map(([k,e])=>({k,n:e[0],d:e[1]}));for(const[k,d]of Object.entries(MD)){if(FORA.includes(k)||!d.fs.length)continue;o.push({k:'mod:'+k,n:d.n,d:''});if(d.it)o.push({k:`mod:${k}_itens`,n:d.n+', itens',d:''})}return g$()?o:o.filter(e=>BAL.includes(e.k))};
+const IDX=()=>{const o=Object.entries(BASE).map(([k,e])=>({k,n:e[0],d:e[1]}));for(const[k,d]of Object.entries(MD)){if(FORA.includes(k)||!d.fs.length)continue;o.push({k:'mod:'+k,n:d.n,d:''});if(d.it)o.push({k:`mod:${k}_itens`,n:d.n+', itens',d:''})}return AX.pode('admin')&&g$()?o:o.filter(e=>(g$()?AX.podeEnt(e.k):BAL.includes(e.k))&&(!/receber/.test(e.k)||AX.pode('receber2')))};
 function ent(k){k=String(k||'').trim();const i=IDX().find(e=>e.k==k)||IDX().find(e=>sem(e.n)==sem(k));if(!i)return null;let rows,cs;
  if(BASE[i.k])[rows,cs]=[BASE[i.k][2],BASE[i.k][3]()];else{const it=/_itens$/.test(i.k),m=i.k.slice(4).replace(/_itens$/,''),d=MD[m],ls=()=>d.rows?d.rows():tbl(m);
   if(it){rows=()=>ls().flatMap(r=>(r.its||[]).map(x=>({r,x})));cs=[['Documento',y=>y.r.id,'n'],...mcols(d).filter(c=>c[0]!='#'&&c[2]!='h'&&!SENS.test(c[0])).slice(0,6).map(([n,f,t])=>[n,y=>f(y.r),t]),...d.it.flatMap(f=>f.k=='p'?[['Código do produto',y=>y.x.p,'n'],['Produto do item',y=>pd(y.x.p)?.n||'','t']]:[[f.n+' do item',y=>/[mqp]/.test(f.t)?+y.x[f.k]||0:f.t=='d'?y.x[f.k]||'':lab(f,y.x[f.k]),/[mqpd]/.test(f.t)?f.t:'t']])]}
   else{rows=ls;cs=mcols(d).map(c=>c[0]=='#'?['Código',c[1],'n']:c)}}
- const us=new Set();const fs=cs.filter(c=>!SENS.test(c[0])&&c[0]!='Razão'&&(g$()||!CUS.test(c[0]))).map(([n,f,t])=>{if(n=='#')n='Código';let s=slug(n),j=2;while(us.has(s))s=slug(n)+'_'+j++;us.add(s);return{k:s,n,t:t=='h'?'t':t,f:t=='h'?r=>f(r)[1]:f}});
+ const us=new Set();const fs=cs.filter(c=>!SENS.test(c[0])&&c[0]!='Razão'&&(g$()&&AX.pode('margem2')||!CUS.test(c[0]))).map(([n,f,t])=>{if(n=='#')n='Código';let s=slug(n),j=2;while(us.has(s))s=slug(n)+'_'+j++;us.add(s);return{k:s,n,t:t=='h'?'t':t,f:t=='h'?r=>f(r)[1]:f}});
  return{...i,rows,fs}}
 const achaF=(e,k)=>{k=String(k||'').split(':')[0];const s=slug(k);return e.fs.find(f=>f.k==k)||e.fs.find(f=>f.k==s)||e.fs.find(f=>sem(f.n)==sem(k))};
 const erro=(t,x={})=>({erro:t,...x}), fora=(e,k)=>erro(`O campo "${k}" não existe em ${e.k}.`,{campos:e.fs.map(f=>f.k)});
@@ -2538,7 +2542,7 @@ function consultar(a){const e=ent(a.entidade);if(!e)return erro(`Não existe "${
 
 /* ---- relatórios prontos ---- */
 const semRel=()=>!g$()&&erro('Relatórios são só para quem administra a loja.');
-function relatorio(a){const b=semRel();if(b)return b;const k=String(a.chave||'').replace(/^rel:/,''),r=RL[k]||Object.values(RL).find(x=>sem(x.n)==sem(k));if(!r)return erro(`Relatório "${k}" não existe.`,{parecidos:procura(k).filter(x=>x.k.startsWith('rel:')).slice(0,8).map(x=>x.k+' '+x.n)});
+function relatorio(a){const b=semRel();if(b)return b;const k=String(a.chave||'').replace(/^rel:/,''),r=RL[k]||Object.values(RL).find(x=>sem(x.n)==sem(k));if(r&&AX.podeIr&&!AX.podeIr('rel',Object.keys(RL).find(x=>RL[x]==r)))return erro('O acesso desta pessoa não abre este relatório.');if(!r)return erro(`Relatório "${k}" não existe.`,{parecidos:procura(k).filter(x=>x.k.startsWith('rel:')).slice(0,8).map(x=>x.k+' '+x.n)});
  const rk=Object.keys(RL).find(x=>RL[x]==r),ms=Object.keys(r.m||{});let md=0;if(a.modelo){md=ms.findIndex(m=>sem(m)==sem(a.modelo));if(md<0)return erro(`O modelo "${a.modelo}" não existe neste relatório.`,{modelos:ms})}
  const fx={};for(const f of a.filtros||[]){const d=(r.dm||[]).find(x=>x==f.campo||sem(DM[x][0])==sem(f.campo));if(!d)return erro(`Este relatório não filtra por "${f.campo}".`,{filtros:(r.dm||[]).map(x=>DM[x][0])});let v=String(f.valor).split('|').map(x=>decN(x.trim()));try{const tds=[...new Set(r.b().map(DVAL(d)))];v=v.map(x=>tds.find(t=>sem(String(t))==sem(x))??tds.find(t=>sem(String(t)).includes(sem(x)))??x)}catch(e){}fx[d]=v}
  const o=S.rq,de=a.de?dv(a.de):'',ate=a.ate?dv(a.ate):'';let c,l,t='';try{S.rq={...o,...RQ0(),fav:o.fav,k:rk,md,de,ate,fx};c=colsR(r);l=r.l().map(x=>x.slice(0,c.length));if(r.dt!=null&&(de||ate)&&!r.b)l=l.filter(x=>(!de||x[r.dt]>=de)&&(!ate||x[r.dt]<=ate));try{t=typeof r.t=='function'?r.t(l):''}catch(e){}}finally{S.rq=o}
@@ -2546,7 +2550,7 @@ function relatorio(a){const b=semRel();if(b)return b;const k=String(a.chave||'')
 
 /* ---- procurar, descrever, calcular ---- */
 const TELA={painel:['Painel do dono',1],venda:['Pré-venda'],conta:['Duplicatas a receber'],caixa:['Caixa do turno'],clientes:['Clientes',1],produtos:['Produtos',1],vendas:['Consultar pré-vendas',1],nota:['Nota de terceiros',1],estoque:['Estoque',1],pagar:['Duplicatas a pagar',1],fiscal:['Nota fiscal',1]};
-const tdsC=()=>[...IDX(),...(g$()?Object.entries(RL).map(([k,r])=>({k:'rel:'+k,n:r.n,d:'relatório'})):[]),...Object.entries(TELA).filter(([,t])=>g$()||!t[1]).map(([k,t])=>({k:'tela:'+k,n:t[0],d:'tela'}))];
+const tdsC=()=>[...IDX(),...(g$()?Object.entries(RL).filter(([k])=>!AX.podeIr||AX.podeIr('rel',k)).map(([k,r])=>({k:'rel:'+k,n:r.n,d:'relatório'})):[]),...Object.entries(TELA).filter(([k,t])=>(g$()||!t[1])&&(!AX.podeIr||AX.podeIr('ir',k))).map(([k,t])=>({k:'tela:'+k,n:t[0],d:'tela'}))];
 const procura=q=>{const w=sem(String(q||'')).split(/[^a-z0-9]+/).filter(x=>x.length>2).map(x=>x.replace(/(oes|ais|s)$/,''));if(!w.length)return[];const tl=tdsC().map(e=>({e,n:sem(e.n),d:sem(e.d+' '+e.k)})),qt=w.map(x=>tl.filter(y=>y.n.includes(x)).length||1);return tl.map(({e,n,d})=>({e,p:w.reduce((s,x,i)=>s+(n.includes(x)?2:d.includes(x)?1:0)/Math.sqrt(qt[i]),0)})).filter(x=>x.p).sort((a,b)=>b.p-a.p||a.e.n.length-b.e.n.length).map(x=>x.e)};
 const opF=f=>{const o=f.src?fonte(f.src).slice(0,40).map(x=>cod(x[1])):f.o;return o?.filter(x=>x!=='').length?o:undefined};
 function descrever(a){const k=String(a.chave||'').trim();if(/^rel:/.test(k)){const b=semRel();if(b)return b;const r=RL[k.slice(4)];if(!r)return erro('Relatório não encontrado.');return{chave:k,nome:r.n,colunas:colsR(r).map(c=>`${c[0]} (${TPN[c[1].toLowerCase()]})`),modelos:Object.keys(r.m||{}),filtros:(r.dm||[]).map(d=>DM[d][0]),aceita_periodo:!!(r.b||r.dt!=null)}}
@@ -2563,6 +2567,7 @@ const semAv=()=>{const a=$('#aviso');a.innerHTML='';a.style.display='none'}, avT
 const feito=(o,x={})=>{if(innerWidth<700)S.ia=false;J.amp=false;tudo();return{ok:true,mostrado:o,...x}};
 function abrir_tela(a){let k=String(a.chave||'').trim();const r=numC(a.registro),e=sujo();if(e)return erro(e);
  if(k=='clientes'&&a.registro&&!g$()||k=='tela:conta'&&a.registro)k='conta';k=k.replace(/^tela:/,'');
+ if(AX.podeIr&&!(/^rel:/.test(k)?AX.podeIr('rel',k.slice(4)):/^mod:/.test(k)?AX.podeIr('mod',k.slice(4)):AX.podeIr('ir',k)))return erro('O acesso desta pessoa não abre esta tela.');
  if(k=='conta'){if(a.registro&&!cl(r))return erro('Cliente não encontrado.');a.registro?A.conta(r):A.ir('conta');return feito('Duplicatas a receber')}
  if(!g$()&&!['venda','caixa'].includes(k))return erro('Esta tela é só para quem administra a loja.');
  if(k=='venda'||k=='vendas'&&a.registro){if(a.registro){if(!pvs().some(v=>v.n==r))return erro('Venda não encontrada.');abrir({t:'verv',n:r});return feito('Venda '+r)}A.ir('venda');return feito('Pré-venda')}
@@ -2622,7 +2627,7 @@ QUEM USA: ${g$()?'administração, com acesso completo':'vendedor no balcão, se
 DADOS (chave: conteúdo)
 ${IDX().map(e=>`${e.k}: ${e.n}${e.d?'. '+e.d:''}`).join('\n')}
 ${g$()?'RELATÓRIOS (código: nome)\n'+Object.entries(RL).map(([k,r])=>`${k}: ${r.n}`).join('\n')+'\n':''}TELAS
-${Object.entries(TELA).filter(([,t])=>g$()||!t[1]).map(([k,t])=>`tela:${k}: ${t[0]}`).join('\n')}`;
+${Object.entries(TELA).filter(([k,t])=>(g$()||!t[1])&&(!AX.podeIr||AX.podeIr('ir',k))).map(([k,t])=>`tela:${k}: ${t[0]}`).join('\n')}`;
 const ctxT=()=>{const t=[`Hoje é ${dm(HOJE)}, ${SMN[dt(HOJE).getDay()]}.`,`Tela aberta: ${cod(trilha().join(' > '))}.`];if(S.tela=='conta')t.push(`Cliente aberto: C${S.cc}.`);if(S.tela=='venda'&&S.v.itens.length)t.push(`Venda em digitação: ${S.v.cli==1000?'consumidor final':'C'+S.v.cli}, ${S.v.itens.map(i=>`${i.q} x ${i.p} ${pd(i.p).n}`).join('; ')}, total ${brl(tot(S.v).t)}.`);if(S.tela=='rel'&&S.rq.k)t.push(`Relatório aberto: rel:${S.rq.k}.`);if(S.tela=='mod')t.push(`Cadastro aberto: mod:${S.mo.k}${S.mo.id!=null&&S.mo.id!='novo'?', registro '+S.mo.id:''}.`);return t.join(' ')};
 
 /* ---- modelos, preço e modo automático ---- */
@@ -3069,7 +3074,7 @@ const EXEC={
  n(a){if(!g$())return'Só quem administra a loja lança contas.';comD({t:'novac',fo:a.fo,x:num(a.x),ve:a.ve,ca:a.ca,np:1},()=>A.fnovac());okF(a,'Duplicata a pagar lançada',`${a.fo}, ${brl(a.x)}, vence em ${dm(a.ve)}`,[['ir','pagar','Ver duplicatas a pagar']])},
  l(a,op){const l=S.lib.find(x=>x.id==a.id);if(!l||l.st!='p')return'Este pedido já foi decidido.';if(!g$()||pediu(l))return'Quem pede a liberação não pode aprovar.';const n=cl(l.v.cli).n,t=tot(l.v).t;if(op=='rec'){A.neglib(l.id);return okF(a,'Pedido recusado',`${n}, ${brl(t)}. A venda voltou para a espera.`)}const e=caixaOk();if(e)return e;A.lib(l.id);if(l.st=='p')return avTx();okF(a,'Venda liberada e concluída',`${n}, ${brl(t)}`)},
  g(a){const b=D?$('#dlg .b.go'):S.tela=='mod'?$('#main [data-a=msalva]'):$('#main .b.go');if(!b)return'A tela já foi fechada. Peça de novo.';if(b.disabled){a.er='Ainda falta preencher um campo na tela.';S.ia=false;J.amp=false;return a.er}const t=D?.t;b.click();const av=avTx();if(D&&D.t!=t||!D){okF(a,av||a.ti+' concluído');if(D)fechar()}else return av||'Confira os campos na tela.'}};
-function executaF(m,op){const a=m.ac;if(a.st!='p')return;const e=EXEC[a.t](a,op);if(e)a.er=e;else{const i=J.ctx.findIndex(c=>c.mid==m.id);if(i>=0)J.ctx[i].msgs.push({role:'user',content:'Confirmado.'},{role:'assistant',content:cod(a.t=='c'?a.ro:a.ro+'. '+(a.rd||''))})}guardaC()}
+function executaF(m,op){const a=m.ac;if(a.st!='p')return;const e=AX.podeFicha&&!AX.podeFicha(a)?'O seu acesso não permite isto. Fale com um admin.':EXEC[a.t](a,op);if(e)a.er=e;else{const i=J.ctx.findIndex(c=>c.mid==m.id);if(i>=0)J.ctx[i].msgs.push({role:'user',content:'Confirmado.'},{role:'assistant',content:cod(a.t=='c'?a.ro:a.ro+'. '+(a.rd||''))})}guardaC()}
 A.iav=x=>{const i=x.indexOf(':'),m=S.chat.find(y=>y.id==x.slice(0,i)),a=m?.ac;if(!a)return 1;const[k,b,c]=x.slice(i+1).split('.');if(a.st!='p'&&a.st!='i')return 1;a.er='';
  if(k=='ok'||k=='rec')executaF(m,k);
  else if(k=='orc'){a.orc=1;executaF(m);if(a.st=='p')a.orc=0}
@@ -3238,21 +3243,22 @@ const marca=(n,w)=>{const s=sem(n),m=[];if(s.length!=n.length)return esc(n);w.fo
 let RC=[],PI=[],pi=0;
 const PALA=()=>S.m=='g'?[['Nova pré-venda','ir','venda','F7','venda'],['Receber de um cliente','ir','conta','F8','livro'],['Corrigir, cancelar ou devolver uma venda','vhj','','','desfaz'],['Cadastrar cliente','cria','c','','pessoa'],['Cadastrar produto','cria','p','','caixa'],['Lançar duplicata a pagar','novac','','','data'],['Contar estoque','esq','c','','lista'],['Mudar cores, letra e aparência','apa','','','sol'],['Atalhos do teclado','atalhos','','?','teclado']]:[['Vender','ir','venda','F7','venda'],['Receber de um cliente','ir','conta','F8','livro'],['Consultar produto','prod','','F10','caixa'],['Corrigir ou devolver uma venda','vhj','','','desfaz'],['Mudar cores, letra e aparência','apa','','','sol'],['Atalhos do teclado','atalhos','','?','teclado']];
 function busca(){const t=$('#busca').value.trim(),w=sem(t).split(/\s+/).filter(Boolean),ok=s=>w.every(x=>sem(s).includes(x)),g=S.m=='g',G=[],poe=(n,l)=>l.length&&G.push([n,l]);
- if(!w.length){poe('Recentes',RC);poe('Ações rápidas',PALA())}
- else{poe('Clientes',S.cli.filter(c=>c.c!=1000&&ok(c.n+c.c)).slice(0,4).map(c=>{const p=pos(c);return[c.n,'conta',c.c,p.ve?`atraso de ${p.at} dias`:p.ab?'deve '+num(p.ab):'em dia','pessoa',1]}));
-  poe('Produtos',P.filter(p=>p.at!==false&&ok(p.n+p.c)).slice(0,5).map(p=>[p.n,'add',p.c,'Vender '+num(p.pr),'caixa']));
+ if(!w.length){poe('Recentes',AX.so(RC));poe('Ações rápidas',AX.so(PALA()))}
+ else{poe('Clientes',S.cli.filter(c=>c.c!=1000&&ok(c.n+c.c)).slice(0,4).map(c=>{const p=pos(c);return[c.n,AX.pode('receber|caixa')?'conta':'vpara',c.c,c.rs?'':p.ve?`atraso de ${p.at} dias`:p.ab?'deve '+num(p.ab):'em dia','pessoa',1]}));
+  poe('Produtos',P.filter(p=>p.at!==false&&ok(p.n+p.c)).slice(0,5).map(p=>AX.pode('vender')?[p.n,'add',p.c,'Vender '+num(p.pr),'caixa']:[p.n,'kfic','p'+p.c,num(p.pr),'caixa']));
   if(/\d{3}/.test(t))poe('Vendas',pvs().filter(v=>v.o==null&&ok(v.n+' '+nmil(v.n))).slice(0,3).map(v=>['Venda '+nmil(v.n),'vver',v.n,`${cl(v.cli).n}, ${num(v.t)}`,'venda']));
-  const F=[...(g?Object.keys(MENU).flatMap(k=>funs(k).filter(m=>ok(m[0])).map(m=>[m[0],m[1],m[2]||'',m[3]||'',IM[k]])).filter((m,i,z)=>z.findIndex(x=>x[0]==m[0])==i).slice(0,5):[]),...SIN().filter(m=>ok(m[0]+' '+m[3])).map(m=>[m[0],m[1],m[2],'','desfaz'])];
-  poe('Funções',F.slice(0,7));if(g)poe('Relatórios',[...new Set(RG.flatMap(x=>x[1]))].filter(k=>ok(RL[k].n)&&!F.some(f=>f[1]=='rel'&&f[2]==k)).slice(0,4).map(k=>[RL[k].n,'rel',k,'','barras']));if(g)poe('Pelo nome no Pitágoras',ANT.filter(m=>ok(m[0])).slice(0,4).map(m=>[m[0],m[1],m[2],'','volta']));
-  poe('Passo a passo',(AJ.procura?.(t)||[]).slice(0,3).map(g=>[g.t,'aut',g.k,'','ajuda']));
-  poe(G.length?'Assistente':'Nada encontrado. Tente o assistente',[[`Perguntar: ${t}`,'pergt',t,'','ia']])}
+  const F=[...(g?Object.keys(MENU).flatMap(k=>funs(k).filter(m=>ok(m[0])).map(m=>[m[0],m[1],m[2]||'',m[3]||'',IM[k]])).filter((m,i,z)=>z.findIndex(x=>x[0]==m[0])==i).slice(0,5):[]),...AX.so(SIN()).filter(m=>ok(m[0]+' '+m[3])).map(m=>[m[0],m[1],m[2],'','desfaz'])];
+  poe('Funções',F.slice(0,7));if(g)poe('Relatórios',[...new Set(RG.flatMap(x=>x[1]))].filter(k=>ok(RL[k].n)&&!F.some(f=>f[1]=='rel'&&f[2]==k)).slice(0,4).map(k=>[RL[k].n,'rel',k,'','barras']));if(g)poe('Pelo nome no Pitágoras',AX.so(ANT).filter(m=>ok(m[0])).slice(0,4).map(m=>[m[0],m[1],m[2],'','volta']));
+  for(const x of G)x[1]=AX.so(x[1]);
+ poe('Passo a passo',(AJ.procura?.(t)||[]).slice(0,3).map(g=>[g.t,'aut',g.k,'','ajuda']));
+  poe(G.length?'Assistente':'Nada encontrado. Tente o assistente',AX.so([[`Perguntar: ${t}`,'pergt',t,'','ia']]))}
  PI=G.flatMap(x=>x[1]);pi=0;let i=0;$('#palr').innerHTML=G.map(([n,l])=>`<p>${n}</p>`+l.map(([n,a,v,d,k,av])=>`<button type="button" data-a="${a}" data-v="${esc(v)}" data-n="${i}" class="${i++?'':'on'}">${av?ava(n):`<i>${ic(k)}</i>`}<span>${marca(n,a=='pergt'?[]:w)}</span>${/^(F\d+|\?)$/.test(d)?`<kbd>${d}</kbd>`:`<span class="mut">${esc(d)}</span>`}</button>`).join('')).join('');$('#palr').scrollTop=0}
 const escolhe=n=>{const b=[...document.querySelectorAll('#palr button')];if(!b.length)return;b[pi]?.classList.remove('on');pi=(n+b.length)%b.length;b[pi].classList.add('on');return b[pi]};
 const abrePal=()=>{const p=$('#pal');if(D||p.open)return;fpop();$('#busca').value='';busca();p.showModal();$('#busca').focus()}, fechaPal=()=>{if($('#pal').open)$('#pal').close()};
 $('#palr').addEventListener('pointermove',e=>{const b=e.target.closest('button');if(b&&+b.dataset.n!=pi)escolhe(+b.dataset.n)});
 $('#palr').addEventListener('focusin',e=>{const n=e.target.dataset.n;if(n!=null&&+n!=pi)escolhe(+n)});
 // o que espera alguém, no sino: ícone, título, detalhe e para onde leva
-const pendencias=()=>{const n=P.filter(p=>S.es[p.c]<0).length,c=S.nfs.filter(x=>x.st!='l').length,v=pven().length,f=npe().length;return[...S.lib.filter(l=>l.st=='p').map(l=>['cadeado','Liberação para '+cl(l.v.cli).n,`${l.quem} pediu às ${l.hora}`,'ir','painel']),v&&['data',`${v} ${v>1?'contas vencidas':'conta vencida'} a pagar`,'Somam '+brl(soma(pven(),x=>x.x)),'ir','pagar'],f&&['fiscal',`${f} ${f>1?'notas fiscais pendentes':'nota fiscal pendente'}`,'O dia não encerra sem resolver','fis','p'],c&&['baixar',`${c} ${c>1?'notas de fornecedor':'nota de fornecedor'} para conferir`,'O estoque só entra depois disso','ir','nota'],n&&['lista',`${n} ${n>1?'produtos':'produto'} com saldo negativo`,'Vale contar na prateleira','esq','c']].filter(Boolean)};
+const pendencias=()=>{const n=P.filter(p=>S.es[p.c]<0).length,c=S.nfs.filter(x=>x.st!='l').length,v=pven().length,f=npe().length;return AX.so([...(AX.avisosEq?.()||[]),...S.lib.filter(l=>l.st=='p').map(l=>['cadeado','Liberação para '+cl(l.v.cli).n,`${l.quem} pediu às ${l.hora}`,'ir','painel']),v&&['data',`${v} ${v>1?'contas vencidas':'conta vencida'} a pagar`,'Somam '+brl(soma(pven(),x=>x.x)),'ir','pagar'],f&&['fiscal',`${f} ${f>1?'notas fiscais pendentes':'nota fiscal pendente'}`,'O dia não encerra sem resolver','fis','p'],c&&['baixar',`${c} ${c>1?'notas de fornecedor':'nota de fornecedor'} para conferir`,'O estoque só entra depois disso','ir','nota'],n&&['lista',`${n} ${n>1?'produtos':'produto'} com saldo negativo`,'Vale contar na prateleira','esq','c']].filter(Boolean),3)};
 // dicas: aparecem com o mouse parado ou com o foco do teclado; no toque, só nas explicações
 const tt=$('#tt');let ttE=null,ttT,ttF=0;
 const semDica=()=>{clearTimeout(ttT);if(ttE){ttE=null;ttF=Date.now()}if(tt.matches(':popover-open'))tt.hidePopover()};
@@ -3287,7 +3293,7 @@ const ro=new ResizeObserver(()=>{graf();gsal();depois()});ro.observe($('#main'))
 const comeca=d=>{if(d&&d.cli&&d.tur&&d.mov&&d.kd&&d.dvs&&d.mo&&d.tb&&d.rq.fx)S=d;else S.chat=[{h:R.resumo()}];tudo()};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>S);hot?.ready?hot.ready(comeca):comeca(hot?.data);
 // a versao e trocada por versao.ps1 a cada mudanca do codigo: nao edite a mao
-const VERSAO='2.3.6';for(const e of document.querySelectorAll('.ver'))e.textContent='v'+VERSAO;
+const VERSAO='2.4.0';for(const e of document.querySelectorAll('.ver'))e.textContent='v'+VERSAO;
 const LOGIN=(()=>{
 /* ---------- movimento: segue o Windows, ou a escolha da pessoa neste navegador ---------- */
 const regrasM=[];for(const f of document.styleSheets)try{(function le(l){for(const r of l){if(r.media&&/prefers-reduced-motion/.test(r.media.mediaText))regrasM.push([r,r.media.mediaText]);if(r.cssRules)le(r.cssRules)}})(f.cssRules)}catch{}
@@ -3302,11 +3308,11 @@ const espera=()=>Math.max(0,Math.ceil((L.ate-Date.now())/1000));
 const GIRO=`<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9.374 7.558L19.125 7.558C20.287 7.558 21.421 10.139 22.275 14.727C23.425 20.909 24.575 27.091 25.725 33.273C26.579 37.861 27.713 40.442 28.875 40.442L19.125 40.442C17.962 40.442 16.828 37.861 15.975 33.273C14.825 27.091 13.674 20.909 12.524 14.727C11.671 10.139 10.537 7.558 9.374 7.558Z" fill="#3a1cc0"/><path d="M28.875 7.558L38.626 7.558C39.788 7.558 40.922 10.139 41.776 14.727C43.234 22.566 44.693 30.405 46.151 38.243C46.388 39.519 45.637 40.442 44.361 40.442L39.008 40.442C37.733 40.442 36.638 39.519 36.4 38.243C34.942 30.405 33.484 22.566 32.025 14.727C31.172 10.139 30.038 7.558 28.875 7.558Z" fill="#c4185c"/><path d="M9.374 7.558L19.125 7.558C17.962 7.558 16.828 10.139 15.975 14.727C14.516 22.566 13.058 30.405 11.6 38.243C11.362 39.519 10.267 40.442 8.992 40.442L3.639 40.442C2.363 40.442 1.612 39.519 1.849 38.243C3.307 30.405 4.766 22.566 6.224 14.727C7.078 10.139 8.212 7.558 9.374 7.558Z" fill="#6a48ff"/><path d="M28.875 7.558L38.626 7.558C37.463 7.558 36.329 10.139 35.476 14.727C34.326 20.909 33.175 27.091 32.025 33.273C31.172 37.861 30.038 40.442 28.875 40.442L19.125 40.442C20.287 40.442 21.421 37.861 22.275 33.273C23.425 27.091 24.575 20.909 25.725 14.727C26.579 10.139 27.713 7.558 28.875 7.558Z" fill="#ff3f7f"/></svg>`;
 // a caixa muda de altura sem pular
 function pinta(){const po=pq('.en-por'),a=po.offsetHeight;pinta0();const b=po.offsetHeight;if(a&&b&&Math.abs(a-b)>3)an(po,[{height:a+'px'},{height:b+'px'}],{duration:420,fill:'none'});if(!tela())cena?.mede()}
-function pinta0(){const p=L.q&&PES.find(x=>x[0]==L.q),outra=!p&&(L.q===0||!PES.length),dm=document.documentElement.dataset.mov,mv=matchMedia('(prefers-reduced-motion:reduce)').matches&&!dm,h=new Date().getHours(),sau=h<12?'Bom dia':h<18?'Boa tarde':'Boa noite';
+function pinta0(){if(L.passo){pq('.zz-pf').innerHTML=L.passo.h;return}const p=L.q&&PES.find(x=>x[0]==L.q),outra=!p&&(L.q===0||!PES.length),dm=document.documentElement.dataset.mov,mv=matchMedia('(prefers-reduced-motion:reduce)').matches&&!dm,h=new Date().getHours(),sau=h<12?'Bom dia':h<18?'Boa tarde':'Boa noite';
  const erro=L.er?' aria-invalid="true"':'',dis=L.oc?' disabled':'';
  const senha=`<label for="psen">Senha</label><div class="zz-pcx${L.er?' er':''}"><input id="psen" type="${L.ver?'text':'password'}" autocomplete="current-password" autocapitalize="off" spellcheck="false" aria-describedby="pmsg"${erro}${dis}><button type="button" class="zz-pol" data-a="polho" aria-label="${L.ver?'Esconder a senha':'Mostrar a senha'}" aria-pressed="${L.ver}">${OLHO(L.ver)}</button></div><p id="pmsg" role="alert">${esc(L.er)}</p>
- <button class="b zz-pen2${L.oc?' vai':''}"${dis} ${L.oc?'aria-label="Entrando"':''}>${L.oc?GIRO:`<span>Entrar</span>${ic('dir')}`}</button>${L.oc?`<p class="en-dz" role="status">${L.car?'<b>Abrindo a loja</b>Buscando produtos, clientes e contas':'<b>Entrando</b>Conferindo a senha'}</p>`:'<button type="button" class="lk" data-a="pajuda" aria-expanded="'+L.aj+'">Esqueci a senha</button>'}${L.aj?'<p class="zz-paj">Fale com a direção da loja. A senha nova é criada no painel do sistema.</p>':''}`;
- pq('.zz-pf').innerHTML=(p?`<button type="button" class="zz-pvo" data-a="pvolta">${ic('volta')}<span>Trocar pessoa</span></button><div class="zz-pqm">${ava(p[0],'x')}<div><h1 id="ptt">${sau}, ${esc(p[0])}</h1><p>${esc(p[1])}, ${p[2]=='g'?'Gestão':'Balcão'}</p></div></div><form class="zz-pfo" novalidate>${senha}</form>`
+ <button class="b zz-pen2${L.oc?' vai':''}"${dis} ${L.oc?'aria-label="Entrando"':''}>${L.oc?GIRO:`<span>Entrar</span>${ic('dir')}`}</button>${L.oc?`<p class="en-dz" role="status">${L.car?'<b>Abrindo a loja</b>Buscando produtos, clientes e contas':'<b>Entrando</b>Conferindo a senha'}</p>`:'<button type="button" class="lk" data-a="pajuda" aria-expanded="'+L.aj+'">Esqueci a senha</button>'}${L.aj?'<p class="zz-paj">Peça a um admin da loja um link para criar outra senha. Ele faz isso em Equipe, na sua ficha.</p>':''}`;
+ pq('.zz-pf').innerHTML=(p?`<button type="button" class="zz-pvo" data-a="pvolta">${ic('volta')}<span>Trocar pessoa</span></button><div class="zz-pqm">${ava(p[0],'x')}<div><h1 id="ptt">${sau}, ${esc(p[0])}</h1><p>${esc(p[1])}${{g:', Gestão',b:', Balcão'}[p[2]]||''}</p></div></div><form class="zz-pfo" novalidate>${senha}</form>`
  :outra?`${PES.length?`<button type="button" class="zz-pvo" data-a="pvolta">${ic('volta')}<span>Voltar</span></button>`:''}<h1 id="ptt">${sau}</h1><p class="zz-psu">Entre com seu email e senha.</p><form class="zz-pfo" novalidate><label for="pema">Email</label><div class="zz-pcx"><input id="pema" type="email" autocomplete="username" autocapitalize="off" spellcheck="false" value="${esc(L.email||'')}"${dis}></div>${senha}</form>`
  :`<h1 id="ptt">Quem está entrando?</h1><p class="zz-psu">Escolha seu nome.</p><div class="zz-pli">${PES.map(x=>`<button type="button" data-a="pessoaL" data-v="${esc(x[0])}">${ava(x[0])}<span><b>${esc(x[0])}</b><small>${esc(x[1])}</small></span>${ic('dir')}</button>`).join('')}</div><button type="button" class="lk" data-a="poutra">Entrar com outra conta</button>`)
  +(mv?'<p class="zz-pde"><button type="button" class="lk" data-a="mov" data-v="s">Ligar as animações</button>, desligadas neste computador.</p>':'')}
@@ -3320,7 +3326,7 @@ function ergue(){ligaCena();const d=tela();an(pq('.en-por'),d?[{opacity:0,transf
  an(pq('.en-mar'),[{opacity:0,transform:'translateY(-8px)'},{opacity:1,transform:'none'}],{duration:600,delay:300,fill:'backwards'});an(pq('.zz-pve'),[{opacity:0},{opacity:.42}],{duration:600,delay:700,fill:'backwards'});sobe(itens(),620,50)}
 const foca=()=>setTimeout(()=>{if(innerWidth>=960||L.toque)(pq('#pema')||pq('#psen'))?.focus({preventScroll:true})},30);
 const fora=v=>{const d=document.documentElement;v?d.dataset.fora='':delete d.dataset.fora;for(const e of document.body.children)if(e!=PO&&!/^(SCRIPT|SVG)$/i.test(e.tagName))e.inert=v};
-function tranca(q=null){L.vez++;Object.assign(L,{on:true,q,er:'',ver:false,aj:false});fpop();fechar();for(const d of document.querySelectorAll('dialog[open]'))d.close();S.ia=false;poeS('axis-ent');tudo();fora(true);PO.hidden=false;PO.getAnimations({subtree:true}).forEach(a=>a.cancel());pinta();ergue();foca()}
+function tranca(q=null){L.vez++;Object.assign(L,{on:true,q,er:'',ver:false,aj:false,passo:null});fpop();fechar();for(const d of document.querySelectorAll('dialog[open]'))d.close();S.ia=false;poeS('axis-ent');tudo();fora(true);PO.hidden=false;PO.getAnimations({subtree:true}).forEach(a=>a.cancel());pinta();ergue();foca()}
 function entrar(ja){PES=lePes();L.on=false;L.oc=false;L.er='';fora(false);if(ja&&!cena){PO.hidden=true;return}sai2()}
 // a saída: a fita chega perto e perde o foco, a cor dela vira o fundo do sistema e o nome vai para o cabeçalho
 function sai2(){const vez=L.vez,fim=()=>{if(vez!=L.vez)return;cena?.apaga();cena=null;PO.getAnimations({subtree:true}).forEach(a=>a.cancel());PO.hidden=true;PO.classList.remove('indo');const h=$('#main h1');if(h&&(document.activeElement==document.body||PO.contains(document.activeElement))){h.tabIndex=-1;h.focus({preventScroll:true})}};
@@ -3339,14 +3345,17 @@ Object.assign(A,{pessoaL(v,e){cena?.empurra(1.5);const a=e.querySelector('.av').
  pvolta(){cena?.empurra(-1.5);L.q=null;L.er='';pinta();itens().forEach((e,i)=>an(e,[{opacity:0,transform:'translateX(-14px)'},{opacity:1,transform:'none'}],{duration:340,delay:i*22}));pq('.zz-pli button')?.focus({preventScroll:true});return 1},
  polho(){const c=pq('#psen'),v=c.value;L.ver=!L.ver;pinta();const n=pq('#psen');n.value=v;n.focus();return 1}, pajuda(){const v=pq('#psen').value;L.aj=!L.aj;pinta();pq('#psen').value=v;an(pq('.zz-paj'),[{opacity:0,transform:'translateY(-6px)'},{opacity:1,transform:'none'}],{duration:260});pq('.zz-pfo .lk').focus();return 1},
  bloq(){tranca(quemE);return 1}, sai(){tranca();return 1}});
-PO.addEventListener('submit',e=>{e.preventDefault();e.stopPropagation();pconf()});
-PO.addEventListener('input',()=>{cena?.pulso();if(L.er){L.er='';pq('#pmsg').textContent='';pq('.zz-pcx').classList.remove('er')}});
+PO.addEventListener('submit',e=>{e.preventDefault();e.stopPropagation();L.passo?L.passo.f(e.target):pconf()});
+// outro assunto no mesmo cartão: convite, senha nova, código das duas etapas
+function passo(h,f){const ja=L.on;Object.assign(L,{on:true,oc:false,er:'',passo:{h,f}});if(!ja){fpop();fechar();for(const d of document.querySelectorAll('dialog[open]'))d.close();fora(true)}PO.hidden=false;if(!cena)ligaCena();cena?.gira(false);pinta();setTimeout(()=>pq('.zz-pf [autofocus]')?.focus({preventScroll:true}),40)}
+const semPasso=()=>{L.passo=null};
+PO.addEventListener('input',()=>{cena?.pulso();if(L.er&&!L.passo){L.er='';pq('#pmsg').textContent='';pq('.zz-pcx').classList.remove('er')}});
 // com a entrada aberta, nenhum atalho do sistema funciona
-addEventListener('keydown',e=>{if(!L.on)return;e.stopImmediatePropagation();if(/^F([2-9]|1[01])$/.test(e.key)&&e.key!='F5'||(e.ctrlKey||e.metaKey)&&e.key.toLowerCase()=='k')e.preventDefault();if(e.target.id=='psen')pq('#pmsg').textContent=e.getModifierState?.('CapsLock')?'A tecla Caps Lock está ligada.':L.er;
- const b=[...PO.querySelectorAll('.zz-pli button')],i=b.indexOf(document.activeElement);if(b.length&&/^Arrow(Up|Down)$/.test(e.key)){e.preventDefault();b[(i+(e.key=='ArrowDown'?1:i<0?0:-1)+b.length)%b.length].focus()}if(e.key=='Escape'&&L.q)A.pvolta()},true);
+addEventListener('keydown',e=>{if(!L.on)return;e.stopImmediatePropagation();if(/^F([2-9]|1[01])$/.test(e.key)&&e.key!='F5'||(e.ctrlKey||e.metaKey)&&e.key.toLowerCase()=='k')e.preventDefault();if(e.target.id=='psen'&&!L.passo)pq('#pmsg').textContent=e.getModifierState?.('CapsLock')?'A tecla Caps Lock está ligada.':L.er;
+ const b=[...PO.querySelectorAll('.zz-pli button')],i=b.indexOf(document.activeElement);if(b.length&&/^Arrow(Up|Down)$/.test(e.key)){e.preventDefault();b[(i+(e.key=='ArrowDown'?1:i<0?0:-1)+b.length)%b.length].focus()}if(e.key=='Escape'&&L.q&&!L.passo)A.pvolta()},true);
 const chegou=()=>{const s=leS('axis-ent');PES.some(x=>x[0]==s)?entrar(s,1):tranca()};
 const abrindo=v=>{L.car=v;if(L.on)pinta()}, aguarda=()=>{ligaCena();cena.gira(true);pq('.zz-pf').innerHTML='<h1 id="ptt">Abrindo a loja</h1><p class="zz-psu" role="status">Buscando os produtos, os clientes e as contas. Leva alguns segundos.</p><i class="zz-anda"></i>'};
-return{tranca,entrar,L,chegou,abrindo,aguarda}})(), tranca=LOGIN.tranca;
+return{tranca,entrar,L,chegou,abrindo,aguarda,passo,semPasso,gira:v=>cena?.gira(v),erra:()=>cena?.erro()}})(), tranca=LOGIN.tranca;
 
 {
 /* ========== ligação com o banco ==========
@@ -3355,10 +3364,12 @@ return{tranca,entrar,L,chegou,abrindo,aguarda}})(), tranca=LOGIN.tranca;
 const API = window.AXIS_API;
 let EU = { nome: '', papel: 'vendedor', desc: 5 }, DADOS = null, ocupado = false;
 const chefe = () => EU.papel === 'dono' || EU.papel === 'gerente';
+const novo9 = () => !!DADOS?.acesso; // o servidor já tem os acessos por pessoa
 AX.descDe = n => +(DADOS?.equipe.find(x => x.nome === n)?.desc ?? 5);
 AX.eDono = n => DADOS?.equipe.find(x => x.nome === n)?.papel === 'dono';
 eu = () => EU.nome;
-AX.papel = () => ({ dono: 'Direção', gerente: 'Gerente', caixa: 'Caixa', vendedor: 'Vendedor', estoque: 'Estoque' })[EU.papel];
+AX.papel = () => { const a = DADOS?.acesso; return a ? a.master ? 'Admin master' : a.dono ? 'Dono' : AX.PERFIS[a.perfil] : PAPEIS[EU.papel]; };
+AX.PERFIS = { admin: 'Admin', atendente: 'Atendente', financeiro: 'Financeiro', rh: 'RH' };
 
 // cadastros que são só tabelas de apoio do próprio sistema: podem começar com o padrão. O resto começa vazio.
 // linha de fábrica que a loja mudou guarda em `fab` de qual veio; sem isso, salvar uma unidade tirava as outras da lista
@@ -3386,7 +3397,7 @@ for (const nome of ['rpc', 'funcao']) {
   const original = API[nome].bind(API);
   API[nome] = async (alvo, dados) => {
     try { return troca(await original(alvo, dados === undefined ? dados : troca(dados, SAI_)), ENTRA); }
-    catch (e) { e.message = troca(String(e.message), ENTRA); throw e; }
+    catch (e) { e.message = troca(String(e.message), ENTRA); if (e.hint === 'AXFORA' && DADOS) AX.fora?.(e.message); throw e; }
   };
 }
 // caixa e vendedor recebem a ficha de um cliente só quando a abrem
@@ -3394,7 +3405,7 @@ const comFicha = (nome, codigo) => {
   const original = A[nome];
   A[nome] = function (v, ...r) {
     const id = codigo(v);
-    if (chefe() || !id) return original.call(this, v, ...r);
+    if (chefe() || !id || AX.como) return original.call(this, v, ...r);
     API.rpc('cliente_ficha', { codigo: id }).then(f => { if (f?.cv) S.cv['c' + id] = f.cv; original.call(this, v, ...r); tudo(); }, e => avisa(e.message));
     return 1;
   };
@@ -3420,7 +3431,7 @@ function aplica(d) {
   d.produtos.forEach(p => extra('p', p.c, p.extra));
   d.clientes.forEach(c => extra('c', c.c, c.extra));
 
-  S.cli = d.clientes.map(c => ({ c: c.c, n: c.n, b: c.b, lim: c.lim, d: c.d, at: c.at, t: c.t, ct: [], ex: [] }));
+  S.cli = d.clientes.map(c => ({ rs: c.rs, c: c.c, n: c.n, b: c.b, lim: c.lim, d: c.d, at: c.at, t: c.t, ct: [], ex: [] }));
   const cliente = new Map(S.cli.map(c => [c.c, c]));
   for (const x of d.contas) cliente.get(x.cli)?.ct.push({ id: x.id, v: x.v, doc: x.doc, ve: x.ve, x: x.x, st: x.st, jd: x.jd || undefined, pai: x.pai || undefined, jr: x.jr, pgd: x.pgd, fpg: x.fpg, vr: x.vr });
   // a dívida reparcelada responde por todas as vendas que juntou, como no servidor
@@ -3443,7 +3454,7 @@ function aplica(d) {
   }));
   S.dvs = d.devolucoes.map(x => ({ n: x.n, v: x.v, d: x.d, h: x.h, cli: x.cli, vd: x.vd, q: x.q, l: x.l, t: x.t, ab: x.ab, rf: x.rf, mo: x.mo, es: x.es || undefined, nf: false }));
 
-  S.tur = d.turnos.length ? d.turnos.map(t => ({ id: t.id, n: t.n, op: t.op, ab: t.ab, fe: t.fe, st: t.st, obs: t.obs, cont: t.cont || {}, mv: t.mv, dia: t.dia }))
+  S.tur = d.turnos.length ? d.turnos.map(t => ({ rs: t.rs, id: t.id, n: t.n, op: t.op, ab: t.ab, fe: t.fe, st: t.st, obs: t.obs, cont: t.cont || {}, mv: t.mv, dia: t.dia }))
     : [{ n: 'sem turno', op: '', ab: '--:--', fe: '--:--', st: 'f', obs: '', cont: {}, mv: [] }];
   const aberto = S.tur.at(-1);
   if (aberto.st === 'a' && contagem.turno === aberto.id) { Object.assign(aberto.cont, contagem.v); aberto.obs = contagem.obs ?? aberto.obs; aberto.ten = contagem.ten; } else contagem = { turno: aberto.id, v: {} };
@@ -3477,6 +3488,7 @@ function aplica(d) {
   S.tb.cfg = [cfg];
   if (d.registros.fun == null) S.tb.fun = d.equipe.map((u, i) => ({ ...mvazio(MD.fun), id: i + 1, n: u.nome, doc: '-', dm: +u.desc }));
 
+  S.per = d.periodos || [];
   aplicaRotina(d);
   agregados();
   if (!S.cli.some(c => c.c === S.cc)) S.cc = S.cli.find(c => c.c !== 1000)?.c ?? 1000;
@@ -3503,15 +3515,22 @@ function agregados() {
   CM.length = 0; CAT.forEach(() => CM.push([0, 0, 0, 0]));
   for (const [l, i] of [[atual, 0], [antes, 2]]) for (const v of l) for (const it of linhas(v)) { const c = CM[it.k ?? pd(it.p)?.k]; if (c) { c[i] += it.f / 100; c[i + 1] += Math.round(it.q * (it.cun || 0)) / 100; } }
   VEND.length = 0;
-  for (const u of DADOS.equipe) { const l = atual.filter(v => v.vd === u.nome); VEND.push([u.nome, vendido(l) / 100, custou(l) / 100, l.length, soma(l, v => soma(linhas(v), i => i.f * (i.pc || 0) / 100)) / 100]); }
+  for (const u of DADOS.equipe) { const l = atual.filter(v => v.vd === u.nome); if (u.ve === 0 && !l.length && u.nome !== EU.nome) continue; VEND.push([u.nome, vendido(l) / 100, custou(l) / 100, l.length, soma(l, v => soma(linhas(v), i => i.f * (i.pc || 0) / 100)) / 100]); }
 }
 
 // se duas recargas se cruzam, vale só a que foi pedida por último
-let vezRecarga = 0, ultimaCarga = 0;
+let vezRecarga = 0, ultimaCarga = 0, cargaVelha = false;
+// o servidor novo manda só o que a pessoa pode ver; o antigo só conhece a carga inteira
+async function carga() {
+  if (!cargaVelha) try { return await AX.completa(await API.rpc('abrir', {})); } catch (e) { if (e.status !== 404) throw e; cargaVelha = true; }
+  return API.rpc('carregar', {});
+}
+AX.completa = d => d;
 async function recarregar() {
-  const vez = ++vezRecarga, d = await API.rpc('carregar', {});
-  if (vez !== vezRecarga) return;
-  aplica(d); tudo();
+  if (AX.como) return; // vendo como outra pessoa: nada muda
+  const vez = ++vezRecarga, d = await carga();
+  if (vez !== vezRecarga || AX.como) return;
+  aplica(d); AX.arruma(); tudo();
 }
 // aviso de problema, sempre com a cara de problema
 function falha(t) { avisa(t); const a = $('#aviso'); a.className = ''; const i = a.querySelector('svg'); if (i) i.outerHTML = ic('info'); }
@@ -3558,7 +3577,9 @@ A.concluir = () => {
   const lm = cndLim(S.v); if (lm) return avisa(lm);
   const v = paraBanco(S.v), r = tot(S.v), atual = S.v, cor = !!S.v.cor, x = prazo(S.v), pz = parc(S.v), k = credito(S.v, r.t, EU.nome);
   return grava(async () => {
-    const res = await rpc('venda_concluir', { venda: v, chave: chaveDe(v) });
+    let res;
+    // quem não vê a conta do cliente só descobre aqui que a venda precisa de liberação: os motivos ficam na venda, e a tela passa a oferecer o pedido
+    try { res = await rpc('venda_concluir', { venda: v, chave: chaveDe(v) }); } catch (e) { const m = /^Precisa de liberação: (.+)/.exec(e.message); if (m && k.c.rs) { atual.pl = m[1].split('; '); throw new Error(m[0].replace(/\.?$/, '. ') + 'Abra o pagamento de novo para pedir.'); } throw e; }
     await orcEncerra(atual.n);
     S.v = vazia(); carrinho = '';
     return res;
@@ -3638,7 +3659,7 @@ A.cgf = () => {
 };
 
 // ---------- compras ----------
-podeCf = () => chefe() && DADOS?.compra === 2;
+podeCf = () => chefe() && AX.pode('margem2') && DADOS?.compra === 2;
 // servidor antigo não conhece o desconto: ele vai descontado das outras despesas, para a duplicata a pagar sair certa
 const despesas = (ou, ds) => DADOS?.compra === 2 ? { ou, ds } : { ou: ou - ds };
 const notaBanco = n => ({ id: n.id && DADOS.notas.some(x => x.id === n.id) ? n.id : null, fo: n.fo, no: n.no, em: n.em || n.d, fr: n.fr || 0, ...despesas(n.ou || 0, n.ds || 0), pz: n.pz?.map(p => typeof p === 'number' ? p : p.d).filter(x => x != null), it: n.it.map(i => ({ d: i.d, u: i.u, q: i.q, x: i.x, p: i.p, sg: i.sg, ft: i.ft || 1, pr: i.pr, ...(i.im?.tn === false ? { tn: false } : {}), ...(i.cf ? { cf: true } : {}) })) });
@@ -3806,10 +3827,11 @@ document.head.insertAdjacentHTML('beforeend', `<style>html:not([data-ia]) :is(#i
 #axent input,#axdlg input,#axdlg textarea,#axdlg select{width:100%;box-sizing:border-box}.axerro{color:#b3261e;min-height:1.4em;margin:0}</style>`);
 
 // ---------- janelas próprias (fora das do protótipo) ----------
-function painelProprio(titulo, campos, botao, enviar) {
+// segundo: outro botão que também grava, [nome, função]. Se a função devolver false, a janela continua aberta
+function painelProprio(titulo, campos, botao, enviar, segundo) {
   const d = document.createElement('dialog'); d.id = 'axdlg';
   d.style.cssText = 'border:0;border-radius:14px;padding:22px;max-width:92vw';
-  d.innerHTML = `<form novalidate><h2>${esc(titulo)}</h2>${campos}<p class="axerro" role="alert"></p><div class="lin"><button class="b go" type="submit">${esc(botao)}</button><button class="b" type="button" data-f>Fechar</button></div></form>`;
+  d.innerHTML = `<form novalidate><h2>${esc(titulo)}</h2>${campos}<p class="axerro" role="alert"></p><div class="lin"><button class="b go" type="submit">${esc(botao)}</button>${segundo ? `<button class="b" type="submit" data-seg>${esc(segundo[0])}</button>` : ''}<button class="b" type="button" data-f>Fechar</button></div></form>`;
   AJ.poe?.(d); document.body.append(d); d.showModal();
   const f = d.querySelector('form');
   d.addEventListener('close', () => d.remove());
@@ -3817,13 +3839,14 @@ function painelProprio(titulo, campos, botao, enviar) {
   d.addEventListener('click', e => { e.stopPropagation(); if (e.target.closest('[data-f]')) d.close(); });
   f.addEventListener('submit', async e => {
     e.preventDefault(); e.stopPropagation();
-    const b = f.querySelector('[type=submit]'), er = f.querySelector('.axerro');
-    b.disabled = true; er.textContent = '';
-    try { await enviar(f.elements); }
-    catch (x) { er.textContent = x.rede ? INCERTO + 'Feche e confira se foi gravado antes de repetir.' : x.message; b.disabled = false; return; }
+    const bs = f.querySelectorAll('[type=submit]'), er = f.querySelector('.axerro'), trava = v => bs.forEach(b => { b.disabled = v; }), seg = segundo && e.submitter?.hasAttribute('data-seg');
+    trava(true); er.textContent = '';
+    try { if (await (seg ? segundo[1] : enviar)(f.elements) === false) return trava(false); }
+    catch (x) { er.textContent = x.rede ? INCERTO + 'Feche e confira se foi gravado antes de repetir.' : x.message; trava(false); return; }
     d.close();
     try { await recarregar(); } catch { falha(SEM_TELA); }
   });
+  return d;
 }
 
 AX.painel = painelProprio;
@@ -3832,14 +3855,116 @@ AX.painel = painelProprio;
 const PAPEIS = { dono: 'Direção', gerente: 'Gerente', caixa: 'Caixa', vendedor: 'Vendedor', estoque: 'Estoque' };
 A.axusuarios = () => {
   fpop();
-  painelProprio('Adicionar pessoa', `<p>Quem já tem acesso: ${DADOS.equipe.map(u => esc(u.nome) + ' (' + PAPEIS[u.papel] + ')').join(', ')}.</p>
+  const jan = painelProprio('Adicionar pessoa', `<p>Quem já tem acesso: ${DADOS.equipe.map(u => esc(u.nome) + ' (' + PAPEIS[u.papel] + ')').join(', ')}.</p>
     <label>Nome<input class="c" name="nome" required></label><label>Email<input class="c" name="email" type="email" required></label>
     <label>Senha inicial (8 caracteres ou mais)<input class="c" name="senha" type="password" autocomplete="new-password" required></label>
     <label>Função<select class="c" name="papel">${Object.entries(PAPEIS).map(([k, n]) => `<option value="${k}"${k === 'vendedor' ? ' selected' : ''}>${n}</option>`).join('')}</select></label>
     <label>Desconto máximo (%)<input class="c" name="desc" inputmode="decimal" value="5"></label>`, 'Dar acesso',
     f => API.funcao('usuarios', { acao: 'criar', nome: f.nome.value.trim(), email: f.email.value.trim(), senha: f.senha.value, papel: f.papel.value, desconto_max: ler(f.desc.value || '0') }).then(() => avisa('Usuário criado.')));
+  descSug(jan); return 1;
+};
+// desconto sugerido para cada função; a direção pode mudar
+const DESC = { dono: 100, gerente: 15, caixa: 5, vendedor: 5, estoque: 0 };
+const descSug = d => { const f = d.querySelector('form'); f.papel.addEventListener('change', () => { f.desc.value = DESC[f.papel.value]; }); return f; };
+const temCred = AX.temCred = () => DADOS?.credito === 1, soDono = () => EU.papel === 'dono' && temCred() ? 0 : (avisa(temCred() ? 'Só a direção abre esta tela.' : 'O servidor ainda não tem esta função.'), 1);
+A.axequipe = async () => {
+  fpop(); if (soDono()) return;
+  let l; try { l = await rpc('equipe_listar', {}); } catch (x) { return avisa(x.message); }
+  const jan = painelProprio('Função e desconto da equipe', `<label>Pessoa<select class="c" name="usuario">${l.map(u => `<option value="${esc(u.u)}">${esc(u.n)} (${PAPEIS[u.p]}${u.at ? '' : ', bloqueado'})</option>`).join('')}</select></label>
+    <label>Função<select class="c" name="papel">${Object.entries(PAPEIS).map(([k, n]) => `<option value="${k}">${n}</option>`).join('')}</select></label>
+    <label>Desconto máximo (%)<input class="c" name="desc" inputmode="decimal"></label><p class="mut">A mudança vale na hora. O histórico da pessoa continua guardado.</p>`, 'Salvar',
+    f => { const d = ler(f.desc.value); if (!f.desc.value.trim() || !(d >= 0 && d <= 100)) throw new Error('O desconto vai de 0 a 100%.'); return rpc('equipe_salvar', { usuario: f.usuario.value, papel: f.papel.value, desconto: d }).then(() => avisa('Função e desconto atualizados.')); });
+  const f = descSug(jan), poe = () => { const u = l.find(x => x.u === f.usuario.value); f.papel.value = u.p; f.desc.value = qtd(+u.d); f.papel.disabled = u.eu; };
+  f.usuario.addEventListener('change', poe); poe(); return 1;
+};
+A.axsenha = () => {
+  fpop();
+  painelProprio('Trocar minha senha', `<label>Senha nova (8 caracteres ou mais)<input class="c" name="s1" type="password" autocomplete="new-password"></label><label>Repita a senha nova<input class="c" name="s2" type="password" autocomplete="new-password"></label>`, 'Trocar senha',
+    f => { if (f.s1.value.length < 8) throw new Error('A senha precisa de 8 caracteres ou mais.'); if (f.s1.value !== f.s2.value) throw new Error('As duas senhas estão diferentes.'); return API.trocarSenha(f.s1.value).then(() => avisa('Senha trocada. Use a nova na próxima entrada.')); });
   return 1;
 };
+
+// ---------- crédito: cliente liberado por um período e limites de todos ----------
+AX.perC = c => {
+  if (!temCred() || c.c == 1000) return '';
+  const p = perDe(c.c);
+  return `<div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--linha)"><h2>Liberar por um período</h2>${p ? `<p>${et('ok', `Liberado até ${dm(p.ate)}`)}</p><p>Já comprou ${brl(p.us)} dos ${brl(p.x)} combinados. Liberado por ${esc(p.q)}: ${esc(p.mo)}.${p.eu ? ' Como você liberou, a venda precisa ser feita por outra pessoa.' : ''}</p><div class="lin">${btn('crlib', 'Mudar valor ou prazo', '', c.c)}${btn('crenc', 'Encerrar agora', '', p.id)}</div>` : `<p class="mut">Para quem tem dívida antiga ou passou do limite. O cliente compra a prazo até o valor combinado, sem pedir liberação a cada venda.</p><div class="lin">${btn('crlib', 'Liberar este cliente', '', c.c)}</div>`}</div>`;
+};
+A.crlib = v => {
+  const c = cl(+v), p = perDe(c.c);
+  painelProprio('Liberar ' + c.n, `<p>Hoje deve ${brl(pos(c).ab)}, com ${brl(pos(c).ve)} vencidos.</p><label>Pode comprar a prazo até (R$)<input class="c" name="x" inputmode="decimal" value="${p ? num(p.x) : ''}"></label><label>Por quantos dias<input class="c" name="d" inputmode="numeric" value="30"></label><label>Motivo<input class="c" name="mo" value="${p ? esc(p.mo) : ''}"></label>${p ? '<p class="mut">O que já foi comprado na liberação atual não conta na nova.</p>' : ''}`, 'Liberar cliente',
+    f => rpc('credito_liberar', { cliente: c.c, valor: cent(f.x.value || '0'), dias: parseInt(f.d.value) || 0, motivo: f.mo.value.trim() }).then(() => avisa(`${c.n} pode comprar a prazo até ${brl(cent(f.x.value))}.`)));
+  return 1;
+};
+A.crenc = id => grava(() => rpc('credito_encerrar', { id: +id }), () => avisa('Liberação encerrada. Valem de novo o limite e os dias de atraso.'));
+A.axlimites = () => {
+  fpop(); if (soDono()) return;
+  const r = DADOS.creditoRegra, lt = DADOS.lote; let visto = null, chave = '';
+  const le = f => ({ fator: ler(f.fa.value || '0'), teto: cent(f.te.value || '0'), dias: parseInt(f.di.value) || 0 });
+  const d = painelProprio('Limites de crédito de todos', `<p>O sistema calcula o limite de cada cliente pela média do que ele compra a prazo. Quem você ajustou à mão não muda.</p>
+    <label>Quantas vezes a média do mês<input class="c" name="fa" inputmode="decimal" value="${qtd(+r.fator)}"></label><label>Maior limite automático (R$)<input class="c" name="te" inputmode="decimal" value="${num(+r.teto)}"></label><label>Dias de atraso aceitos<input class="c" name="di" inputmode="numeric" value="${r.dias}"></label>
+    <div id="axprev" aria-live="polite">${lt ? `<p class="mut">Última mudança: ${dm(lt.d)}, por ${esc(lt.q)}, em ${qtd(lt.n)} clientes.</p>` : ''}</div>`, 'Ver como fica', async f => {
+    const a = le(f), j = JSON.stringify(a);
+    if (visto === j) return rpc('credito_aplicar', { ...a, chave }).then(x => avisa(`Limites definidos para ${qtd(x.n)} clientes.`));
+    const x = await rpc('credito_previa', a), L = (t, v) => `<tr><td>${t}<td class="r">${v}`;
+    if (JSON.stringify(le(f)) !== j) return false; // mudou um campo enquanto o servidor calculava
+    d.querySelector('#axprev').innerHTML = `${x.historico ? '' : `<p>${et('cr', 'Faltam as compras de 2026')}</p><p>Sem elas o sistema não tem média: quase todos ficam com limite zero.</p>`}<table><tbody>${L('Clientes que mudam', qtd(x.mudam))}${L('Ficam com limite', qtd(x.com))}${L('Ficam com limite zero', qtd(x.zero))}${L('Ajustados à mão, não mudam', qtd(x.manuais))}${L('Devem e pedem liberação hoje', `${qtd(x.presos)} de ${qtd(x.devem)}`)}${L('Devem e vão pedir depois', `${qtd(x.presosDepois)} de ${qtd(x.devem)}`)}</tbody></table>
+      ${x.nAcima ? `<p style="margin-top:12px"><b>${qtd(x.nAcima)} ${x.nAcima > 1 ? 'clientes comprariam' : 'cliente compraria'} mais que o maior limite.</b> ${x.nAcima > 1 ? 'Eles ficam' : 'Ele fica'} com ${brl(a.teto)}. Para dar mais, confira um a um em Duplicatas a receber, aba Crédito.</p><div style="max-height:180px;overflow:auto"><table><tbody>${x.acima.map(k => L(esc(k.n), num(k.x))).join('')}</tbody></table></div>` : ''}`;
+    if (x.mudam) { visto = j; chave = uuid(); b.textContent = 'Aplicar'; } else throw new Error('Nenhum cliente mudaria com esta regra.');
+    return false;
+  }, lt && ['Desfazer a última', () => rpc('credito_desfazer', { id: lt.id }).then(n => avisa(`Desfeito: ${qtd(n)} clientes voltaram ao limite anterior.`))]);
+  const b = d.querySelector('.go');
+  d.addEventListener('input', () => { if (visto) { visto = null; b.textContent = 'Ver como fica'; d.querySelector('#axprev').innerHTML = '<p class="mut">A regra mudou. Veja de novo como fica.</p>'; } });
+  return 1;
+};
+
+// ---------- avisos: pedido de liberação chega ao gerente, e a resposta chega a quem pediu ----------
+document.head.insertAdjacentHTML('beforeend', `<style>#avz{position:fixed;right:16px;top:72px;z-index:18;display:grid;gap:10px;width:min(360px,calc(100vw - 24px))}#avz:empty{display:none}
+.avzc{display:grid;gap:10px;padding:14px 14px 14px 16px;border-radius:calc(14px*var(--can,1));background:var(--papel);color:var(--tinta);border:1px solid var(--linha);border-left:4px solid var(--wa);box-shadow:var(--som3)}.avzc.ok{border-left-color:var(--ok)}.avzc.cr{border-left-color:var(--cr)}
+.avzc>div:first-child{display:flex;gap:10px;align-items:start}.avzc span{flex:1;display:grid;gap:3px;min-width:0;overflow-wrap:anywhere}.avzc .xis{margin:-6px -6px 0 0}
+#axdlg .lin>.b{white-space:normal;height:auto}#axdlg .lin:has([data-seg])>[data-f]{grid-column:1/-1;flex-basis:100%}#axdlg form:has(#axprev)>.lin{position:sticky;bottom:-22px;margin:0 -4px;padding:10px 4px 22px;background:var(--papel)}
+@media(max-width:959px){#avz{right:12px;top:calc(64px + env(safe-area-inset-top,0px))}}@media print{#avz{display:none}}</style>`);
+AX.avisos = (() => {
+  const vistos = new Set(), q = document.createElement('div'); q.id = 'avz'; q.setAttribute('role', 'status'); document.body.append(q);
+  let cards = [], pedindo = false; const titulo = document.title;
+  const desenha = () => {
+    q.innerHTML = cards.map(c => `<div class="avzc ${c.k}"><div><span><b>${esc(c.t)}</b><small>${esc(c.s)}</small></span><button type="button" class="xis" data-z="x" data-id="${c.id}" aria-label="Fechar aviso">${ic('x')}</button></div>${c.l || c.ir ? `<div class="lin"><button type="button" class="b go" data-z="${c.l ? 'ver' : 'ir'}" data-id="${c.id}">Ver pedido</button></div>` : ''}</div>`).join('');
+    const n = cards.filter(c => c.l).length; document.title = (n ? `(${n}) ` : '') + titulo;
+  };
+  const tira = id => { cards = cards.filter(c => c.id !== id); desenha(); };
+  const texto = l => `${cl(l.v.cli)?.n || 'Cliente'}, ${brl(soma(l.v.pays, p => p.x))}. ${(l.motivos || []).join('; ')}`;
+  const pedido = id => {
+    const l = S.lib.find(x => x.id === id); tira('p' + id); if (!l) return avisa('Este pedido já foi decidido.');
+    const c = cl(l.v.cli);
+    painelProprio('Pedido de liberação', `<p><b>${esc(l.quem)}</b>, às ${esc(l.hora)}, quer vender ${brl(soma(l.v.pays, p => p.x))} para <b>${esc(c?.n || 'cliente')}</b>.</p><ul style="margin:0;padding-left:18px">${(l.motivos || []).map(m => `<li>${esc(m)}</li>`).join('')}</ul>${c && c.c != 1000 ? `<p class="mut">Hoje deve ${brl(pos(c).ab)}, com ${brl(pos(c).ve)} vencidos.</p>` : ''}`, 'Liberar',
+      () => rpc('liberacao_decidir', { id, aprovar: true }).then(r => avisa(`Liberado. Venda ${nmil(r.n)} concluída.`)), ['Recusar', () => rpc('liberacao_decidir', { id, aprovar: false }).then(() => avisa('Recusado. A venda voltou para a espera.'))]);
+  };
+  q.addEventListener('click', e => { const b = e.target.closest('[data-z]'); if (!b) return; e.stopPropagation(); if (b.dataset.z === 'x') tira(b.dataset.id); else if (document.querySelector('dialog[open]')) avisa('Feche a janela aberta primeiro.'); else if (b.dataset.z === 'ir') { const c = cards.find(x => x.id === b.dataset.id); tira(b.dataset.id); A.equipe(c.ir); tudo(); } else pedido(+b.dataset.id.slice(1)); });
+  // o pedido que já estava na tela na entrada não vira cartão: ele aparece no Início e no sino
+  let eu = null; const livre = () => !document.querySelector('dialog[open]') && !document.activeElement?.matches?.('input,textarea,select');
+  let devendo = false; // a tela ficou para atualizar quando a pessoa terminar de digitar
+  async function olha() {
+    if (!DADOS || !temCred() || ocupado || pedindo || LOGIN.L.on || !API.temSessao() || AX.como || !AX.pode('vender|credito')) return;
+    if (eu !== EU.nome) { eu = EU.nome; cards = []; vistos.clear(); desenha(); }
+    if (devendo && livre()) { devendo = false; recarregar().catch(() => { devendo = true; }); return; }
+    if (!AX.pode('credito') && (!S.lib.length || document.hidden)) return;
+    pedindo = true; const vez = vezRecarga;
+    try {
+      const r = await rpc('avisos', {}); if (vez !== vezRecarga || ocupado || eu !== EU.nome) return;
+      const antes = new Set(S.lib.map(l => l.id)), agora = new Set(r.p.map(l => l.id));
+      const novos = r.p.filter(l => !antes.has(l.id)), foram = S.lib.filter(l => !agora.has(l.id));
+      if (!novos.length && !foram.length) return;
+      S.lib = r.p; DADOS.liberacoes = r.p;
+      if (AX.pode('credito')) for (const l of novos) if (!pediu(l)) cards.push({ id: 'p' + l.id, l: 1, k: '', t: `${l.quem} pede liberação`, s: texto(l) });
+      cards = cards.filter(c => !c.l || agora.has(+c.id.slice(1)));
+      for (const x of r.r) if (antes.has(x.id) && !vistos.has(x.id)) { vistos.add(x.id); const n = cl(x.cli)?.n || 'cliente'; cards.push(x.st === 'a' ? { id: 'r' + x.id, k: 'ok', t: `Liberado: venda ${nmil(x.n)}`, s: `${x.q} liberou a venda de ${n} às ${x.h}. Ela já está concluída.` } : { id: 'r' + x.id, k: 'cr', t: 'Pedido recusado', s: `${x.q} não liberou a venda de ${n}. Ela voltou para a espera.` }); }
+      cards = cards.slice(-4); desenha();
+      if (foram.length) devendo = true; else if (livre()) tudo();
+    } catch { } finally { pedindo = false; }
+  }
+  setInterval(olha, 15e3); document.addEventListener('visibilitychange', () => { if (!document.hidden) olha(); });
+  return { olha, pedido, poe(c) { cards = [...cards.filter(x => x.id !== c.id), c].slice(-4); desenha(); } };
+})();
 
 A.axacesso = async () => {
   fpop();
@@ -3867,7 +3992,7 @@ function telaEntrada(msg = '') {
 function lembra(email) {
   try {
     const l = (JSON.parse(localStorage.getItem('axis-quem')) || []).filter(x => x[3] !== email);
-    l.unshift([EU.nome, AX.papel(), chefe() || EU.papel === 'estoque' ? 'g' : 'b', email]);
+    l.unshift([EU.nome, AX.papel(), S.tela === 'meu' ? '' : S.m, email]);
     localStorage.setItem('axis-quem', JSON.stringify(l.slice(0, 6)));
   } catch { }
 }
@@ -3879,23 +4004,24 @@ AX.entrar = async (email, senha) => {
   LOGIN.entrar();
 };
 async function comeca() {
-  const d = await API.rpc('carregar', {}), aberta = DADOS && EU.nome === d.eu.nome ? S.v : null; // sessão que venceu não leva a venda aberta
+  const d = await AX.entra(carga), aberta = DADOS && EU.nome === d.eu.nome ? S.v : null; // sessão que venceu não leva a venda aberta
   vaziaSeg();
   aplica(d);
   AV.quem?.(EU.nome);
-  Object.assign(S, { m: chefe() || EU.papel === 'estoque' ? 'g' : 'b', ia: false, v: aberta?.itens.length ? aberta : vazia(), chat: [] });
-  S.tela = EU.papel === 'dono' || EU.papel === 'gerente' ? 'painel' : EU.papel === 'estoque' ? 'estoque' : 'venda';
+  AX.como = null; AX.arruma();
+  Object.assign(S, { ia: false, v: aberta?.itens.length ? aberta : vazia(), chat: [] });
+  [S.m, S.tela] = AX.casa();
   H = []; hu = null; RC = [];
   for (const c of document.body.children) c.inert = false;
   document.documentElement.dataset.ok = '1';
   tudo();
   // pergunta ao servidor se o assistente está ligado; não segura a entrada
-  AX.estadoIA().catch(() => { });
+  if (AX.pode('axia')) AX.estadoIA().catch(() => { }); else delete document.documentElement.dataset.ia;
 }
 
 A.modo = v => {
-  if (v === 'g' && !chefe() && EU.papel !== 'estoque') return avisa('O modo Gestão é da gerência.');
-  S.m = v; RC = []; S.ab = 'aberto'; S.disp = false; S.tela = v === 'g' ? (chefe() ? 'painel' : 'estoque') : 'venda'; if (!S.v.cor) S.v.vend = EU.nome; S.v.pays = [];
+  if (!AX.modos().includes(v)) return avisa(v === 'g' ? 'O seu acesso não usa o modo Gestão.' : 'O seu acesso não usa o Balcão.');
+  S.m = v; RC = []; S.ab = 'aberto'; S.disp = false; S.tela = AX.casa(v)[1]; if (!S.v.cor) S.v.vend = EU.nome; S.v.pays = [];
 };
 A.bloq = A.sai = () => { fpop(); AX.esqueceIA(); API.sair().then(() => { AX.indo = true; location.reload(); }); return 1; };
 // a janela da pessoa: quem é, os ajustes dela, a equipe (só a direção) e sair. Cores e letras ficam na tela de Aparência
@@ -3903,10 +4029,10 @@ A.eu = (v, e) => {
   e.setAttribute('aria-expanded', 'true');
   const it = (a, i, n, s = '', k = '', c = '') => `<button type="button" data-a="${a}" class="${c}">${ic(i)}<span class="bl"><b>${n}</b>${s ? `<small>${s}</small>` : ''}</span>${k ? `<kbd>${k}</kbd>` : ''}</button>`;
   const mo = (k, n) => `<button type="button" data-a="modo" data-v="${k}" aria-pressed="${S.m === k}">${n}</button>`;
-  pop(e, `<div class="eut">${ava(EU.nome)}<div><b>${esc(EU.nome)}</b><small>${PAPEIS[EU.papel] || ''}</small></div></div>
-  <div class="cfg cl7"><div class="seg">${mo('g', 'Gestão')}${mo('b', 'Balcão')}</div></div>${it('apa', 'sol', 'Aparência', 'Cores, letras, ícones e tabelas')}${it('atalhos', 'teclado', 'Atalhos do teclado', '', '?', 'cl9k')}${noApp() ? '' : it('instalar', 'tela', 'Instalar neste aparelho')}
-  ${EU.papel === 'dono' ? `<hr><p class="eug">Equipe</p>${it('axusuarios', 'pessoa', 'Adicionar pessoa')}${it('axacesso', 'cadeado', 'Bloquear ou liberar acesso')}` : ''}
-  <hr>${it('sai', 'volta', 'Sair', 'Para outra pessoa entrar')}<p class="sobre">Axis Manager <span class="ver">v${VERSAO}</span></p>`);
+  pop(e, `<div class="eut">${ava(EU.nome)}<div><b>${esc(EU.nome)}</b><small>${AX.papel()}</small></div></div>
+  ${AX.modos().length > 1 ? `<div class="cfg cl7"><div class="seg">${mo('g', 'Gestão')}${mo('b', 'Balcão')}</div></div>` : ''}${it('apa', 'sol', 'Aparência', 'Cores, letras, ícones e tabelas')}${it('atalhos', 'teclado', 'Atalhos do teclado', '', '?', 'cl9k')}${noApp() ? '' : it('instalar', 'tela', 'Instalar neste aparelho')}
+  ${novo9() ? AX.menuEq(it) : EU.papel === 'dono' ? `<hr><p class="eug">Equipe</p>${it('axusuarios', 'pessoa', 'Adicionar pessoa')}${temCred() ? it('axequipe', 'clientes', 'Mudar função ou desconto') : ''}${it('axacesso', 'cadeado', 'Bloquear ou liberar acesso')}${temCred() ? it('axlimites', 'livro', 'Limites de crédito de todos') : ''}` : ''}
+  <hr>${API.trocarSenha ? it('axsenha', 'cadeado', 'Trocar minha senha') : ''}${it('sai', 'volta', 'Sair', 'Para outra pessoa entrar')}<p class="sobre">Axis Manager <span class="ver">v${VERSAO}</span></p>`);
   depois(); return 1;
 };
 
@@ -3925,7 +4051,7 @@ painel = () => {
   ${q('A pagar em 7 dias', brl(soma(pag, x => x.x)), `${pag.length} conta(s), com as vencidas.`, 'ir', 'pagar')}
   ${q('Estoque para conferir', neg.length + baixo.length, `${neg.length} com saldo negativo e ${baixo.length} abaixo do mínimo.`, 'ir', 'estoque')}
   ${q('Liberações', S.lib.length, 'Pedidos esperando decisão.', S.lib.length ? 'ir' : '', 'venda')}
-  </div>${S.lib.length ? `<section class="qd"><h2>Esperando liberação</h2>${S.lib.map(l => `<div class="lin" style="justify-content:space-between;padding:6px 0"><span>${esc(l.quem)}, ${l.hora}: ${esc(cl(l.v.cli)?.n || '')}, ${brl(tot(l.v).t)}<br><small class="mut">${esc((l.motivos || []).join('; '))}</small></span><span class="lin"><button class="b go" type="button" data-a="lib" data-v="${l.id}">Liberar</button><button class="b" type="button" data-a="neglib" data-v="${l.id}">Recusar</button></span></div>`).join('')}</section>` : ''}`;
+  </div>${S.lib.length ? `<section class="qd"><h2>Esperando liberação</h2>${S.lib.map(l => `<div class="lin" style="justify-content:space-between;padding:6px 0"><span>${esc(l.quem)}, ${l.hora}: ${esc(cl(l.v.cli)?.n || '')}, ${brl(tot(l.v).t)}<br><small class="mut">${esc((l.motivos || []).join('; '))}</small></span><span class="lin">${pediu(l) ? '<small class="mut">Quem pede não aprova</small>' : `<button class="b go" type="button" data-a="lib" data-v="${l.id}">Liberar</button>`}<button class="b" type="button" data-a="neglib" data-v="${l.id}">Recusar</button></span></div>`).join('')}</section>` : ''}`;
 };
 graf = () => { };
 
@@ -4049,9 +4175,10 @@ addEventListener('beforeunload', e => { if (!AX.indo && (ocupado || pendencias()
 AX.iniciar = () => {
   // logo depois de atualizar, a tela velha espera por cima: a nova só aparece pronta
   const temS = API.temSessao(), vira = AX.troca?.chega(() => { if (temS && !DADOS) LOGIN.aguarda(); });
+  if (AX.convite()) return vira?.();
   if (!temS) { telaEntrada(); return vira?.(); }
   if (!vira) LOGIN.aguarda();
-  comeca().then(() => LOGIN.entrar(true)).catch(e => API.sair().then(() => telaEntrada(e.message))).finally(() => vira?.());
+  comeca().then(() => LOGIN.entrar(!LOGIN.L.on)).catch(e => API.sair().then(() => telaEntrada(e.message))).finally(() => vira?.());
 };
 AX.estado = () => ({ EU, DADOS, S, P, ocupado });
 // liga a aparência e a ajuda, e apaga as portas de entrada
@@ -4062,20 +4189,26 @@ window.AXIS_VISUAL?.liga({ A, I, AV, S: () => S, ic, esc, $, avisa, tudo, fechar
 delete window.AXIS_VISUAL;
 $('#oque').innerHTML = ic('ajuda') + '<span>O que é isto?</span>';
 window.AXIS_AJUDA?.({
-  A, I, AJ, MD, RL, IC, DICA, ic, esc, $, abrir, fechar, fpop, avisa, tudo, chefe, trilha, semDica,
+  AX, A, I, AJ, MD, RL, IC, DICA, ic, esc, $, abrir, fechar, fpop, avisa, tudo, chefe, trilha, semDica,
   S: () => S, D: () => D, papel: () => EU.papel, rotulos: () => Object.values(RL).flatMap(r => colsR(r).map(c => c[0])),
   voltou() { hu = lugar(); while (H.length && mesmo(H.at(-1), hu)) H.pop(); }
 });
 delete window.AXIS_AJUDA;
+// quem pode o quê, a equipe, os convites e as duas etapas
+window.AXIS_EQUIPE.liga({
+  A, I, API, AX, S: () => S, dados: () => DADOS, EU: () => EU, D: () => D, NAV, NAVB, MENU, IM, RG, RL, MD, ic, esc, ava, btn, tabs, brl, num, qtd, dm, cent, ler, cl, vnd, nmil, HOJE: () => HOJE, ocupado: () => ocupado, chefe, novo9, LOGIN, telaEntrada, painelProprio,
+  tudo, avisa, fechar, fpop, aplica, recarregar, comeca, grava, lembra, temCred, vazia, zeraVolta() { H = []; hu = null; RC = []; }, abrirV: n => abrir({ t: 'verv', n }), PAPEIS
+});
 // o alto, o Início, os atalhos rápidos, a logo viva e a Gota da assistente
 window.AXIS_GOTA?.liga({
-  A, I, API, AX, painelP: painelProprio, NAV, NAVB, MENU, IM, RL, VEND, S: () => S, P: () => P, J: () => AI.J, HOJE: () => HOJE, eu: () => EU.nome, ocupado: () => ocupado, chefe, trilha, mapaH, ic, esc, tudo, avisa, fechar, fpop, mira, poeTg,
+  novo9, A, I, API, AX, painelP: painelProprio, NAV, NAVB, MENU, IM, RL, VEND, S: () => S, P: () => P, J: () => AI.J, HOJE: () => HOJE, eu: () => EU.nome, ocupado: () => ocupado, chefe, trilha, mapaH, ic, esc, tudo, avisa, fechar, fpop, mira, poeTg,
   num, brl, dec, qtd, dm, dias, mais, din, fat, ava, cl, ab, pos, tot, cats, cxa, pven, pag7, vencida, doMes, mesAnterior, vendido, custou,
   troca: { painel: f => { painel = f; }, graf: f => { graf = f; }, pop: f => { pop = f(pop); }, chat: f => { AX.noChat = f; }, pendencias: f => { pendencias = f(pendencias); }, depois: f => { depois = f(depois); } }
 });
 delete window.AXIS_GOTA;
 // acesso para os testes locais, só em localhost
 if (location.hostname === 'localhost') window.AXIS_T = { Nova, pendencias, A, AJ, AV, I, estadoIA: () => AX.estadoIA(), S: () => S, D: () => D, dlg: d => { D = d; }, tudo, addp, vazia, RL, MD, mgrava: () => mgrava(), ocupado: () => ocupado, HOJE: () => HOJE };
+AXIS_EQUIPE.tranca(); delete window.AXIS_EQUIPE;
 AX.iniciar();
 
 }
