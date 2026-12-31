@@ -8,13 +8,13 @@ window.AXIS_API ??= (() => {
     sessao = s && { access_token: s.access_token, refresh_token: s.refresh_token, vence: Date.now() + (s.expires_in - 60) * 1000 };
     try { sessao ? sessionStorage.setItem(GUARDA, JSON.stringify(sessao)) : sessionStorage.removeItem(GUARDA); } catch { }
   };
-  async function pede(caminho, corpo, token) {
+  async function pede(caminho, corpo, token, metodo = 'POST') {
     let r;
     try {
       r = await fetch(url + caminho, {
-        method: 'POST',
+        method: metodo,
         headers: { apikey: chave, 'Content-Type': 'application/json', ...(token ? { Authorization: 'Bearer ' + token } : {}) },
-        body: JSON.stringify(corpo ?? {})
+        ...(metodo === 'GET' ? {} : { body: JSON.stringify(corpo ?? {}) })
       });
     } catch { throw Object.assign(new Error('Sem conexão com o servidor. Confira a internet e tente de novo.'), { rede: true }); }
     const t = await r.text();
@@ -23,6 +23,7 @@ window.AXIS_API ??= (() => {
     if (!r.ok) {
       const e = new Error(j?.message || j?.error_description || j?.msg || j?.erro || j?.error || 'O servidor recusou o pedido.');
       e.status = r.status;
+      e.hint = j?.hint || '';
       throw e;
     }
     return j;
@@ -42,12 +43,12 @@ window.AXIS_API ??= (() => {
     return sessao.access_token;
   }
   // 401 é recusado antes de executar: dá para renovar e repetir uma vez sem gravar em dobro
-  async function comSessao(caminho, corpo) {
-    try { return await pede(caminho, corpo, await token()); }
+  async function comSessao(caminho, corpo, metodo) {
+    try { return await pede(caminho, corpo, await token(), metodo); }
     catch (e) {
       if (e.status !== 401 || !sessao) throw e;
       await renova();
-      return pede(caminho, corpo, await token());
+      return pede(caminho, corpo, await token(), metodo);
     }
   }
   return {
@@ -60,6 +61,24 @@ window.AXIS_API ??= (() => {
       try { await pede('/auth/v1/logout?scope=local', {}, await token()); } catch { }
       guarda(null);
     },
+    // sem login: só para abrir o convite e criar a senha
+    publica: (nome, corpo) => pede('/functions/v1/' + nome, corpo),
+    // confirmação em duas etapas. O código certo devolve uma sessão nova, já confirmada
+    fator: {
+      lista: async () => ((await comSessao('/auth/v1/user', null, 'GET')).factors || []).filter(f => f.factor_type === 'totp' && f.status === 'verified'),
+      async novo() {
+        // uma tentativa que ficou pela metade não pode impedir a próxima
+        for (const f of (await comSessao('/auth/v1/user', null, 'GET')).factors || []) if (f.status !== 'verified') await comSessao('/auth/v1/factors/' + f.id, null, 'DELETE');
+        return comSessao('/auth/v1/factors', { factor_type: 'totp', friendly_name: 'Axis Manager', issuer: 'Axis Manager' });
+      },
+      async confirma(id, codigo) {
+        const c = await comSessao(`/auth/v1/factors/${id}/challenge`, {});
+        try { guarda(await comSessao(`/auth/v1/factors/${id}/verify`, { challenge_id: c.id, code: codigo })); }
+        catch (e) { throw e.status === 422 || e.status === 400 ? new Error('Código incorreto. Confira no aplicativo e tente de novo.') : e; }
+      }
+    },
+    // só a senha de quem está com a sessão aberta
+    trocarSenha: senha => comSessao('/auth/v1/user', { password: senha }, 'PUT'),
     rpc: (nome, args) => comSessao('/rest/v1/rpc/' + nome, args),
     funcao: (nome, corpo) => comSessao('/functions/v1/' + nome, corpo),
     // resposta crua, para ler aos poucos (assistente)

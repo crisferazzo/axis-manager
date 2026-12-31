@@ -57,14 +57,14 @@ tipo;tp;tipo produto|Diz de que grupo é este item. Escolha na lista o que mais 
 grupo;grupo cliente|Junta clientes parecidos.|Um grupo só de pedreiros, outro só de construtoras.
 desconto maximo a vista %;desconto a vista %|O maior desconto que pode ser dado quando o cliente paga na hora.
 desconto maximo a prazo %;desconto a prazo %|O maior desconto que pode ser dado quando o cliente vai pagar depois.
-desconto maximo %|O maior desconto que esta pessoa pode dar sem pedir para o gerente.
+desconto maximo %|O maior desconto que esta pessoa pode dar sem pedir para alguém aprovar.
 transportadora|A empresa ou pessoa que leva a mercadoria.
 mod frete|Quem paga o frete: a loja ou o cliente.
 frete|O valor pago para levar ou trazer a mercadoria.
 emitir ao fechar pre venda|O papel que sai sozinho quando a venda termina.
 limite de credito;limite|Até quanto este cliente pode comprar fiado. Passou disso, a venda precisa de liberação.|Limite R$ 500,00 e já deve R$ 450,00: só pode levar mais R$ 50,00 fiado.
 quantas vezes a media do mes|O sistema soma o que o cliente comprou a prazo, divide pelos meses em que comprou e multiplica por este número.|Média de R$ 200,00 com 1,5 vez: limite de R$ 300,00.
-maior limite automatico r$|Ninguém passa deste valor pela conta automática. Para dar mais, a direção ajusta o cliente à mão.
+maior limite automatico r$|Ninguém passa deste valor pela conta automática. Para dar mais, um admin ajusta o cliente à mão.
 dias de atraso aceitos|Com mais dias de atraso que isso, a venda a prazo pede liberação.
 pode comprar a prazo ate r$|Quanto o cliente pode comprar a prazo durante a liberação, somando todas as compras.
 por quantos dias|Depois destes dias a liberação acaba sozinha.
@@ -249,7 +249,21 @@ serie;serie nota;serie nfc e;subserie;modelo fiscal;modelo;no|Número que separa
 tipo emissao nfe;alterar numero nfe proximo;tipo servico;cod trib issqn;issqn %;ja retido na compra st;natureza;indicador;cnpj est;finalidade|Dado da nota fiscal. Só mude com orientação do contador.
 codigo do ajuste;codigo da obrigacao;codigo da receita;recolhida em|Dado de imposto. O contador informa.
 nota fiscal;nota fiscal nf e;nf e;nota;no nota|O papel oficial da venda ou da compra, com número.
-perfil|O que esta pessoa pode ver e fazer no sistema.|Vendedor vende. Caixa recebe. Gerente aprova.
+perfil|O conjunto de coisas que a pessoa já entra podendo fazer.|Atendente vende. Financeiro cuida das contas. Admin cuida de tudo.
+vale ate;ate quando se for por um tempo|Último dia em que isto vale. Depois volta sozinho ao que era antes. Vazio quer dizer sem data para acabar.
+para que|Escreva em poucas palavras. Quem recebe o pedido lê isto antes de decidir.|Cobrir as férias do Caio.
+por dia;por dia em mil|Quanto a pessoa pode usar da Axia em um dia. Vira à meia-noite.|50 mil dá para várias perguntas comuns.
+por semana;por semana em mil|Quanto a pessoa pode usar da Axia de segunda a domingo. Vale o limite que acabar primeiro.
+limite por conta r$|O maior valor de conta que esta pessoa pode pagar sozinha.
+teto em reais|O máximo que a loja gasta com a Axia no mês, somando todos. Chegou nele, ela para até o mês virar.
+em quem|A pessoa que teve o acesso mudado.
+era;ficou|Como estava antes e como ficou depois da mudança.
+quem mudou|O admin que fez a mudança.
+fora do padrao|O que foi liberado ou impedido só para esta pessoa, diferente do perfil dela.
+axia hoje|Quanto a pessoa já usou da Axia hoje e quanto pode usar.
+ultima entrada|A última vez que a pessoa entrou no sistema.
+usa a axia|Liga ou desliga a Axia para esta pessoa.
+gasto no mes|Quanto custou o uso desta pessoa neste mês. É uma estimativa.
 desconto acima do perfil;estoque negativo|Marque para deixar esta pessoa aprovar este tipo de pedido.
 visita;visitas|Ida até o cliente, para vender ou cobrar.
 comprou|Se o cliente comprou alguma coisa, ou quanto comprou.
@@ -487,7 +501,17 @@ mostrar mais|A lista mostra só o começo, para abrir rápido. Toque aqui para v
 atualizar agora|O sistema ganhou uma versão nova. Toque aqui para usar. Se algo não foi salvo, eu aviso antes.|É como trocar a tabela de preços velha pela nova.
 lembrar mais tarde|Esconde o aviso por 15 minutos. Depois ele volta.
 origem da conta|Separa as contas pelo que elas são: venda, aluguel de máquinas, devolução ou de fornecedor.|Escolha Aluguel de máquinas para ver só o que falta receber de betoneiras, andaimes e outros alugados.
-com data futura|Contas já lançadas com a data do documento depois de hoje. Ficam fora do total Em aberto até a data chegar.|Um financiamento com documento de março só entra no total em março.`;
+com data futura|Contas já lançadas com a data do documento depois de hoje. Ficam fora do total Em aberto até a data chegar.|Um financiamento com documento de março só entra no total em março.
+%|Quanto, de cada 100 reais. 5 quer dizer R$ 5,00 em uma compra de R$ 100,00.
+hoje|O que já foi usado hoje e o limite do dia.
+nesta semana|O que já foi usado desde segunda-feira e o limite da semana.
+limites|Quanto a pessoa pode usar. Toque para mudar.
+o que|O que foi mudado no acesso.
+admin master|A pessoa que cuida do sistema. Existe uma só, e ela pode tudo.
+admin|Dono ou gerente. Vê a loja inteira e cuida da equipe.
+atendente|Quem vende e atende no balcão. Vê só as próprias vendas.
+financeiro|Quem cuida das contas a pagar, a receber e do resultado. Não vende.
+rh|Quem cuida das pessoas, da escala e dos documentos. Essa parte ainda está sendo construída.`;
 // ---------- cadastros e documentos: código | explicação | exemplo ----------
 const MODS=String.raw`pes|Mostra todas as pessoas cadastradas em um lugar só: clientes, fornecedores e funcionários.|É como a agenda de telefones da loja.
 for|Guarda os dados de quem vende mercadoria para a loja.|O depósito de cimento, a fábrica de tintas.
@@ -706,7 +730,9 @@ vhj|Vendas feitas|Mostra as vendas que já foram feitas. Daqui você corrige, ca
 prod|Preço e estoque|Procure um produto para saber o preço e quanto tem, sem abrir uma venda.|Quando o cliente pergunta "quanto custa?".|verpreco|Consulta produto
 ia|Assistente|Pergunte sobre a loja com as suas palavras. Ele procura nos dados e responde.|"Quanto o João me deve?"|usaria|
 menu|Mais funções|Mostra tudo o que dá para fazer nesta parte da loja. O menu mostra só o que se usa todo dia.||acharfuncao|
-apa|Aparência|Aqui você deixa o sistema do seu jeito: cor, tamanho da letra, ícones, gráficos e tabelas.|É como arrumar a sua mesa: cada pessoa gosta de um jeito.|aparencia|`;
+apa|Aparência|Aqui você deixa o sistema do seu jeito: cor, tamanho da letra, ícones, gráficos e tabelas.|É como arrumar a sua mesa: cada pessoa gosta de um jeito.|aparencia|
+equipe|Equipe|Aqui os admins cuidam de quem entra no sistema e do que cada pessoa pode fazer.|É o quadro de chaves da loja.|acessos|Usuários e permissões
+meu|Início|A sua tela de entrada. O que o seu acesso inclui aparece no menu.||pediracesso|`;
 // ---------- quadros, abas e títulos ----------
 const PARTES=String.raw`vendidos hoje|A soma de todas as vendas de hoje. Clique em "Abrir" nos quadros para ver mais.
 no mes|Tudo o que a loja vendeu neste mês, comparado com o mês passado.
@@ -838,7 +864,16 @@ Está errada|Anota que esta resposta está errada e por quê.
 logo da loja|O desenho da marca da sua loja, que fica no alto da tela para toda a equipe.|É como a placa na frente da loja.
 ficou boa|Veja como a logo vai aparecer no tema claro e no escuro, antes de usar.
 icones do menu|Os desenhos do menu podem ser em traço simples ou em fita 3D colorida.|O traço é o de fábrica. Na fita 3D, cada área tem a sua cor.
-efeito de vidro|Deixa o menu e as janelas parecendo vidro, com o fundo desfocado.|Computador antigo e lento? Escolha "Sem vidro".`;
+efeito de vidro|Deixa o menu e as janelas parecendo vidro, com o fundo desfocado.|Computador antigo e lento? Escolha "Sem vidro".
+vender e fazer orcamento|Se a pessoa pode abrir orçamento, pré-venda e venda.
+dar desconto|Até quanto de desconto a pessoa dá sozinha. Acima disso, a venda pede liberação.
+cancelar venda|Se a pessoa pode desfazer uma venda já fechada. A mercadoria volta para o estoque.
+liberar credito ou desconto|Se a pessoa pode dizer sim a uma venda que passou do limite. Quem pede nunca aprova o próprio pedido.
+total de vendas|Se a pessoa vê quanto a loja vendeu. "Só as próprias" mostra só o que ela mesma vendeu.
+custo e margem|Se a pessoa vê quanto a loja pagou e quanto ganha em cada produto.
+total a receber e vencido|Se a pessoa vê a soma do que os clientes devem. "Só do cliente atendido" mostra uma conta por vez.
+duas etapas para entrar|Além da senha, os admins digitam um código do celular.
+teto da loja|O máximo que a loja gasta com a Axia no mês, somando todos.`;
 // ---------- botões: ação ou ação:valor | explicação | exemplo ----------
 const BOTOES=String.raw`ir|Abre esta parte do sistema.
 fecha|Fecha esta janela. Nada é gravado.
@@ -859,7 +894,7 @@ prod|Procura um produto para ver preço e saldo.
 esp|Guarda esta venda para terminar depois. Não tira do estoque.|O cliente foi buscar a carteira e você atende o próximo.
 fim|Termina a venda. Abre a janela para dizer como o cliente vai pagar.
 concluir|Grava a venda. O estoque baixa e o dinheiro entra no caixa.
-pedir|Manda um pedido para o gerente aprovar esta venda.
+pedir|Manda um pedido para quem libera crédito aprovar esta venda.
 kfic|Abre a ficha completa deste cadastro.
 vpara|Começa uma venda nova já com este cliente.
 perg|Faz esta pergunta ao assistente. A resposta aparece aqui mesmo.
@@ -873,7 +908,7 @@ avu:d|Anota uma conta paga com o dinheiro da gaveta.|Pagou R$ 20,00 de água.
 favu|Grava este movimento da gaveta.
 fecx|Termina o seu turno. Antes, conte o dinheiro e digite os valores.
 abcx|Começa um turno novo. Você diz quanto tem de troco na gaveta.
-dia|Fecha o dia inteiro da loja, depois que todos os turnos terminaram. Se foi sem querer, a gerência reabre no mesmo dia.
+dia|Fecha o dia inteiro da loja, depois que todos os turnos terminaram. Se foi sem querer, um admin reabre no mesmo dia.
 diap|Encerra um dia que passou e ficou sem encerrar.
 novac|Anota uma conta nova da loja, como luz ou aluguel.
 fnovac|Grava esta conta na lista.
@@ -1047,8 +1082,41 @@ qletra|Usa esta letra junto com a tecla Alt.
 gespera|Volta para esta venda que estava em espera.
 gnota|Abre esta nota para você conferir.
 atr|Mostra os clientes com conta vencida.
-cotap|Mostra quanto cada pessoa pode usar da Axia por dia. Aqui você muda o limite ou dá um extra só para hoje.|É como a franquia de internet do celular, mas por dia.
-cotapede|Pede à gerência para usar mais a Axia hoje. A resposta chega aqui mesmo.`;
+cotap|Abre os limites da Axia: quem usa e quanto cada pessoa pode gastar por dia e por semana.|É como a franquia de internet do celular.
+cotapede|Pede a um admin para usar mais a Axia hoje. A resposta chega aqui mesmo.
+equipe|Abre a parte de quem entra no sistema e do que cada pessoa pode fazer.
+eqadd|Cria o acesso de uma pessoa nova. No fim, sai um link para ela criar a própria senha.|É dar uma chave da loja.
+eqpf|Mostra só as pessoas deste perfil.
+eqlimpa|Tira a busca e os filtros, e mostra todas as pessoas de novo.
+eqconv|Abre este convite, para fazer outro link ou cancelar.
+eqver|Mostra o sistema do jeito que esta pessoa vê. Nada do que você fizer é gravado.|É olhar pela janela dela.
+comosai|Volta para o seu acesso.
+eqperfil|Muda o conjunto de coisas que a pessoa pode fazer.|O atendente passou a cuidar das contas: vira Financeiro.
+eqsenha|Cria um link para a pessoa escolher outra senha. Você nunca vê a senha dela.
+eqfator|Apaga o aplicativo de códigos desta pessoa, para ela configurar de novo.|Use quando ela trocou de celular.
+eqbloq|Fecha ou abre a entrada desta pessoa. Nada do que ela fez é perdido.
+eqexc|Acaba com o acesso desta pessoa para sempre. As vendas dela continuam guardadas.
+eqperm|Padrão segue o perfil. Liberar deixa fazer. Impedir não deixa. Só vale depois de Salvar.
+eqata|Ajusta várias linhas de uma vez. Confira e toque em Salvar.
+eqdesf|Joga fora as mudanças que ainda não foram salvas.
+eqsalva|Grava as mudanças. Valem na hora na tela da pessoa.
+eqpad|Tira o limite próprio desta pessoa e usa o do perfil.
+eqcol|Mostra o que este perfil pode fazer.
+eqposto|Passa o posto de admin master para um dono. Existe um só.
+eqemer|Cria o código para um dono assumir, se o admin master perder o acesso. Guarde fora do computador.
+eqassume|Para um dono virar admin master com o código de emergência.
+eq2f|Liga ou desliga a exigência do código do celular para todos os admins.
+eqteto|Muda o máximo que a loja gasta com a Axia no mês.
+eqlim|Muda quanto esta pessoa pode usar da Axia por dia e por semana.
+eqaxl|Liga ou desliga a Axia para esta pessoa.
+eqaceita|Diz sim ao pedido. Vale na hora.
+eqnega|Diz não ao pedido. A pessoa é avisada.
+eqhmais|Mostra as mudanças mais antigas.
+eqle|Tenta buscar a equipe de novo.
+axpede|Pede a um admin alguma coisa que o seu acesso não tem.
+axpessoa|Pede a um admin o acesso de uma pessoa nova.
+ax2f|Liga o código do celular na sua entrada. Assim, só a senha não basta.
+vbusca|Procura esta venda, mesmo que seja de um colega. A consulta fica anotada.`;
 // ---------- passo a passo ----------
 // # código | assunto | título | resumo | comparação | ação que abre a tela | valor | 1 = só na Gestão
 // > passo | onde fica na tela (* na frente: abrir a tela já faz este passo)      ! dúvida | resposta
@@ -1064,16 +1132,16 @@ const GUIAS=String.raw`# vender|venda|Vender para um cliente|Do primeiro produto
 ! O botão Concluir venda está apagado|Falta dizer como o cliente vai pagar. Olhe o quadro "Falta": ele precisa chegar em zero.
 ! Coloquei o produto errado|Toque no X do lado dele. Só ele sai da venda.
 ! O caixa está fechado|Abra um turno em Caixa e volte. Sua venda continua na tela.
-# fiado|venda|Vender fiado (a prazo)|O cliente leva agora e paga depois.|É a caderneta de antigamente, só que o sistema soma e avisa quem atrasou.|ir|venda
+# fiado|venda|Vender fiado (a prazo)|O cliente leva agora e paga depois.|É a caderneta de antigamente, só que o sistema soma e avisa quem atrasou.|ir|venda||vender
 > *Comece a venda normalmente, em Vender.|[data-a=ir][data-v=venda]
 > Escolha o cliente pelo nome. Fiado só funciona com cliente cadastrado.|#main [data-a=cli]
 > Quer saber se ele pode comprar fiado? Toque em Analisa crédito.|#main [data-a=cred]
 > Coloque os produtos e toque em Encerra.|#main [data-a=fim]
 > Toque em Crediário. O sistema mostra o dia de cada parcela.|#dc [data-a=pg][data-v=cr]
 > Toque em Concluir venda. A dívida já aparece em Receber.|#dc [data-a=concluir]
-! Apareceu "Pedir liberação"|O cliente passou do limite ou está atrasado. Toque no botão: o pedido vai para o gerente, que diz sim ou não.
+! Apareceu "Pedir liberação"|O cliente passou do limite ou está atrasado. Toque no botão: o pedido vai para quem libera crédito na loja, que diz sim ou não.
 ! Falta o cliente|Volte e escolha o nome dele. Não dá para vender fiado para "Consumidor final".
-# espera|venda|Guardar uma venda ou fazer um orçamento|Para quando o cliente ainda vai pensar ou foi buscar a carteira.|É como deixar o carrinho separado no canto, com o nome do cliente.|ir|venda
+# espera|venda|Guardar uma venda ou fazer um orçamento|Para quando o cliente ainda vai pensar ou foi buscar a carteira.|É como deixar o carrinho separado no canto, com o nome do cliente.|ir|venda||vender
 > Coloque o cliente e os produtos, como em uma venda.|#ent
 > Toque em Deixar em espera. Nada sai do estoque.|#main [data-a=esp]
 > Quando o cliente voltar, abra Vender e toque em Importar.|#main [data-a=imp]
@@ -1083,8 +1151,8 @@ const GUIAS=String.raw`# vender|venda|Vender para um cliente|Do primeiro produto
 > Com os produtos na tela, ache o campo Desconto geral % (no Balcão, "Desconto %").|#desc
 > Escreva o número. O total já muda na hora.
 > Para dar desconto em um produto só, escreva na coluna Desc. % da linha dele.
-! Pediu liberação|Cada pessoa tem um desconto máximo. Passou dele, o gerente precisa aprovar.
-# corrigir|venda|Corrigir uma venda que saiu errada|Quantidade, produto, preço, cliente ou pagamento errado.|É como passar corretivo, mas guardando a folha antiga: ninguém perde a história.|vhj|
+! Pediu liberação|Cada pessoa tem um desconto máximo. Passou dele, alguém com permissão precisa aprovar.
+# corrigir|venda|Corrigir uma venda que saiu errada|Quantidade, produto, preço, cliente ou pagamento errado.|É como passar corretivo, mas guardando a folha antiga: ninguém perde a história.|vhj|||vender
 > *Abra Vendas feitas. No modo Gestão, ela fica em Vender e receber, "ver mais".|[data-a=vhj]
 > Toque na venda que está errada.|#dc [data-a=vver]
 > Toque em Reabrir para corrigir.|#dc [data-a=corr]
@@ -1098,7 +1166,7 @@ const GUIAS=String.raw`# vender|venda|Vender para um cliente|Do primeiro produto
 > Leia o que vai acontecer: o que volta para o estoque e quanto devolver ao cliente.
 > Escolha o motivo e toque em Cancelar venda.
 > Devolva o dinheiro ao cliente, se ele já tinha pagado.
-# devolver|venda|O cliente trouxe mercadoria de volta|Devolver tudo ou só uma parte.|Levou 5 sacos, usou 4 e devolveu 1.|vhj|
+# devolver|venda|O cliente trouxe mercadoria de volta|Devolver tudo ou só uma parte.|Levou 5 sacos, usou 4 e devolveu 1.|vhj|||vender
 > Abra Vendas feitas e toque na venda em que ele comprou.|[data-a=vhj]
 > Toque em Devolver itens.|#dc [data-a=dev]
 > Digite quanto voltou de cada produto. Voltou tudo? Toque em Voltou tudo.|#dc [data-a=dvtd]
@@ -1111,7 +1179,7 @@ const GUIAS=String.raw`# vender|venda|Vender para um cliente|Do primeiro produto
 > Escreva um pedaço do nome do produto.
 > Veja o preço e o saldo na linha dele.
 > Se o cliente quiser levar, toque em Vender na mesma linha.
-# receber|receber|Receber de um cliente que comprou fiado|Ele pode pagar tudo ou só uma parte.|Deve R$ 150,00 e trouxe R$ 50,00: a dívida cai para R$ 100,00.|ir|conta
+# receber|receber|Receber de um cliente que comprou fiado|Ele pode pagar tudo ou só uma parte.|Deve R$ 150,00 e trouxe R$ 50,00: a dívida cai para R$ 100,00.|ir|conta||caixa
 > *No menu, toque em Duplicatas a receber (no Balcão, Receber).|[data-a=ir][data-v=conta]
 > Procure o nome do cliente e toque nele.|#cf
 > Confira o que está marcado na lista. É isso que vai ser pago.
@@ -1120,24 +1188,24 @@ const GUIAS=String.raw`# vender|venda|Vender para um cliente|Do primeiro produto
 > Toque em Baixar recebimento. Pronto: a dívida diminuiu.|#main [data-a=receber]
 ! Quero tirar os juros|Marque "Dispensar juros" antes de receber.
 ! Recebi errado|Abra a aba Extrato, ache o pagamento e toque em Estornar. Diga o motivo e a dívida volta como era.
-# parcelar|receber|Dividir uma dívida em parcelas|Quando o cliente não consegue pagar tudo de uma vez.|Devia R$ 300,00 hoje e combinou 3 vezes de R$ 100,00.|ir|conta
+# parcelar|receber|Dividir uma dívida em parcelas|Quando o cliente não consegue pagar tudo de uma vez.|Devia R$ 300,00 hoje e combinou 3 vezes de R$ 100,00.|ir|conta||admin
 > Em Duplicatas a receber, escolha o cliente.|#cf
 > Marque as contas que entram no acordo.
 > Toque em Reparcelar selecionadas.|#main [data-a=rep]
 > Escolha em quantas vezes e o dia da primeira parcela.
 > Confira os valores e confirme. As contas antigas saem e as parcelas novas aparecem.
-# abrircaixa|caixa|Abrir o caixa|O primeiro passo do dia para quem recebe.|É contar as moedas da gaveta antes de abrir a porta da loja.|ir|caixa
+# abrircaixa|caixa|Abrir o caixa|O primeiro passo do dia para quem recebe.|É contar as moedas da gaveta antes de abrir a porta da loja.|ir|caixa||caixa
 > *No menu, toque em Caixa.|[data-a=ir][data-v=caixa]
 > Conte o dinheiro que já está na gaveta.
 > Toque em Abrir turno.|#main [data-a=abcx]
 > Escreva o valor em Troco inicial e confirme.
 ! Já tem um turno aberto|Então é só trabalhar. Só abra outro depois de fechar esse.
-# gaveta|caixa|Tirar ou colocar dinheiro na gaveta|Levar dinheiro para o cofre, pôr troco ou pagar uma conta pequena.|Se tirou da gaveta, anote. Assim o caixa bate no fim do dia.|ir|caixa
+# gaveta|caixa|Tirar ou colocar dinheiro na gaveta|Levar dinheiro para o cofre, pôr troco ou pagar uma conta pequena.|Se tirou da gaveta, anote. Assim o caixa bate no fim do dia.|ir|caixa||caixa
 > *Abra o Caixa.|[data-a=ir][data-v=caixa]
 > Toque em Retirar dinheiro, Colocar troco ou Pagar despesa.|#main [data-a=avu]
 > Escreva o valor e para que foi.
 > Toque em Confirmar. Fica anotado com a hora e o seu nome.|#dc [data-a=favu]
-# fecharcaixa|caixa|Fechar o caixa|Conferir o dinheiro no fim do turno.|O sistema diz quanto deveria ter. Você conta quanto tem. Os dois números precisam ser iguais.|ir|caixa
+# fecharcaixa|caixa|Fechar o caixa|Conferir o dinheiro no fim do turno.|O sistema diz quanto deveria ter. Você conta quanto tem. Os dois números precisam ser iguais.|ir|caixa||caixa
 > *Abra o Caixa.|[data-a=ir][data-v=caixa]
 > Conte as notas e moedas da gaveta.
 > Escreva o valor na coluna Contado. Se preferir, toque em Contar notas e o sistema soma para você.|#main [data-a=notas]
@@ -1145,11 +1213,11 @@ const GUIAS=String.raw`# vender|venda|Vender para um cliente|Do primeiro produto
 > Veja a coluna Diferença. Zero quer dizer que está certo.
 > Toque em Fechar turno.|#main [data-a=fecx]
 ! Não bateu|Conte de novo. Depois procure: faltou anotar uma retirada? Um troco saiu errado? Se não achar, escreva o que aconteceu e feche. A diferença fica registrada.
-# encerrardia|caixa|Encerrar o dia|Fechar a loja no sistema, depois do último turno.|É apagar a luz e trancar a porta: depois disso, ninguém vende até amanhã.|ir|caixa|1
+# encerrardia|caixa|Encerrar o dia|Fechar a loja no sistema, depois do último turno.|É apagar a luz e trancar a porta: depois disso, ninguém vende até amanhã.|ir|caixa|1|admin
 > *Abra o Caixa.|[data-a=ir][data-v=caixa]
 > Veja se todos os turnos estão fechados. Se tiver um aberto, feche primeiro.|#main [data-a=fecx]
 > No quadro Caixa geral de hoje, toque em Encerrar o dia e confirme.|#main [data-a=dia]
-! Encerrei sem querer|A gerência toca em Reabrir o dia, no mesmo lugar, e escreve o motivo. Só vale para o dia de hoje.
+! Encerrei sem querer|Um admin toca em Reabrir o dia, no mesmo lugar, e escreve o motivo. Só vale para o dia de hoje.
 ! Esqueci de encerrar ontem|Aparece um botão com a data do dia que ficou aberto. É só tocar nele.
 # entregadepois|venda|Vender agora e entregar depois|O cliente paga hoje e recebe a mercadoria outro dia.|É guardar a compra com o nome do cliente até a hora de levar.|ir|venda
 > *No menu, toque em Vender.|[data-a=ir][data-v=venda]
@@ -1160,7 +1228,7 @@ const GUIAS=String.raw`# vender|venda|Vender para um cliente|Do primeiro produto
 > Escolha a venda, a data e quanto vai nesta entrega. Pode entregar em partes. Toque em Montar entrega.|#main [data-a=mproc]
 > Quando a mercadoria sair, abra essa entrega e toque em Expedir agora.
 ! O cliente desistiu|Se a entrega já foi montada, cancele a entrega primeiro. Depois devolva ou cancele a venda.
-! Marquei a saída errado|Em Expedição, abra a entrega e toque em Desfazer a saída. Precisa ser a gerência.
+! Marquei a saída errado|Em Expedição, abra a entrega e toque em Desfazer a saída. Precisa de permissão para cancelar venda.
 # novocliente|clientes|Cadastrar um cliente novo|Precisa de cadastro quem vai comprar fiado.|É escrever um nome novo na agenda.|kd|c|1
 > *No menu, toque em Clientes.|[data-a=kd][data-v=c]
 > Toque em Novo.|#main [data-a=knovo]
@@ -1173,8 +1241,8 @@ const GUIAS=String.raw`# vender|venda|Vender para um cliente|Do primeiro produto
 > Abra a aba Crédito.|#main [data-a=ab][data-v=cad]
 > Mude o Limite de crédito e os Dias de atraso permitidos.
 > Confira o valor na tela. Ele já vale para a próxima venda.
-! O sistema não aceitou o limite|Limite muito alto só a direção define. Peça para ela mudar.
-# liberarcliente|clientes|Liberar um cliente por alguns dias|Ele tem dívida antiga ou passou do limite, mas você confia e quer vender.|É dar um crédito com data para acabar: até R$ 500,00, por 30 dias.|ir|conta|1
+! O sistema não aceitou o limite|Limite muito alto só um admin da loja define. Peça para ele mudar.
+# liberarcliente|clientes|Liberar um cliente por alguns dias|Ele tem dívida antiga ou passou do limite, mas você confia e quer vender.|É dar um crédito com data para acabar: até R$ 500,00, por 30 dias.|ir|conta|1|credito
 > Em Duplicatas a receber, escolha o cliente.|#cf
 > Abra a aba Crédito.|#main [data-a=ab][data-v=cad]
 > Toque em Liberar este cliente.|#main [data-a=crlib]
@@ -1182,15 +1250,15 @@ const GUIAS=String.raw`# vender|venda|Vender para um cliente|Do primeiro produto
 > Toque em Liberar cliente. A equipe já pode vender para ele sem pedir a cada compra.
 ! Eu liberei e a venda ainda pede liberação|É de propósito. Quem libera o cliente não faz a venda: outra pessoa precisa vender.
 ! Quero parar antes|No mesmo lugar, toque em Encerrar agora.
-# limitestodos|equipe|Definir o limite de todos os clientes|O sistema olha quanto cada um compra a prazo e sugere o limite.|Quem compra R$ 200,00 por mês fica com R$ 300,00 de limite.|eu||1
+# limitestodos|equipe|Definir o limite de todos os clientes|O sistema olha quanto cada um compra a prazo e sugere o limite.|Quem compra R$ 200,00 por mês fica com R$ 300,00 de limite.|eu||1|dono
 > *Toque na sua letra, no alto da tela, à direita.|#quem
-> Toque em Limites de crédito de todos. Só a direção vê esse botão.|#pop [data-a=axlimites]
+> Toque em Limites de crédito de todos. Só o admin master e os donos veem esse botão.|#pop [data-a=axlimites]
 > Diga quantas vezes a média do mês o cliente pode dever, o maior limite e os dias de atraso.
 > Toque em Ver como fica. Nada é gravado ainda.
 > Leia os números. Se estiver bom, toque em Aplicar.
 ! Fiz e me arrependi|Abra de novo e toque em Desfazer a última. Os limites voltam como estavam.
 ! Mudei o limite de um cliente à mão|O sistema respeita. Quem você ajustou não muda junto com os outros.
-# novoproduto|produtos|Cadastrar um produto novo|Para poder vender e controlar o estoque.|É dar nome e preço para a mercadoria antes de pôr na prateleira.|kd|p|1
+# novoproduto|produtos|Cadastrar um produto novo|Para poder vender e controlar o estoque.|É dar nome e preço para a mercadoria antes de pôr na prateleira.|kd|p|1|estoque
 > Antes, procure se ele já existe, para não ficar repetido.|[data-a=kd][data-v=p]
 > Toque em Novo.|#main [data-a=knovo]
 > Escreva o nome completo, com medida e marca.|#kf_n
@@ -1206,7 +1274,7 @@ const GUIAS=String.raw`# vender|venda|Vender para um cliente|Do primeiro produto
 > Toque em Salvar.|#main [data-a=ksalva]
 ! Não achei a minha unidade|Abra Todas as funções, Cadastros, Unidade. Toque em Novo, escreva a sigla e o nome, e salve. Ela já aparece na lista.
 ! O produto já tem saldo|Cuidado: 10 caixas não viram 10 peças sozinhas. Depois de trocar a unidade, faça a contagem.
-# mudarpreco|produtos|Mudar o preço de um produto|O preço novo vale para as próximas vendas.|Vendas já feitas não mudam.|kd|p|1
+# mudarpreco|produtos|Mudar o preço de um produto|O preço novo vale para as próximas vendas.|Vendas já feitas não mudam.|kd|p|1|estoque
 > Abra Produtos e procure pelo nome.|#kdq
 > Toque no produto.
 > Mude o Preço de Venda. A margem é calculada na hora.|#kf_pr
@@ -1248,7 +1316,7 @@ const GUIAS=String.raw`# vender|venda|Vender para um cliente|Do primeiro produto
 > Confira quantas unidades vêm em cada embalagem. A coluna Entra mostra quanto vai para o estoque.
 > Olhe o preço. Se o custo subiu, toque em Manter as margens de antes.|#main [data-a=mant]
 > Toque em Lançar nota.|#main [data-a=lancar]
-! O botão Lançar nota está apagado|Ainda falta ligar algum produto, ou existe um aviso para conferir na lista. Se a quantidade está certa e o custo antigo é que estava errado, a gerência toca em O custo antigo está errado.
+! O botão Lançar nota está apagado|Ainda falta ligar algum produto, ou existe um aviso para conferir na lista. Se a quantidade está certa e o custo antigo é que estava errado, um admin toca em O custo antigo está errado.
 ! Lancei errado|Abra a nota e toque em Estornar. Ela volta para a conferência.
 # oquecomprar|compras|Saber o que comprar|A lista dos produtos que estão acabando.|É a lista do mercado feita sozinha.|rel|rep|1
 > *Abra Estoque e toque em Ver o que comprar.|#main [data-a=rel]
@@ -1287,7 +1355,7 @@ const GUIAS=String.raw`# vender|venda|Vender para um cliente|Do primeiro produto
 > A receber é o que os clientes devem. A pagar é o que a loja deve.
 > Estoque para conferir são produtos com saldo errado ou acabando.
 > Em cada quadro, toque em Abrir para ver a lista completa.
-# liberar|equipe|Aprovar um pedido de liberação|Um vendedor pediu para passar do limite.|É o vendedor perguntando "posso vender?" e você respondendo sim ou não.|ir|painel|1
+# liberar|equipe|Aprovar um pedido de liberação|Um vendedor pediu para passar do limite.|É o vendedor perguntando "posso vender?" e você respondendo sim ou não.|ir|painel|1|credito
 > *Quando alguém pede, aparece um aviso no alto da tela. Toque em Ver pedido. Se fechou o aviso, vá ao Início.|[data-a=ir][data-v=painel]
 > Leia quem pediu, para qual cliente e por quê.
 > Toque em Liberar para a venda ser concluída.|#main [data-a=lib]
@@ -1295,20 +1363,65 @@ const GUIAS=String.raw`# vender|venda|Vender para um cliente|Do primeiro produto
 ! Eu pedi e estou esperando|A resposta chega sozinha, no alto da sua tela. Não precisa sair do lugar.
 ! O mesmo cliente pede toda hora|Libere o cliente por alguns dias, na aba Crédito da conta dele.
 ! Eu fiz o pedido e não consigo aprovar|É de propósito. Outra pessoa precisa aprovar, para a loja ficar mais segura.
-# novousuario|equipe|Dar acesso para uma pessoa da equipe|Cada pessoa entra com o próprio nome.|É dar uma chave da loja: cada um tem a sua.|eu||1
+# novousuario|equipe|Dar acesso para uma pessoa nova|Cada pessoa entra com o próprio nome e a própria senha.|É dar uma chave da loja: cada um tem a sua.|equipe|pessoas|1|admin
+> *No menu, abra Equipe. Só os admins veem essa parte.|[data-a=equipe][data-v=pessoas]
+> Toque em Adicionar pessoa.|#main [data-a=eqadd]
+> Escreva o nome e o email, e escolha o perfil. O quadro mostra o que a pessoa vai poder e o que não vai.
+> Se precisar, marque algo além do perfil, como operar o caixa.
+> Toque em Criar convite e envie o link pelo WhatsApp. A pessoa abre o link e cria a própria senha.
+! O link venceu|Ele vale por 48 horas. Na lista, toque no convite e depois em Fazer outro link.
+! Mandei para a pessoa errada|Toque no convite e em Cancelar o convite. O link para de funcionar na hora.
+! O perfil Admin está apagado|Só o admin master e os donos criam outros admins.
+# acessos|equipe|Mudar o que uma pessoa pode fazer|Impedir vendas, esconder totais, liberar o caixa e outros.|O perfil é o uniforme: todo atendente começa igual. O ajuste é a exceção de uma pessoa.|equipe|pessoas|1|admin
+> *Abra Equipe e toque no nome da pessoa.|[data-a=equipe][data-v=pessoas]
+> Em cada linha, deixe em Padrão, ou escolha Liberar ou Impedir.
+> Quer esconder o total de vendas, a margem e o vencido? Use o atalho Esconder todos os valores.
+> Se for só por um tempo, preencha Vale até. Depois da data, volta ao padrão sozinho.
+> Confira a faixa no pé da tela e toque em Salvar. Vale na hora.
+! O botão Liberar está apagado|Você só libera o que o seu próprio acesso também tem.
+! Quero ver como ficou|Toque em Ver como, no alto da ficha.
+! Quem mudou isto?|Em Equipe, abra Histórico. Cada mudança fica com autor, dia e hora.
+# sairequipe|equipe|Uma pessoa saiu da loja ou de férias|Bloquear, desbloquear ou excluir.|Bloquear é guardar a chave na gaveta. Excluir é jogar a chave fora.|equipe|pessoas|1|admin
+> *Abra Equipe e toque no nome da pessoa.|[data-a=equipe][data-v=pessoas]
+> Para um tempo, toque em Bloquear. Em até um minuto ela sai do sistema.
+> Para sempre, toque em Excluir e escreva o nome para confirmar.
+! E as vendas que ela fez?|Continuam guardadas, com o nome dela.
+! Bloqueei sem querer|Toque em Desbloquear. O acesso volta igual.
+# limiteaxia|equipe|Definir quem usa a Axia e quanto|Um limite por dia e outro por semana.|É como a franquia de internet do celular.|equipe|axia|1|admin
+> *Abra Equipe e depois Axia.|[data-a=equipe][data-v=axia]
+> Ligue ou desligue a Axia na linha de cada pessoa.
+> Toque em Mudar limites para escolher quanto a pessoa usa por dia e por semana.
+> O teto da loja vale por cima de todos os limites. Só o admin master e os donos mudam.
+! O que é um token?|É o tanto que a Axia lê e escreve. Uma pergunta comum gasta alguns milhares.
+! Acabou o limite de alguém|A pessoa toca em Pedir mais e o pedido chega em Equipe, Pedidos.
+# vercomo|equipe|Ver o sistema como outra pessoa|Para conferir o que ela vê antes de entregar o acesso.|É olhar pela janela dela, sem mexer em nada.|equipe|pessoas|1|admin
+> *Abra Equipe e toque no nome da pessoa.|[data-a=equipe][data-v=pessoas]
+> Toque em Ver como. A tela muda para a visão dela.
+> Ande pelo sistema. Nada do que você fizer é gravado.
+> Toque em Sair desta visão para voltar.
+# pediracesso|equipe|Pedir um acesso que eu não tenho|Um botão não aparece ou uma parte está fechada.|É pedir a chave de uma sala.|eu||
 > *Toque na sua letra, no alto da tela, à direita.|#quem
-> Toque em Adicionar pessoa. Só a direção vê esse botão.|#pop [data-a=axusuarios]
-> Escreva o nome e o email, e crie a primeira senha.
-> Escolha a função: Vendedor vende. Caixa recebe. Estoque cuida da mercadoria. Gerente aprova.
-> Diga até quanto de desconto a pessoa pode dar.
-> Toque em Dar acesso e entregue a senha só para ela.
-! A pessoa mudou de função|No mesmo lugar, use Mudar função ou desconto. Vale na hora.
-! A pessoa saiu da loja|No mesmo lugar, use Bloquear ou liberar acesso. O que ela fez continua guardado.
+> Toque em Pedir um acesso.|#pop [data-a=axpede]
+> Escolha o que você precisa, escreva para quê e envie.
+> A resposta aparece sozinha na sua tela.
+! Sou admin e não vejo esse botão|Quem é admin pede direto para o admin master ou para um dono.
+# duasetapas|equipe|Entrar com duas etapas|Além da senha, um código do celular.|É como o banco, que pede o cartão e a senha.|eu||
+> *Toque na sua letra, no alto da tela, à direita.|#quem
+> Toque em Entrar com duas etapas.|#pop [data-a=ax2f]
+> Instale no celular o Google Authenticator ou outro aplicativo de códigos, e aponte para o desenho da tela.
+> Digite os 6 números que aparecerem e toque em Ligar.
+! Troquei ou perdi o celular|Peça a um admin para tocar em Zerar duas etapas, na sua ficha em Equipe.
+! O código não funciona|Ele muda a cada 30 segundos. Espere o próximo, e veja se a hora do celular está certa.
+# emergencia|equipe|O admin master perdeu o acesso|Um dono assume com o código de emergência.|É a chave reserva guardada no cofre.|equipe|perfis|1|dono
+> *Um dono abre Equipe e depois Perfis.|[data-a=equipe][data-v=perfis]
+> Toque em Usar código de emergência e escreva o código guardado.
+> Pronto: o dono vira admin master, e os outros admins são avisados.
+! Ainda não temos o código|O admin master cria em Equipe, Perfis. Imprima e deixe com um dono, fora do computador.
 # trocar|equipe|Trocar de pessoa no computador|Para cada venda ficar no nome certo.|É como passar o crachá.|eu|
 > *Toque na sua letra, no alto da tela, à direita.|#quem
 > Toque em Sair.|#pop [data-a=sai]
 > A outra pessoa entra com o email e a senha dela.
-# config|equipe|Mudar uma regra da loja|Juros, comissão, o que a venda pergunta.|É o quadro de luz da loja: mexa com calma, porque muda tudo.|mod|cfg|1
+# config|equipe|Mudar uma regra da loja|Juros, comissão, o que a venda pergunta.|É o quadro de luz da loja: mexa com calma, porque muda tudo.|mod|cfg|1|dono
 > *No menu, toque em Configurações.|[data-a=mod][data-v=cfg]
 > Escolha a aba do assunto. Juros ficam em Recebimento.
 > Não sabe o que é um campo? Toque no (i) do lado dele.
@@ -1353,15 +1466,15 @@ const GUIAS=String.raw`# vender|venda|Vender para um cliente|Do primeiro produto
 > Pronto: aperte Alt junto com a letra, de qualquer tela.
 ! Quantos posso ter?|Três na Gestão e três no Balcão. Cada pessoa tem os seus, neste computador.
 ! No celular não aparece|O atalho rápido é do computador. No celular, o menu já fica embaixo.
-# usaria|aparelho|Perguntar ao assistente|Você escreve e ele procura a resposta nos dados da loja.|É como perguntar para um funcionário que conhece todos os papéis.|ia|
+# usaria|aparelho|Perguntar ao assistente|Você escreve e ele procura a resposta nos dados da loja.|É como perguntar para um funcionário que conhece todos os papéis.|ia|||axia
 > *Toque em Assistente. O campo de escrever aparece embaixo, no meio da tela.|#perg
 > Escreva a pergunta do seu jeito, como em uma mensagem, ou toque em uma pergunta pronta.
 > Aperte Enter ou toque na seta.|#iaenv
 > Leia a resposta. Para saber de onde veio o número, toque em Por que assim?
 > Para fechar, toque no X ou fora da conversa. Ela continua lá quando você voltar.
 ! O que é a Axia?|É o nome do assistente. A bolinha de vidro no canto é ela: toque para perguntar.
-! Não achei o Assistente|Ele só aparece quando o dono da loja liga.
-! Apareceu que a minha cota acabou|Cada pessoa pode ter um limite por dia. Ele volta à 0h. Se precisar antes, toque em Pedir mais por hoje: o pedido vai para a gerência.
+! Não achei o Assistente|Ele aparece quando um dono liga e o seu acesso inclui a Axia. Peça a um admin.
+! Apareceu que a minha cota acabou|Cada pessoa tem um limite por dia e outro por semana. O dia vira à meia-noite e a semana, na segunda-feira. Se precisar antes, toque em Pedir mais: o pedido vai para um admin.
 ! Ele pode mudar alguma coisa?|Não. Ele só consulta. Quem grava é sempre você.
 # seminternet|problemas|A internet caiu|O que fazer enquanto não volta.|É como o telefone sem sinal: não adianta falar, espere voltar.|ir|venda
 > Veja se outros sites abrem. Se não abrem, o problema é a internet.
@@ -1379,18 +1492,18 @@ const GUIAS=String.raw`# vender|venda|Vender para um cliente|Do primeiro produto
 > Olhe se ficou algum campo em branco na tela.
 > Olhe se aparece uma frase em vermelho ou amarelo. Ela diz o que falta.
 > Clique com o botão direito no botão e leia para que ele serve.
-> Se ainda não funcionar, pode ser que só o gerente possa usar.
+> Se ainda não funcionar, o seu acesso pode não incluir isto. Toque na sua letra, no alto, e em Pedir um acesso.
 # senha|problemas|Esqueci a senha|Ou o sistema não deixa entrar.||aut|
 > Veja se a tecla Caps Lock está ligada. Ela deixa todas as letras grandes.
 > Toque no desenho do olho para ver o que você escreveu.
-> Ainda não entrou? Peça para a direção da loja criar uma senha nova.
+> Ainda não entrou? Peça a um admin da loja um link de senha nova. Ele faz isso em Equipe, na sua ficha.
 # logo|aparelho|Colocar a logo da loja|Ela aparece no alto da tela para toda a equipe.|É como pôr a placa na frente da loja.|apa|
 > Tenha o arquivo da logo no computador. Serve PNG, SVG ou PDF.
 > Em Aparência, toque em Logo da loja.
 > Toque em Colocar a logo da loja e escolha o arquivo.|[data-a=lgarq]
 > Olhe como ficou no claro e no escuro. Gostou? Toque em Usar esta logo.|[data-a=lgusa]`;
 
-const {A,I,AJ,MD,RL,DICA,ic,esc,$,abrir,fechar,fpop,avisa,tudo,chefe,trilha}=x;
+const {A,I,AX,AJ,MD,RL,DICA,ic,esc,$,abrir,fechar,fpop,avisa,tudo,chefe,trilha}=x;
 const S=new Proxy({},{get:(_,k)=>x.S()[k],set:(_,k,v)=>{x.S()[k]=v;return true}}), D=()=>x.D();
 const cria=(t,a={},h='')=>{const e=document.createElement(t);for(const k in a)e.setAttribute(k,a[k]);e.innerHTML=h;return e};
 const nz=s=>String(s??'').replace(/<[^>]*>/g,' ').replace(/[º°]/g,'o').replace(/ª/g,'a').replace(/²/g,'2').replace(/³/g,'3').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9%#$\/]+/g,' ').replace(/ +/g,' ').trim();
@@ -1401,9 +1514,9 @@ const TE=new Map(lin(TELAS).map(([k,t,a,e,g,ant])=>[k,{t,x:a,e,g,ant}]));
 const DC=new Map(Object.entries(DICA).map(([k,v])=>[nz(k),{x:v}]));
 
 const ASS=[['venda','Vender','venda'],['receber','Receber','livro'],['caixa','Caixa','dinheiro'],['clientes','Clientes','pessoa'],['produtos','Produtos','caixa'],['estoque','Estoque','lista'],['compras','Compras','baixar'],['pagar','Contas da loja','data'],['relatorios','Relatórios','barras'],['equipe','Equipe e regras','cadeado'],['aparelho','Este aparelho','tela'],['problemas','Deu problema?','lampada']];
-const GU=new Map();{let g;for(const l of GUIAS.trim().split('\n')){const p=l.slice(1).trim().split('|');if(l[0]=='#'){const[k,as,t,s,m,a,v,ges]=p;GU.set(k,g={k,as,t,s,m,a,v:v||'',ges:ges=='1',p:[],d:[]})}else if(l[0]=='>')g.p.push({x:p[0].replace(/^\*/,''),s:p[1]||'',ok:p[0][0]=='*'});else if(l[0]=='!')g.d.push({q:p[0],r:p[1]})}}
+const GU=new Map();{let g;for(const l of GUIAS.trim().split('\n')){const p=l.slice(1).trim().split('|');if(l[0]=='#'){const[k,as,t,s,m,a,v,ges,pm]=p;GU.set(k,g={k,as,t,s,m,a,v:v||'',ges:ges=='1',pm,p:[],d:[]})}else if(l[0]=='>')g.p.push({x:p[0].replace(/^\*/,''),s:p[1]||'',ok:p[0][0]=='*'});else if(l[0]=='!')g.d.push({q:p[0],r:p[1]})}}
 // palavras que as pessoas usam e que não estão nos títulos
-const FALAS={vender:'venda balcao atender passar produto fazer',fiado:'prazo caderneta pendurar pendura crediario conta depois',espera:'orcamento reserva guardar carrinho preco cotacao depois segurar',desconto:'abatimento abaixar barato menos',corrigir:'errado errei erro mudar alterar trocar reabrir editar consertar',cancelar:'desistiu apagar excluir anular estornar desfazer',devolver:'devolver devolveu devolucao troca trocar voltar defeito quebrado trouxe',verpreco:'quanto custa valor tem saldo consulta',receber:'pagou pagamento divida deve devendo fiado baixa quitar cobrar',parcelar:'dividir vezes acordo renegociar parcela reparcelar',abrircaixa:'troco comecar dia turno troco iniciar',gaveta:'dinheiro troco sangria retirada retirar cofre troco despesa suprimento tirar',fecharcaixa:'caixa nao bateu fechamento bateu falta sobra diferenca conferir turno fim',encerrardia:'fechar loja fim do dia encerrar reabrir ontem',entregadepois:'entrega futura entregar levar outro dia caminhao separar guardar expedir montar buscar',comissao:'vendedor ganha percentual porcentagem quanto ganhou premio',novocliente:'cadastro cadastrar pessoa freguesa fregues',limite:'credito bloquear liberar quanto pode',novoproduto:'cadastro cadastrar mercadoria item',unidade:'saco metro peca milheiro medida sigla quilo caixa',mudarpreco:'trocar preco mudo mudar preco aumentar abaixar valor reajuste margem',etiqueta:'prateleira imprimir adesivo codigo barras',verestoque:'produto saldo quantidade tem acabando acabou falta faltando sem zerado negativo',movimentos:'historico extrato sumiu saldo errado',contar:'inventario contagem acertar acerto saldo errado conferir',perda:'saco quebrado quebrou estragou molhou venceu sumiu uso consumo doacao',chegou:'nota fornecedor xml entrada compra caminhao descarga recebi mercadoria',oquecomprar:'reposicao pedido lista falta acabando',novaconta:'boleto luz agua aluguel salario despesa lancar',pagar:'paguei quitar fornecedor boleto baixa',notafiscal:'nf nfe nfce cupom danfe emitir contador',relatorio:'planilha excel imprimir lista numeros lucro filtro',inicio:'painel numeros lucro margem dono',liberar:'aprovar autorizar permissao gerente pedido aviso esperando resposta',liberarcliente:'fiado devendo divida antiga atrasado confiar periodo dias credito prazo',limitestodos:'credito fiado media calcular lote todos clientes regra',novousuario:'funcao cargo gerente promover desconto saiu funcionario acesso login senha bloquear demitido equipe pessoa',trocar:'sair usuario outra pessoa login',config:'configuracao juros multa comissao regra ajuste',aparencia:'cor cores escuro claro noite letra fonte tamanho maior aumentar tema icone visual enxergar pequena personalizar',celular:'aplicativo app instalar telefone android iphone',acharfuncao:'onde procurar buscar menu',usarajuda:'informacao explicacao duvida suporte',seminternet:'caiu conexao rede wifi lento gravou',engano:'errado errei desfazer apagar querer',apagado:'nao funciona cinza travado clicar',senha:'trocar mudar entrar esqueci login acesso'};
+const FALAS={vender:'venda balcao atender passar produto fazer',fiado:'prazo caderneta pendurar pendura crediario conta depois',espera:'orcamento reserva guardar carrinho preco cotacao depois segurar',desconto:'abatimento abaixar barato menos',corrigir:'errado errei erro mudar alterar trocar reabrir editar consertar',cancelar:'desistiu apagar excluir anular estornar desfazer',devolver:'devolver devolveu devolucao troca trocar voltar defeito quebrado trouxe',verpreco:'quanto custa valor tem saldo consulta',receber:'pagou pagamento divida deve devendo fiado baixa quitar cobrar',parcelar:'dividir vezes acordo renegociar parcela reparcelar',abrircaixa:'troco comecar dia turno troco iniciar',gaveta:'dinheiro troco sangria retirada retirar cofre troco despesa suprimento tirar',fecharcaixa:'caixa nao bateu fechamento bateu falta sobra diferenca conferir turno fim',encerrardia:'fechar loja fim do dia encerrar reabrir ontem',entregadepois:'entrega futura entregar levar outro dia caminhao separar guardar expedir montar buscar',comissao:'vendedor ganha percentual porcentagem quanto ganhou premio',novocliente:'cadastro cadastrar pessoa freguesa fregues',limite:'credito bloquear liberar quanto pode',novoproduto:'cadastro cadastrar mercadoria item',unidade:'saco metro peca milheiro medida sigla quilo caixa',mudarpreco:'trocar preco mudo mudar preco aumentar abaixar valor reajuste margem',etiqueta:'prateleira imprimir adesivo codigo barras',verestoque:'produto saldo quantidade tem acabando acabou falta faltando sem zerado negativo',movimentos:'historico extrato sumiu saldo errado',contar:'inventario contagem acertar acerto saldo errado conferir',perda:'saco quebrado quebrou estragou molhou venceu sumiu uso consumo doacao',chegou:'nota fornecedor xml entrada compra caminhao descarga recebi mercadoria',oquecomprar:'reposicao pedido lista falta acabando',novaconta:'boleto luz agua aluguel salario despesa lancar',pagar:'paguei quitar fornecedor boleto baixa',notafiscal:'nf nfe nfce cupom danfe emitir contador',relatorio:'planilha excel imprimir lista numeros lucro filtro',inicio:'painel numeros lucro margem dono',liberar:'aprovar autorizar permissao gerente pedido aviso esperando resposta',liberarcliente:'fiado devendo divida antiga atrasado confiar periodo dias credito prazo',limitestodos:'credito fiado media calcular lote todos clientes regra',novousuario:'funcao cargo gerente promover desconto saiu funcionario acesso login senha bloquear demitido equipe pessoa convite convidar admin atendente financeiro rh',acessos:'permissao permissoes bloquear venda esconder valores totais margem lucro impedir liberar perfil acesso funcionario',sairequipe:'demitido demitir saiu ferias bloquear excluir remover funcionario',limiteaxia:'axia tokens cota limite dia semana gasto assistente',vercomo:'testar conferir ver tela outra pessoa',pediracesso:'nao aparece sumiu botao permissao liberar pedir',duasetapas:'seguranca celular codigo aplicativo autenticador senha',emergencia:'master perdeu acesso codigo dono',trocar:'sair usuario outra pessoa login',config:'configuracao juros multa comissao regra ajuste',aparencia:'cor cores escuro claro noite letra fonte tamanho maior aumentar tema icone visual enxergar pequena personalizar',celular:'aplicativo app instalar telefone android iphone',acharfuncao:'onde procurar buscar menu',usarajuda:'informacao explicacao duvida suporte',seminternet:'caiu conexao rede wifi lento gravou',engano:'errado errei desfazer apagar querer',apagado:'nao funciona cinza travado clicar',senha:'trocar mudar entrar esqueci login acesso'};
 
 // ---------- do que trata cada coisa e qual passo a passo combina ----------
 const GT=new Map(Object.entries({liberarcliente:'pode comprar a prazo ate r$,por quantos dias',limitestodos:'quantas vezes a media do mes,maior limite automatico r$,dias de atraso aceitos',limite:'limite credito,limite de credito,limite,limite de atraso dias,dias de atraso permitidos,limite restante',mudarpreco:'trocar preco preco de venda,preco atual,preco novo,margem atual,margem fixa %,sugestao',unidade:'unidade comercial,unidade tributavel,unidade,und,un,medida',oquecomprar:'reposicao minimo,reposicao,minimo,abaixo do minimo,comprar,dura,venda por semana',fiado:'crediario,condicao,condicao padrao,a prazo,primeiro vencimento',desconto:'desconto geral %,desconto geral,desc %,desconto,desconto maximo %',contar:'saldo negativo,contado,o que contar,produtos tem saldo negativo',abrircaixa:'troco inicial,troco inicial na gaveta r$',fecharcaixa:'esperado,diferenca,nao entra na contagem',entregadepois:'entregar depois,entrega futura,ent futura/ord entrega',comissao:'comissao,comissao a vista %,comissao a prazo %,comissao vem de',novousuario:'perfil,senha inicial 8 caracteres ou mais',movimentos:'saldo depois,tipo de movimento',devolver:'devolvido,voltou'}).flatMap(([g,l])=>l.split(',').map(t=>[t,g])));
@@ -1521,7 +1634,8 @@ function guia(k){if(!k)return null;if(GU.has(k))return GU.get(k);const c=k.slice
   const q=[];if(d.doc)q.push({q:'Salvei, mas nada mudou no estoque',r:'Nesta versão, este documento fica só guardado: a parte que termina e lança no estoque ainda não foi ligada.'+(TROCA[c]?` Para fazer valer agora, use “${GU.get(TROCA[c]).t}”.`:'')});else if(!d.uni&&!d.nn)q.push({q:'Não uso mais',r:'Abra e desmarque “Ativo”. Ele some das listas, mas o que já foi feito continua guardado.'});
   return{k,as:null,t:n,s:m.x,m:m.e||'',a:'mod',v:c,ges:true,p,d:q}}
  return null}
-const pode=g=>!g.ges||S.m=='g'||chefe();
+// a pessoa só vê o assunto que o acesso dela alcança
+const pode=g=>(!g.ges||S.m=='g'||AX.modos().includes('g'))&&(!g.pm||AX.pode(g.pm))&&(!g.a||AX.podeIr(g.a,g.v));
 const VAZ=/^(como|eu|faco|fazer|faz|fazo|o|a|os|as|um|uma|de|do|da|dos|das|para|pra|por|quero|queria|preciso|que|se|no|na|em|com|e|meu|minha|ao|isso|esse|essa|foi|tem|ter|quer|nao|mais|um|saiu|esta|ta|deu|algo|coisa|onde)$/;
 function procura(q){const w=nz(q).split(' ').filter(p=>p.length>1&&!VAZ.test(p)).map(p=>p.length>7?p.slice(0,-2):p.length>5?p.slice(0,-1):p);if(!w.length)return{g:[],o:[]};
  // palavra rara vale mais que palavra comum: "devolver" diz mais que "cliente". Palavra curta vale inteira: "cor" não é "corrigir"
@@ -1529,7 +1643,7 @@ function procura(q){const w=nz(q).split(' ').filter(p=>p.length>1&&!VAZ.test(p))
  const l=[...GU.values()].filter(pode).map(g=>[g,' '+nz(g.t)+' '+(FALAS[g.k]||'')+' ',' '+nz(g.s+' '+g.p.map(p=>p.x).join(' ')+' '+g.d.map(d=>d.q).join(' '))+' ']),raro=w.map(p=>1/(1+l.filter(y=>tem(y[1],p)).length));
  const g=l.map(([g,a,b])=>[w.reduce((t,p,i)=>t+(tem(a,p)?3+9*raro[i]:tem(b,p)?1:0),0),g]).filter(y=>y[0]>=(w.length>1?2:1)).sort((a,b)=>b[0]-a[0]).filter((y,i,z)=>y[0]>=z[0][0]*.34).slice(0,6).map(y=>y[1]);
  const tds=n=>{const z=' '+nz(n);return w.every(p=>z.includes(' '+p))};
- const o=[...(S.m=='g'||chefe()?[...MO.keys()].filter(k=>MD[k]&&tds(MD[k].n)).map(k=>['m:'+k,MD[k].n,'Cadastro']).concat([...RE.keys()].filter(k=>RL[k]&&tds(RL[k].n)).map(k=>['r:'+k,RL[k].n,'Relatório'])):[]),...[...nomes()].filter(([z,n])=>tds(n)).map(([z,n])=>['c:'+n,n,'Palavra'])].slice(0,9);
+ const o=[...(S.m=='g'||AX.modos().includes('g')?[...MO.keys()].filter(k=>MD[k]&&AX.podeIr('mod',k)&&tds(MD[k].n)).map(k=>['m:'+k,MD[k].n,'Cadastro']).concat([...RE.keys()].filter(k=>RL[k]&&AX.podeIr('rel',k)&&tds(RL[k].n)).map(k=>['r:'+k,RL[k].n,'Relatório'])):[]),...[...nomes()].filter(([z,n])=>tds(n)).map(([z,n])=>['c:'+n,n,'Palavra'])].slice(0,9);
  return{g,o}}
 let NM;const nomes=()=>{if(NM)return NM;NM=new Map();const p=n=>{const z=nz(n);if(z&&!NM.has(z)&&TM.has(z))NM.set(z,String(n).trim())};for(const d of Object.values(MD)){for(const f of d.fs||[])p(f?.n||'')}for(const n of x.rotulos?.()||[])p(n);return NM};
 AJ.procura=t=>procura(t).g;
@@ -1539,7 +1653,7 @@ const foto=()=>({s:Object.fromEntries(['m','tela','cc','ea','ep','fa','ab','rs',
 function vaiGuia(k){if(S.tela!='aut')V=foto();V?.ax?.remove();fechaTudo();S.tela='aut';S.ag=k;S.at='';S.aq='';$('#main').scrollTop=0;tudo()}
 const fechaTudo=()=>{if($('#pal').open)$('#pal').close();fechar();fpop();desliga()};
 const linG=g=>`<button type="button" class="gl" data-a="aut" data-v="${g.k}">${icon((ASS.find(a=>a[0]==g.as)||[,,'livro'])[2])}<span><b>${esc(g.t)}</b><small>${esc(g.s)}</small></span>${ic('dir')}</button>`;
-const USO={vendedor:['vender','fiado','verpreco','devolver'],caixa:['receber','abrircaixa','gaveta','fecharcaixa'],estoque:['chegou','contar','perda','oquecomprar'],dono:['inicio','vender','chegou','novousuario'],gerente:['inicio','liberar','chegou','fecharcaixa']};
+const USO={vendedor:['vender','fiado','verpreco','devolver'],caixa:['receber','abrircaixa','gaveta','fecharcaixa'],estoque:['chegou','contar','perda','oquecomprar'],dono:['inicio','vender','chegou','novousuario'],gerente:['inicio','liberar','chegou','acessos'],financeiro:['inicio','novaconta','pagar','relatorio'],rh:['pediracesso','duasetapas','usarajuda','aparencia']};
 const volta=()=>V?`<button type="button" class="b" data-a="autv">${ic('volta')}Voltar para onde eu estava</button>`:'';
 AJ.tela=()=>{const g=guia(S.ag);return `<div class="aut">${g?umG(g):S.at&&!S.aq?umA(S.at):inicio()}</div>`};
 function inicio(){const q=S.aq||'',r=q.trim()?procura(q):null,us=(USO[x.papel()]||USO.vendedor).map(k=>GU.get(k)).filter(pode);
@@ -1556,7 +1670,7 @@ function umG(g){const ok=(S.ak||={})[g.k]||=[],n=g.p.length,f=ok.length>=n,abre=
  ${f?`<div class="infe okk">${ic('check')}<p><b>Muito bem!</b> Você chegou ao fim.</p></div>`:''}
  ${g.d.length?`<h2>E se der algo diferente?</h2>${g.d.map((d,i)=>`<details class="duv"><summary>${esc(d.q)}</summary><p>${esc(d.r)}</p></details>`).join('')}`:''}
  ${ver.length?`<h2>Veja também</h2><section class="autl d2">${ver.map(linG).join('')}</section>`:''}`}
-function abreTela(g){if(g.ges&&S.m=='b'){if(!chefe()&&x.papel()!='estoque'){avisa('Só a gerência abre esta parte. Peça ajuda para o gerente.');return false}A.modo('g')}const r=A[g.a]?.(g.v,$('#quem'));if(!r)tudo();return true}
+function abreTela(g){if(g.ges&&S.m=='b'){if(!AX.modos().includes('g')){avisa('O seu acesso não abre esta parte. Peça ajuda para um admin da loja.');return false}A.modo('g')}const r=A[g.a]?.(g.v,$('#quem'));if(!r)tudo();return true}
 Object.assign(A,{
  aut(v){if(S.tela!='aut'){V=null;fechaTudo()}S.tela='aut';S.ag=v||'';if(!v){S.at='';S.aq=''}$('#main').scrollTop=0},
  autas(v){S.ag='';S.at=v;S.aq='';$('#main').scrollTop=0}, autz(){S.ag='';S.at='';S.aq='';$('#main').scrollTop=0},
