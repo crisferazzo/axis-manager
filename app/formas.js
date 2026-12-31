@@ -450,28 +450,11 @@ void main(){vec3 r=vec3(p,2.4),e=vec3(0.,0.,-1.);float t=0.,m=9.;bool ok=false;f
  vec3 q=r+e*t;vec2 h=vec2(.004,0.);vec3 n=normalize(vec3(d(q+h.xyy)-d(q-h.xyy),d(q+h.yxy)-d(q-h.yxy),d(q+h.yyx)-d(q-h.yyx)));float cs=max(n.z,0.);vec4 c=vidro(q,n,cs,1.,T.x,Es,T.w);
  if(Ct.x>.5&&c.a<.995)c+=cota((q.xy-G[0].xy)/G[0].w,cs,T.x,Px*.6)*(1.-c.a);
  float ed=smoothstep(0.,.22,cs);o=c*mix(.92,1.,ed);}`;
-  /* a gota puxada: do rabo (h=0) à cabeça (h=1). K são as três grossuras e a barriga da curva; X o rumo; Q o comprimento, o aperto e o tamanho */
-  const VV = `#version 300 es
-precision highp float;layout(location=0) in vec2 a;uniform vec4 V;out vec2 p;void main(){p=V.xy+a*V.zw;gl_Position=vec4(a,0.,1.);}`;
-  const FV = `#version 300 es
-precision highp float;in vec2 p;out vec4 o;uniform vec4 K,T;uniform vec3 Q;uniform vec2 X;uniform float Px;${TOM}${VID}
-float onda(vec3 q){return sin(q.x*3.1+T.x*1.3)*sin(q.y*2.7-T.x*1.1)*sin(q.z*2.9+T.x*.9);}
-vec3 eixo(vec3 q){float k=sqrt(Q.y);return vec3(dot(q.xy,X)/Q.y,dot(q.xy,vec2(-X.y,X.x))*k,q.z*k);}
-float gro(float h){return (1.-h)*(1.-h)*K.x+2.*h*(1.-h)*K.y+h*h*K.z;}
-/* a bola que mais avança sobre o ponto: a grossura muda ao longo do corpo, então o vizinho mais grosso conta */
-float d(vec3 q){vec3 v=eixo(q);float L=max(Q.x,1e-3),x=v.x/L+.5,m=9.;float r=0.,h=clamp(x,0.,1.);for(int i=0;i<4;i++){float g=gro(h);vec3 w=v-vec3((h-.5)*L,K.w*4.*h*(1.-h),0.);float e=length(w)-g;if(e<m){m=e;r=g;}
- float s=clamp(2.*((1.-h)*(K.y-K.x)+h*(K.z-K.y))/L,-.98,.98);h=clamp(mix(h,x+s*length(w.yz)/(L*sqrt(1.-s*s)),.8),0.,1.);}
- return min(m,min(length(v-vec3(-.5*L,0.,0.))-K.x,length(v-vec3(.5*L,0.,0.))-K.z))-onda(q)*T.y*max(r,.1);}
-void main(){if(d(vec3(p,0.))>Px*2.5){o=vec4(0.);return;}vec3 r=vec3(p,1.7),e=vec3(0.,0.,-1.);float t=0.,m=9.;bool ok=false;for(int i=0;i<52;i++){float h=d(r+e*t);m=min(m,h);if(h<.003){ok=true;break;}t+=h*.80;if(t>3.4)break;}
- vec3 v=eixo(vec3(p,0.));float h=clamp(v.x/max(Q.x,1e-4)+.5,0.,1.),es=mix(1.,gro(h)/.93,Q.z),al=v.x/(1.+Q.x/1.86);vec2 s=X*al+vec2(-X.y,X.x)*(v.y-K.w*4.*h*(1.-h))/max(es,.3);
- if(!ok){float a=smoothstep(Px*1.1,0.,m);if(a<=0.){o=vec4(0.);return;}vec3 c=mix(mist(vec3(s,0.),T.x),vec3(1.),.45);o=vec4(c*a,a)*mix(.38,.9,Vi);return;}
- vec3 q=r+e*t;vec2 w=vec2(.004,0.);vec3 n=normalize(vec3(d(q+w.xyy)-d(q-w.xyy),d(q+w.yxy)-d(q-w.yxy),d(q+w.yyx)-d(q-w.yyx)));float cs=max(n.z,0.);vec4 c=vidro(vec3(s,q.z/max(es,.3)),n,cs,1.,T.x,T.z,T.w);
- float ed=smoothstep(0.,.22,cs);o=c*mix(.92,1.,ed);}`;
   let P = null; const progs = gl => { if (P) return P; const pr = (v, f) => { const p = gl.createProgram(); for (const [t, s] of [[gl.VERTEX_SHADER, v], [gl.FRAGMENT_SHADER, f]]) { const h = gl.createShader(t); gl.shaderSource(h, s); gl.compileShader(h); if (!gl.getShaderParameter(h, gl.COMPILE_STATUS)) throw Error('axia: ' + gl.getShaderInfoLog(h)); gl.attachShader(p, h); } gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw Error('axia: ' + gl.getProgramInfoLog(p)); const u = {}, q = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); for (let i = 0; i < q; i++) { const k = gl.getActiveUniform(p, i).name.replace('[0]', ''); u[k] = gl.getUniformLocation(p, k); } return { p, u }; };
     const malha = (nu, nv, f, faces = [1]) => { const v = [], ix = []; for (const s of faces) { const b = v.length / 3; for (let i = 0; i <= nu; i++) for (let j = 0; j <= nv; j++) v.push(...f(i / nu, j / nv, s)); for (let i = 0; i < nu; i++) for (let j = 0; j < nv; j++) { const a = b + i * (nv + 1) + j; ix.push(a, a + 1, a + nv + 1, a + 1, a + nv + 2, a + nv + 1); } } const vao = gl.createVertexArray(); gl.bindVertexArray(vao); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(v), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 0, 0); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(ix), gl.STATIC_DRAW); gl.bindVertexArray(null); return { vao, n: ix.length }; };
     const q = gl.createVertexArray(); gl.bindVertexArray(q); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0); gl.bindVertexArray(null);
     // na estrela, mais pontos perto das quatro pontas, onde a curva é fechada
-    return P = { estrela: pr(VE, FE), anel: pr(VA, FA), gota: pr(VG, FG), voo: pr(VV, FV), me: malha(160, 18, (u, r, s) => { const k = u * 4, i = Math.floor(k), x = k - i; return [(i + (x - .62 * sin(TAU * x) / TAU)) * PI / 2, sin(r * PI / 2), s]; }, [1, -1]), ma: malha(110, 20, (u, r) => [u * TAU, r * TAU, 0]), q }; };
+    return P = { estrela: pr(VE, FE), anel: pr(VA, FA), gota: pr(VG, FG), me: malha(160, 18, (u, r, s) => { const k = u * 4, i = Math.floor(k), x = k - i; return [(i + (x - .62 * sin(TAU * x) / TAU)) * PI / 2, sin(r * PI / 2), s]; }, [1, -1]), ma: malha(110, 20, (u, r) => [u * TAU, r * TAU, 0]), q }; };
   const rot = (x, y, z) => { const a = cos(x), b = sin(x), c = cos(y), d = sin(y), e = cos(z), f = sin(z); /* Ry * Rx * Rz, em colunas */ return [c * e + d * b * f, a * f, -d * e + c * b * f, -c * f + d * b * e, a * e, d * f + c * b * e, d * a, -b, c * a]; };
   const MP = {}, PTS = N => MP[N] ||= Array.from({ length: N }, (_, i) => { const y = 1 - 2 * (i + .5) / N, r = sqrt(1 - y * y), t = i * PI * (3 - sqrt(5)); return { x: r * cos(t), y, z: r * sin(t), s: i / N, a: (i * .61803) % 1, b: (i * .7548) % 1, t }; });
 
@@ -534,17 +517,6 @@ void main(){if(d(vec3(p,0.))>Px*2.5){o=vec4(0.);return;}vec3 r=vec3(p,1.7),e=vec
     }
     // uma foto dela com outra cor, sem mexer na que está na tela
     foto(q) { const c = document.createElement('canvas'), g = { x: this.x }; for (const k in q) g[k] = this[k]; c.width = c.height = this.el.width; Object.assign(this, q, { x: c.getContext('2d') }); try { this.pinta(); } finally { Object.assign(this, g); } return c; }
-    /* a gota esticada, deitada, com a cabeça à direita: o rastro que ela deixa quando corre. É desenhada uma vez, no tempo livre.
-       U: pontos por unidade; L: comprimento; rt, rn, rh: as grossuras do rabo, do meio e da cabeça */
-    rastro(q, U, L, rt, rn, rh) {
-      const gl = PLACA.gl; if (!gl) return null; const g = {}; for (const k in q) g[k] = this[k]; Object.assign(this, q);
-      try {
-        const p = progs(gl).voo, { u } = p, c = PLACA.c, m = rh * 1.12, w = Math.ceil((L + 2 * m) * U), h = Math.ceil(2 * m * U), o = document.createElement('canvas'); o.width = w; o.height = h; if (c.width < w || c.height < h) { c.width = max(c.width, w); c.height = max(c.height, h); }
-        gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, w, h); gl.enable(gl.SCISSOR_TEST); gl.scissor(0, 0, w, h); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.disable(gl.DEPTH_TEST); gl.disable(gl.BLEND); gl.disable(gl.CULL_FACE); gl.useProgram(p.p); gl.bindVertexArray(progs(gl).q);
-        gl.uniform4f(u.V, 0, 0, w / 2 / U, h / 2 / U); gl.uniform3fv(u.TP, paleta(this.te, this.pl)); gl.uniform1f(u.Cl, this.cl); gl.uniform1f(u.Vi, this.vi); gl.uniform4f(u.K, rt, rn, rh, 0); gl.uniform3f(u.Q, L, 1, 1); gl.uniform2f(u.X, 1, 0); gl.uniform4f(u.T, this.f * 1.1, .024, 0, 0); gl.uniform1f(u.Px, 2 / U); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.enable(gl.DEPTH_TEST); gl.bindVertexArray(null);
-        { const x = o.getContext('2d'), z = Math.round((L + m) * U); x.drawImage(c, 0, c.height - h, w, h, 0, 0, w, h); x.clearRect(z, 0, w - z, h); } /* daqui para a frente quem aparece é a bola */ return { c: o, l: (L + 2 * m) * U, cab: 1 - m / (L + 2 * m), corpo: L * U, alt: 2 * m * U };
-      } finally { Object.assign(this, g); }
-    }
     estrela(gl, p, { x = 0, y = 0, z = 0, r = 1, R, pot = .62, h = .30, tor = 0, on = 0, fo = 0, cor = [.5, .42], b = 0 }) { const { u } = p.estrela; gl.useProgram(p.estrela.p); gl.uniformMatrix3fv(u.R, false, R); gl.uniform4f(u.P, x, y, r, tor); gl.uniform4f(u.F, pot, h, fo, on); gl.uniform2f(u.O, 1 / 1.24, 1 / 1.24); gl.uniform1f(u.Z, z); gl.uniform4f(u.K, cor[0], cor[1], 0, 0); gl.uniform1f(u.B, b); gl.bindVertexArray(p.me.vao); gl.drawElements(gl.TRIANGLES, p.me.n, gl.UNSIGNED_SHORT, 0); }
     centelha(gl, p) {
       const { s, t, f, en, g } = this, re = 1 + .025 * sin(t * 1.7), gi = f * 1.0 * s.pensa; const Y = .30 * sin(t * .8) * (1 - s.pensa) + g[0] * .5 + sin(f * .9) * .9 * s.pensa, X = -g[1] * .4 + .12 * sin(t * .6);
@@ -580,42 +552,52 @@ void main(){if(d(vec3(p,0.))>Px*2.5){o=vec4(0.);return;}vec3 r=vec3(p,1.7),e=vec
 })();
 
 /* A Gota que atravessa a tela, do canto ao campo da conversa e de volta.
-   Nada é desenhado no caminho: são fotos dela, tiradas antes, e o movimento inteiro (lugar, esticão, cor) é entregue de uma vez à placa de vídeo, só com transform e opacity.
-   Por isso ele não engasga nem quando a página está ocupada montando a conversa. Regra para mexer aqui: nenhuma conta por quadro, nenhuma largura, posição ou desfoque animados. */
+   Nada é desenhado no caminho: são imagens dela, preparadas antes, e o movimento inteiro (lugar, esticão, cor, borrão) é entregue de uma vez à placa de vídeo, só com transform e opacity.
+   Por isso ele não engasga nem quando a página está ocupada montando a conversa. Regra para mexer aqui: nenhuma conta por quadro, nenhuma largura, posição ou desfoque animados.
+   A sensação de velocidade vem de três coisas: ela larga já correndo, chega em menos de um quinto de segundo, e o borrão mostra por onde ela passou. */
 const GRAV = (() => {
-  const { hypot, min, max, exp, sin, abs, atan2, PI } = Math, lim = (x, a = 0, b = 1) => min(b, max(a, x)), mis = (a, b, t) => a + (b - a) * t, liso = x => (x = lim(x), x * x * x * (x * (x * 6 - 15) + 10));
-  const LADO = 68, PASSOS = 30, ASSENTA = 240, dura = (de, pa) => 300 + min(1400, hypot(pa.x - de.x, pa.y - de.y)) * .12;
-  /* onde ela está e com que forma num instante t (ms): s é a parte do caminho; v a velocidade, de 0 a 1; e o esticão no rumo do movimento; r o comprimento do rastro, em px.
-     A largada é mais viva que a chegada, e ao chegar ela aperta contra o lugar, volta e assenta */
+  const { hypot, min, max, exp, sin, cos, abs, atan2, sqrt, acos, PI } = Math, lim = (x, a = 0, b = 1) => min(b, max(a, x)), mis = (a, b, t) => a + (b - a) * t, liso = x => (x = lim(x), x * x * x * (x * (x * 6 - 15) + 10));
+  const LADO = 68, PASSOS = 40, ASSENTA = 170, RASTRO = 340, Z = .86, dist = (de, pa) => hypot(pa.x - de.x, pa.y - de.y), dura = (de, pa) => 132 + min(1400, dist(de, pa)) * .044;
+  // uma mola firme, solta de uma vez: o maior impulso vem logo no começo, e ela para no lugar quase sem passar dele
+  const K1 = sqrt(1 - Z * Z), K2 = PI - acos(Z), mola = (t, MS) => { if (t <= 0) return 0; const w = K2 / K1 / MS, a = K1 * w * t; return 1 - exp(-Z * w * t) * (cos(a) + Z / K1 * sin(a)); };
+  /* onde ela está e com que forma num instante t (ms): s é a parte do caminho; v a rapidez, em px por ms; e o esticão no rumo do movimento;
+     r o comprimento do rastro, em px: vai de onde ela está até onde estava há pouco */
   const passo = (de, pa, t, MS = dura(de, pa)) => {
-    const D = hypot(pa.x - de.x, pa.y - de.y), anda = u => liso(lim(u) ** .82), u = t / MS, s = anda(u), v = lim((anda(u + .02) - anda(u - .02)) / .04 / 2.1), q = max(0, t - MS * .88) / 1000, bate = u > .88 ? .20 * exp(-12 * q) * sin(24 * q) : 0;
-    return { x: mis(de.x, pa.x, s), y: mis(de.y, pa.y, s), w: mis(de.w, pa.w, s), s, v, e: 1 + .16 * v - bate, r: min(D * .42, 230) * v };
+    const D = dist(de, pa), s = mola(t, MS), v = max(0, mola(t + 4, MS) - mola(t - 4, MS)) * D / 8, q = max(0, t - MS * .94) / 1000, bate = q ? .17 * exp(-19 * q) * sin(34 * q) * lim(D / 400, .4) : 0;
+    return { x: mis(de.x, pa.x, s), y: mis(de.y, pa.y, s), w: mis(de.w, pa.w, lim(s)), s, v, e: 1 + min(.34, v * .045) - bate, r: max(0, s - mola(t - 42, MS)) * D };
   };
   let V = null, FOTOS = null, frio = null, chegada = -1e9, corte = null; // corte: o último voo parou no meio; diz se ela ia quente
   const some = () => { if (!V) return; const { ax, el } = V; corte = V.quente; V = null; ax.voo = false; el.remove(); };
-  const copia = c => { const n = document.createElement('canvas'); n.width = c.width; n.height = c.height; n.getContext('2d').drawImage(c, 0, 0); return n; };
+  const tela = (w, h) => { const c = document.createElement('canvas'); c.width = Math.round(w); c.height = Math.round(h); return c; }, copia = c => { const n = tela(c.width, c.height); n.getContext('2d').drawImage(c, 0, 0); return n; };
   const QUENTE = { canto: false, te: 1, vi: 1, br: .8, cl: .3 };
+  // a bola borrada no rumo: a média dela mesma em várias posições. O quadro é o dobro da largura, para o borrão caber
+  const borra = b => { const n = tela(b.width * 2, b.height), x = n.getContext('2d'), N = 26, L = b.width * .5; let so = 0; for (let i = 0; i < N; i++) so += 1 - .7 * ((i + .5) / N * 2 - 1) ** 2; x.globalCompositeOperation = 'lighter'; for (let i = 0; i < N; i++) { const q = (i + .5) / N * 2 - 1; x.globalAlpha = (1 - .7 * q * q) / so; x.drawImage(b, b.width / 2 + q * L / 2, 0); } return n; };
+  /* o rastro: cada linha da bola vira uma faixa da sua própria cor, que afina e some para trás. A cabeça fica na borda direita */
+  const risca = (b, d) => { const m = tela(1, b.height), n = tela(RASTRO * d, b.height), x = n.getContext('2d'), W = n.width, H = n.height, y = m.getContext('2d'), k = b.width * .42; y.imageSmoothingQuality = 'high'; y.drawImage(b, (b.width - k) / 2, 0, k, H, 0, 0, 1, H); for (let i = 0; i < W; i++) { const q = i / W, g = H * (.10 + .74 * q ** .8); x.globalAlpha = q ** 1.5 * (1 - liso((q - .90) / .10)); /* some embaixo da bola, para não haver emenda */ x.drawImage(m, 0, 0, 1, H, i, (H - g) / 2, 1, g); } return n; };
   return {
     dura, ASSENTA, passo,
     get voando() { return !!V; },
-    // quanto da luz já chegou ao lugar novo: nada no caminho, e ela acende devagar depois do pouso
-    get chegou() { return V ? 0 : liso((performance.now() - chegada) / 420); },
+    // quanto da luz já chegou ao lugar novo: nada no caminho, e ela acende depois do pouso
+    get chegou() { return V ? 0 : liso((performance.now() - chegada) / 260); },
     // onde ela está agora, para quem muda de ideia no meio do caminho
     agora() { if (!V) return null; const f = passo(V.de, V.pa, V.an.currentTime || 0, V.ms); return { x: f.x, y: f.y, w: f.w }; },
     para: some,
     // a conversa abriu no meio do voo: a Gota volta para cima dela e, se o lugar previsto mudou, corrige o rumo
-    acerta(pa) { if (!V) return; const { el, pa: p } = V, dx = pa.x - p.x, dy = pa.y - p.y; try { el.hidePopover(); el.showPopover(); } catch { } if (abs(dx) + abs(dy) > 1) el.animate({ transform: ['none', `translate(${dx}px,${dy}px)`] }, { duration: 180, easing: 'ease-out', fill: 'forwards' }); },
-    // no tempo livre: as duas fotos que o voo usa, a dela quente e a do rastro
-    ensaia(ax) { if (FOTOS || V || !ax?.ok) return; const d = FITA3D.DPR(), b = ax.foto(QUENTE), r = ax.rastro({ ...QUENTE, te: .8 }, LADO / 2.24 * d, 5, .05, .42, .88); if (r) FOTOS = { b, r, d }; },
+    acerta(pa) { if (!V) return; const { el, pa: p } = V, dx = pa.x - p.x, dy = pa.y - p.y; try { el.hidePopover(); el.showPopover(); } catch { } if (abs(dx) + abs(dy) > 1) el.animate({ transform: ['none', `translate(${dx}px,${dy}px)`] }, { duration: 140, easing: 'ease-out', fill: 'forwards' }); },
+    // no tempo livre: as três imagens que o voo usa, a dela quente, a borrada e a do rastro
+    ensaia(ax) { if (FOTOS || V || !ax?.ok) return; const d = FITA3D.DPR(), b = ax.foto(QUENTE); FOTOS = { b, m: borra(b), r: risca(b, d) }; },
     /* o.fim: ela pousou. o.quente: na ida ela é chamada, então esquenta no caminho; na volta, esfria */
     voa(ax, de, pa, { fim, quente = false } = {}) {
-      some(); const MS = dura(de, pa), T = MS + ASSENTA, ang = atan2(pa.y - de.y, pa.x - de.x), el = document.createElement('div'), ida = corte === true && !quente && FOTOS, a = copia(ida ? FOTOS.b : ax.el), b = quente ? FOTOS?.b : frio, r = FOTOS?.r, d = FITA3D.DPR(); if (quente && corte !== false) frio = a; corte = null;
-      el.className = 'avoo'; el.setAttribute('aria-hidden', 'true'); el.popover = 'manual'; const bola = document.createElement('i'); a.className = 'av-a'; bola.append(a); let cb = null, rb = null;
-      if (b && b !== a) { cb = copia(b); cb.className = 'av-b'; bola.append(cb); } if (r) { rb = copia(r.c); rb.className = 'av-r'; rb.style.cssText = `width:${r.l / d}px;height:${r.alt / d}px;left:${-r.l / d * r.cab}px;top:${-r.alt / d / 2}px;transform-origin:${r.cab * 100}% 50%`; el.append(rb); } el.append(bola);
-      const kb = [], kr = [], kc = [], kv = []; for (let i = 0; i <= PASSOS; i++) { const f = passo(de, pa, i / PASSOS * T, MS), k = f.w / LADO, lu = `translate(${f.x.toFixed(2)}px,${f.y.toFixed(2)}px) rotate(${ang.toFixed(4)}rad)`; kb.push(`${lu} scale(${(k * f.e).toFixed(4)},${(k * (2 - f.e) ** .8).toFixed(4)}) rotate(${(-ang).toFixed(4)}rad)`); if (r) kr.push(`${lu} scale(${max(.02, f.r / (r.corpo / d)).toFixed(4)},${(k * (1 - .10 * f.v)).toFixed(4)})`); const cor = liso(quente ? f.s * 4 : (f.s - .45) * 1.8), op = quente ? cor : 1 - cor; kc.push(cor); /* pela bola de vidro o rastro apareceria por dentro: ele só existe enquanto ela tem cor */ kv.push(lim(f.v * 2.4) * op ** 5); }
-      const o = { duration: T, fill: 'both' }, an = bola.animate({ transform: kb }, o); cb?.animate({ opacity: kc }, o); rb?.animate({ transform: kr, opacity: kv }, o); if (cb && !quente) a.animate({ opacity: [1, 1, 0] }, { ...o, duration: MS }); document.body.append(el); try { el.showPopover(); } catch { } ax.voo = true; const eu = V = { ax, el, an, de, pa, quente, ms: MS };
+      some(); const MS = dura(de, pa), T = MS + ASSENTA, ang = atan2(pa.y - de.y, pa.x - de.x), el = document.createElement('div'), F = FOTOS, a = copia(corte === true && !quente && F ? F.b : ax.el), b = quente ? F?.b : frio; if (quente && corte !== false) frio = a; corte = null;
+      el.className = 'avoo'; el.setAttribute('aria-hidden', 'true'); el.popover = 'manual'; const bola = document.createElement('i'), poe = (c, k, pai = el) => { c.className = k; pai.append(c); return c; }, rb = F && poe(copia(F.r), 'av-r'), mb = F && poe(copia(F.m), 'av-m'); el.append(bola); poe(a, 'av-a', bola); const cb = b && b !== a ? poe(copia(b), 'av-b', bola) : null;
+      const kb = [], km = [], kr = [], ob = [], om = [], or = [], kc = [], gira = ` rotate(${ang.toFixed(4)}rad) scale(`, n = v => v.toFixed(4);
+      for (let i = 0; i <= PASSOS; i++) {
+        const f = passo(de, pa, i / PASSOS * T, MS), k = f.w / LADO, ex = k * f.e, ey = k * (2 - f.e) ** .8, lu = `translate(${f.x.toFixed(2)}px,${f.y.toFixed(2)}px)` + gira, cor = liso(quente ? f.s * 5 : (f.s - .5) * 2), op = quente ? cor : 1 - cor, bo = liso((f.v - .5) / 2.6) * op;
+        kb.push(`${lu}${n(ex)},${n(ey)}) rotate(${n(-ang)}rad)`); km.push(`${lu}${n(ex)},${n(ey)})`); kr.push(`${lu}${n(max(.01, f.r / RASTRO))},${n(ey)})`); kc.push(cor); om.push(bo); ob.push(1 - .62 * bo); /* pela bola de vidro o rastro apareceria por dentro: ele só existe enquanto ela tem cor */ or.push(lim(f.r / 60) * op ** 2);
+      }
+      const o = { duration: T, fill: 'both' }, an = bola.animate({ transform: kb, opacity: ob }, o); cb?.animate({ opacity: kc }, o); mb?.animate({ transform: km, opacity: om }, o); rb?.animate({ transform: kr, opacity: or }, o); if (cb && !quente) a.animate({ opacity: [1, 1, 0] }, { ...o, duration: MS }); document.body.append(el); try { el.showPopover(); } catch { } ax.voo = true; const eu = V = { ax, el, an, de, pa, quente, ms: MS };
       // pousou: a Gota viva aparece por baixo, já com a cor certa, e a foto some por cima dela
-      an.onfinish = () => { if (V !== eu) return; V = null; ax.voo = false; chegada = performance.now(); if (quente) Object.assign(ax, { te: 1, vi: 1, br: .95, qu: .95, cl: .3 }); else Object.assign(ax, { vi: .8, te: ax.te * .4, br: 0, qu: 0, al: 0, cl: 0 }); ax.pinta(); ax.acorda(); fim?.(); el.animate({ opacity: [1, 0] }, { duration: 160, fill: 'forwards' }).onfinish = () => el.remove(); };
+      an.onfinish = () => { if (V !== eu) return; V = null; ax.voo = false; chegada = performance.now(); if (quente) Object.assign(ax, { te: 1, vi: 1, br: .95, qu: .95, cl: .3 }); else Object.assign(ax, { vi: .8, te: ax.te * .4, br: 0, qu: 0, al: 0, cl: 0 }); ax.pinta(); ax.acorda(); fim?.(); el.animate({ opacity: [1, 0] }, { duration: 110, fill: 'forwards' }).onfinish = () => el.remove(); };
       return eu;
     }
   };

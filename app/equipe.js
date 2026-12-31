@@ -31,7 +31,7 @@ const FIC = { c: 'vender|receber|caixa', p: 'vender|estoque|admin', v: 'vender|t
 const deQual = k => k === 'c' ? 'vender' : k === 'p' ? 'estoque' : 'vender', doMod = k => /^cf[gl]$/.test(k) ? 'dono' : MOD[k] || 'admin';
 const podeRel = k => pode(REL[k] || 'admin');
 const ACT = {
-  ...lista([['vender', 'pcli imp imtp pimp pimpv pimf pjun pher esp concluir pedir corr fcorr dvt fdev vpara add'], ['vender|credito', 'cred'], ['caixa', 'receber avu favu fecx abcx'], ['cancelar', 'cvd fcvd festd'], ['credito', 'lib neglib crlib crenc'],
+  ...lista([['vender', 'pcli imp imtp pimp pimpv pimf pjun pher esp concluir pedir corr fcorr dvt fdev vpara add vcli vnovo vgrava'], ['vender|credito', 'cred'], ['caixa', 'receber avu favu fecx abcx'], ['cancelar', 'cvd fcvd festd'], ['credito', 'lib neglib crlib crenc'],
     ['admin', 'dia diap est fest rep frep simu senl fis nfv nfe emi nfd nfx cce'], ['dono', 'axlimites'], ['contas', 'novac fnovac pag1 pagv fpgto estp festp comp'], ['estoque', 'esq acer facer estm festm cgc cgv cgf mant lancar estn festn neg virt precos'],
     ['receber2', 'atr'], ['tvendas|vender', 'vhj vver'], ['exportar', 'rcsv iaex'], ['axia', 'ia iaon perg pergt'], ['vender|estoque|caixa|admin', 'prod']]),
   equipe: v => v === 'aparelhos' && !temAp ? false : 'admin',
