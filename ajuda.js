@@ -68,7 +68,7 @@ maior limite automatico r$|Ninguém passa deste valor pela conta automática. Pa
 dias de atraso aceitos|Com mais dias de atraso que isso, a venda a prazo pede liberação.
 pode comprar a prazo ate r$|Quanto o cliente pode comprar a prazo durante a liberação, somando todas as compras.
 por quantos dias|Depois destes dias a liberação acaba sozinha.
-senha nova 8 caracteres ou mais;repita a senha nova|Só você deve saber. Misture letras e números.
+senha nova;repita a senha nova|Só você deve saber. Precisa de 8 caracteres ou mais, com letra maiúscula, letra minúscula, número e um caractere especial, como ! ou @.|Junte uma palavra que só você lembra, um número e um sinal.
 limite de atraso dias;dias de atraso permitidos|Quantos dias de atraso a loja aceita antes de travar novas vendas fiadas.
 dia pref de vencimento|O dia do mês em que o cliente prefere pagar.|Se ele recebe no dia 5, escolha um dia logo depois.
 % de juros diferenciados|Use só se este cliente paga juros diferentes dos outros.
@@ -461,7 +461,7 @@ para onde vai;de onde vem;o que foi pago|Escreva em poucas palavras. Assim, na h
 primeiro vencimento|O dia da primeira parcela. As outras vêm uma em cada mês.
 repetir todo mes|Cria a mesma conta nos próximos meses.|Aluguel: escolha 12 vezes e não precisa digitar de novo.
 de onde sai o dinheiro|A conta do banco, ou o caixa, que vai pagar.
-senha inicial 8 caracteres ou mais|A primeira senha da pessoa. Use letras e números misturados.
+senha inicial|A primeira senha da pessoa. Precisa de 8 caracteres ou mais, com letra maiúscula, letra minúscula, número e um caractere especial, como ! ou @.
 desconto r$|O desconto em reais, e não em porcentagem.
 preco tabela|O preço normal, sem desconto.
 medida|Como o produto é vendido: saco, metro, peça.
@@ -1368,8 +1368,9 @@ const GUIAS=String.raw`# vender|venda|Vender para um cliente|Do primeiro produto
 > Toque em Adicionar pessoa.|#main [data-a=eqadd]
 > Escreva o nome e o email, e escolha o perfil. O quadro mostra o que a pessoa vai poder e o que não vai.
 > Se precisar, marque algo além do perfil, como operar o caixa.
-> Toque em Criar convite e envie o link pelo WhatsApp. A pessoa abre o link e cria a própria senha.
+> Toque em Criar convite e envie o link pelo WhatsApp ou por email. A pessoa abre o link e cria a própria senha.
 ! O link venceu|Ele vale por 48 horas. Na lista, toque no convite e depois em Fazer outro link.
+! Toquei em Enviar por email e nada abriu|Este aparelho não tem um programa de email. Toque em Copiar o link e cole na mensagem.
 ! Mandei para a pessoa errada|Toque no convite e em Cancelar o convite. O link para de funcionar na hora.
 ! O perfil Admin está apagado|Só o admin master e os donos criam outros admins.
 # acessos|equipe|Mudar o que uma pessoa pode fazer|Impedir vendas, esconder totais, liberar o caixa e outros.|O perfil é o uniforme: todo atendente começa igual. O ajuste é a exceção de uma pessoa.|equipe|pessoas|1|admin
@@ -1497,6 +1498,7 @@ const GUIAS=String.raw`# vender|venda|Vender para um cliente|Do primeiro produto
 > Veja se a tecla Caps Lock está ligada. Ela deixa todas as letras grandes.
 > Toque no desenho do olho para ver o que você escreveu.
 > Ainda não entrou? Peça a um admin da loja um link de senha nova. Ele faz isso em Equipe, na sua ficha.
+! A senha nova não foi aceita|Ela precisa de 8 caracteres ou mais, com letra maiúscula, letra minúscula, número e um caractere especial, como ! ou @. A lista embaixo do campo mostra o que falta.
 # logo|aparelho|Colocar a logo da loja|Ela aparece no alto da tela para toda a equipe.|É como pôr a placa na frente da loja.|apa|
 > Tenha o arquivo da logo no computador. Serve PNG, SVG ou PDF.
 > Em Aparência, toque em Logo da loja.
