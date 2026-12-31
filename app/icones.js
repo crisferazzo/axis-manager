@@ -4,7 +4,7 @@
    k1, k2 e k3 são as partes que se mexem, no traço e na fita (app/vidro.css). */
 window.AXIS_ICO=(()=>{'use strict';
 // cor: [brilho, frente, frente funda, verso, verso fundo]
-const COR={v:['#b793ff','#7b55fb','#4c25dc','#3b1cba','#260f86'],p:['#ff9bb9','#ee3470','#bd1650','#9d0e42','#650830'],o:['#ffb37c','#ea6218','#b8400c','#9a3108','#611c04'],t:['#74d6dd','#0f92a3','#086c7e','#075668','#043642'],b:['#8cbcff','#3578ee','#174dc4','#123b9c','#0b2467'],m:['#f2a6e4','#c133a4','#8d1577','#74105f','#470839'],g:['#83dba9','#17975a','#0a7040','#085733','#04361f'],c:['#b2c0ca','#6b7f8b','#475a66','#394953','#232f37']};
+const COR={v:['#b793ff','#7b55fb','#4c25dc','#3b1cba','#260f86'],p:['#ff9bb9','#ee3470','#bd1650','#9d0e42','#650830'],o:['#ffb37c','#ea6218','#b8400c','#9a3108','#611c04'],t:['#74d6dd','#0f92a3','#086c7e','#075668','#043642'],b:['#b3a4ff','#6a48ff','#4a2ad9','#3a1cc0','#24107a'],m:['#f2a6e4','#c133a4','#8d1577','#74105f','#470839'],g:['#83dba9','#17975a','#0a7040','#085733','#04361f'],c:['#b2c0ca','#6b7f8b','#475a66','#394953','#232f37']};
 const n=x=>+x.toFixed(2);
 // polígono de cantos arredondados; r pode ser um só ou um por canto
 const pol=(p,r=1)=>p.map(([x,y],i)=>{const a=p[(i+p.length-1)%p.length],b=p[(i+1)%p.length],q=Array.isArray(r)?r[i]:r,c=([u,v])=>{const d=Math.hypot(u-x,v-y),k=Math.min(q,d/2)/d;return[n(x+(u-x)*k),n(y+(v-y)*k)]},e=c(a),s=c(b);return`${i?'L':'M'}${e}Q${n(x)} ${n(y)} ${s}`}).join('')+'z';
