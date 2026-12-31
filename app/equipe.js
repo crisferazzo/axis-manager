@@ -32,8 +32,9 @@ const deQual = k => k === 'c' ? 'vender' : k === 'p' ? 'estoque' : 'vender', doM
 const podeRel = k => pode(REL[k] || 'admin');
 const ACT = {
   ...lista([['vender', 'pcli imp imtp pimp pimpv pimf pjun pher esp concluir pedir corr fcorr dvt fdev vpara add'], ['vender|credito', 'cred'], ['caixa', 'receber avu favu fecx abcx'], ['cancelar', 'cvd fcvd festd'], ['credito', 'lib neglib crlib crenc'],
-    ['admin', 'dia diap est fest rep frep simu senl equipe fis nfv nfe emi nfd nfx cce'], ['dono', 'axlimites'], ['contas', 'novac fnovac pag1 pagv fpgto estp festp comp'], ['estoque', 'esq acer facer estm festm cgc cgv cgf mant lancar estn festn neg virt precos'],
+    ['admin', 'dia diap est fest rep frep simu senl fis nfv nfe emi nfd nfx cce'], ['dono', 'axlimites'], ['contas', 'novac fnovac pag1 pagv fpgto estp festp comp'], ['estoque', 'esq acer facer estm festm cgc cgv cgf mant lancar estn festn neg virt precos'],
     ['receber2', 'atr'], ['tvendas|vender', 'vhj vver'], ['exportar', 'rcsv iaex'], ['axia', 'ia iaon perg pergt'], ['vender|estoque|caixa|admin', 'prod']]),
+  equipe: v => v === 'aparelhos' && !temAp ? false : 'admin',
   ir: v => v === 'meu' ? casa()[1] === 'meu' : TELA[v] || 'livre', kd: v => FIC[v] || 'admin', mod: v => MOD[v] || 'admin', rel: v => v ? REL[v] || 'admin' : TELA.rel(), rg: v => v === 'Meus relatórios' || !v ? TELA.rel() : !!O.rg.find(g => g[0] === v)?.[1].some(podeRel),
   conta: () => 'receber|caixa', kfic: v => /^c/.test(v) ? FIC.c : 'livre', cria: v => deQual(v), knovo: () => deQual(S().kd.k), kclona: () => deQual(S().kd.k), ksalva: () => deQual(S().kd.k),
   mnovo: () => doMod(S().mo.k), msalva: () => doMod(S().mo.k), mproc: () => doMod(S().mo.k), mcanc: () => doMod(S().mo.k)
@@ -143,12 +144,40 @@ const COD = 'type="text" inputmode="numeric" autocomplete="one-time-code" maxlen
 // o Supabase manda o desenho como SVG solto; como imagem, nenhum código dele roda
 const qr = f => { const c = String(f.totp.qr_code).replace(/^data:image\/svg\+xml;(utf-8|charset=utf-8),/, ''); return asp(/^data:/.test(c) ? c : 'data:image/svg+xml;utf-8,' + encodeURIComponent(/^%3C/i.test(c) ? decodeURIComponent(c) : c)); };
 const chave = s => String(s || '').replace(/(.{4})(?=.)/g, '$1 ');
+/* aparelho: uma chave sorteada aqui, que não sai daqui a não ser na entrada. O servidor guarda só a assinatura dela e prende a sessão ao aparelho */
+let temAp = false, apSolta = '', emer = null;
+const chaveAp = () => {
+  let k = ''; try { k = localStorage.getItem('axis-aparelho') || ''; } catch { }
+  if (!/^[0-9a-f]{64}$/.test(k)) { k = apSolta ||= [...crypto.getRandomValues(new Uint8Array(32))].map(b => b.toString(16).padStart(2, '0')).join(''); try { localStorage.setItem('axis-aparelho', k); } catch { } }
+  return k;
+};
+const nomeAp = () => {
+  const u = navigator.userAgent, a = l => l.find(([r]) => r.test(u))?.[1];
+  return `${a([[/Edg|EdgA|EdgiOS/, 'Edge'], [/OPR|Opera/, 'Opera'], [/SamsungBrowser/, 'Samsung Internet'], [/Firefox|FxiOS/, 'Firefox'], [/Chrome|CriOS/, 'Chrome'], [/Safari/, 'Safari']]) || 'Navegador'} no ${a([[/Android/, 'Android'], [/iPhone/, 'iPhone'], [/iPad/, 'iPad'], [/Windows/, 'Windows'], [/CrOS/, 'Chromebook'], [/Macintosh/, navigator.maxTouchPoints > 1 ? 'iPad' : 'Mac'], [/Linux/, 'Linux']]) || 'computador'}`;
+};
+const dizAp = () => API.rpc('aparelho_entrar', { chave: chaveAp(), nome: nomeAp() });
+// aparelho novo com a trava ligada: o cartão espera e a entrada segue sozinha quando alguém libera
+const esperaAp = r => {
+  const nao = r.sit !== 'espera', so = r.quem === 'ninguem', q = so ? '' : r.quem;
+  const c = () => nao ? cartao('Este aparelho foi recusado', 'Um admin da loja não liberou a entrada por aqui. Se foi engano, fale com ele.', `<div class="zz-pfo">${sair}</div>`)
+    : cartao('Este aparelho é novo', so ? 'A senha está certa, mas ninguém libera o aparelho do admin master. Entre por um aparelho que você já usa, ou use o código de emergência.' : `A senha está certa. Por segurança, falta ${esc(q)} liberar este aparelho. Avise e diga este número:`, `${so ? '' : `<p class="eqnum">${esc(r.numero)}</p><div role="status"><p class="zz-psu eqesp">Esperando. A tela abre sozinha.</p><i class="zz-anda"></i></div>`}<div class="zz-pfo">${r.dono ? bt('lk', 'ax2emer', '', 'Tenho o código de emergência') : ''}${sair}</div>`);
+  return new Promise((ok, no) => {
+    let t = 0; const fim = f => v => { clearInterval(t); emer = null; f(v); }, cai = fim(no);
+    passo(c(), () => { }).catch(cai);
+    emer = () => passo(cartao('Código de emergência', 'Digite o código que foi impresso e guardado. Ele só vale uma vez.', `<form class="zz-pfo" novalidate>${campo('eqcem', 'Código', 'type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" autofocus')}${enviar('Liberar este aparelho', sair)}</form>`), async f => { const x = await API.rpc('aparelho_emergencia', { codigo: f.elements.eqcem.value }); if (!x.ok) throw new Error(x.txt); }).then(fim(ok), cai);
+    t = setInterval(async () => { if (document.hidden) return; try { if ((await API.rpc('aparelho_estado', {})).sit !== r.sit) fim(ok)(); } catch (e) { if (!e.rede && !(e.status >= 500)) cai(e); } }, 4e3);
+  }).finally(() => { X.LOGIN.semPasso(); X.LOGIN.abrindo(true); });
+};
+const registra = async () => {
+  for (;;) { let r; try { r = await dizAp(); } catch (e) { if (e.status === 404) { temAp = false; return; } throw e; } temAp = true; if (r.ok) return; await esperaAp(r); }
+};
 const entra = async carga => {
+  let voltas = 0;
   try {
-    for (;;) try { return await carga(); } catch (e) {
+    for (;;) try { await registra(); return await carga(); } catch (e) {
       if (e.hint === 'AX2F') { const [f] = await API.fator.lista(); if (!f) throw e; await passo(cartao('Confirme que é você', 'Abra o aplicativo de códigos do celular e digite os 6 números do Axis Manager.', `<form class="zz-pfo" novalidate>${campo('eqcod', 'Código', COD)}${enviar('Entrar', sair)}</form><p class="zz-paj">Sem o celular? Peça a outro admin para zerar as duas etapas na sua ficha, em Equipe.</p>`), fm => API.fator.confirma(f.id, codigo(fm))); }
       else if (e.hint === 'AX2N') { const f = await API.fator.novo(); await passo(cartao('Proteja a sua entrada', 'A loja pede duas etapas para quem é admin. Leva um minuto e só precisa ser feito uma vez.', `<ol class="eqpas"><li>Instale no celular o Google Authenticator ou outro aplicativo de códigos.</li><li>No aplicativo, toque em adicionar e aponte para o desenho.</li><li>Digite aqui os 6 números que aparecerem.</li></ol><img class="eqqr" alt="Desenho para ler com o aplicativo de códigos" src="${qr(f)}"><p class="zz-psu eqch">Sem câmera? Digite no aplicativo: <b>${esc(chave(f.totp.secret))}</b></p><form class="zz-pfo" novalidate>${campo('eqcod', 'Código', COD)}${enviar('Confirmar e entrar', sair)}</form>`), fm => API.fator.confirma(f.id, codigo(fm))); }
-      else throw e; X.LOGIN.semPasso(); X.LOGIN.abrindo(true);
+      else if (e.hint !== 'AXAP' || !temAp || voltas++ > 2) throw e; X.LOGIN.semPasso(); X.LOGIN.abrindo(true);
     }
   } finally { X.LOGIN.semPasso(); }
 };
@@ -174,6 +203,9 @@ const convite = () => {
 let indo = false;
 const foraJa = m => { if (indo) return; indo = true; try { sessionStorage.setItem('axis-fora', m); } catch { } AX.esqueceIA?.(); API.sair().catch(() => { }).finally(() => { AX.indo = true; location.reload(); }); };
 
+// o aparelho perdeu a liberação com a tela aberta: a página recomeça e cai no cartão de espera
+const travou = () => { if (indo || AX.como) return; indo = true; AX.esqueceIA?.(); AX.indo = true; location.reload(); };
+
 /* ---------- janela pequena, com o erro dentro dela ---------- */
 const jan = (tit, corpo, b, fn, cl = '') => {
   const d = document.createElement('dialog'); d.id = 'axdlg'; d.className = 'eqd ' + cl;
@@ -186,11 +218,11 @@ const jan = (tit, corpo, b, fn, cl = '') => {
 };
 
 /* ---------- Equipe: o que veio do servidor e o que está sendo mudado ---------- */
-const E = { d: null, er: '', lendo: false, q: '', pf: '', sit: '', r: null, col: 'atendente', h: null, hq: '', hfim: false, oc: false };
-const PF = { admin: 'Admin', atendente: 'Atendente', financeiro: 'Financeiro', rh: 'RH' }, ORD = ['admin', 'atendente', 'financeiro', 'rh'], ABAS = [['pessoas', 'Pessoas'], ['perfis', 'Perfis'], ['axia', 'Axia'], ['pedidos', 'Pedidos'], ['historico', 'Histórico']];
+const E = { d: null, er: '', lendo: false, q: '', pf: '', sit: '', r: null, col: 'atendente', h: null, hq: '', hfim: false, oc: false, ap: null, apm: false };
+const PF = { admin: 'Admin', atendente: 'Atendente', financeiro: 'Financeiro', rh: 'RH' }, ORD = ['admin', 'atendente', 'financeiro', 'rh'], ABAS = [['pessoas', 'Pessoas'], ['perfis', 'Perfis'], ['aparelhos', 'Aparelhos'], ['axia', 'Axia'], ['pedidos', 'Pedidos'], ['historico', 'Histórico']], abas = () => ABAS.filter(a => temAp || a[0] !== 'aparelhos');
 const ICO = { Vendas: 'venda', Valores: 'barras', Caixa: 'caixa', Estoque: 'lista', Financeiro: 'dinheiro', RH: 'clientes', Axia: 'ia' };
 const PADAX = 13.2; // reais por milhão de tokens, até a loja ter uso bastante para tirar a média
-const le = async () => { if (E.lendo) return; E.lendo = true; try { E.d = await API.rpc('equipe_abrir', {}); E.er = ''; if (acc()) acc().pedidos = E.d.pedidos.filter(p => p.u !== acc().usuario).length; } catch (e) { E.er = e.message; } finally { E.lendo = false; if (S().tela === 'equipe') X.tudo(); } };
+const le = async () => { if (E.lendo) return; E.lendo = true; try { [E.d, E.ap] = await Promise.all([API.rpc('equipe_abrir', {}), temAp ? API.rpc('aparelho_lista', {}) : null]); E.er = ''; if (acc()) { acc().pedidos = E.d.pedidos.filter(p => p.u !== acc().usuario).length; if (!acc().pedidos) AX.avisos.tira('qp'); } } catch (e) { E.er = e.message; } finally { E.lendo = false; if (S().tela === 'equipe') X.tudo(); } };
 const leH = async mais => { try { const l = await API.rpc('equipe_historico', { quem: E.hq || null, antes: mais ? E.h.at(-1).id : null }); E.h = mais ? E.h.concat(l) : l; E.hfim = l.length < 50; } catch (e) { E.er = e.message; } if (S().tela === 'equipe') X.tudo(); };
 const faz = async (fn, msg) => { if (E.oc) return; E.oc = true; X.tudo(); try { const r = await fn(); E.h = null; await le(); if (msg) X.avisa(msg); return r ?? true; } catch (e) { X.avisa(e.rede ? 'A conexão caiu. Confira se foi gravado antes de repetir.' : e.message); await le(); } finally { E.oc = false; X.tudo(); } };
 const aba = () => { const q = S().qa || 'pessoas'; return q.startsWith('p:') ? 'pessoas' : q; }, quem = u => E.d?.pessoas.find(p => p.u === u), aberta = () => { const q = S().qa || ''; return q.startsWith('p:') ? quem(q.slice(2)) : null; };
@@ -207,7 +239,7 @@ const don = x => x.master ? `<span class="don">${ic('estrela')}Master</span>` : 
 const sit = x => x.conv ? `<span class="sit convite">${x.venceu ? 'Convite vencido' : 'Convite enviado'}</span>` : `<span class="sit ${x.at ? '' : 'bloqueado'}">${x.at ? 'Ativo' : 'Bloqueado'}</span>`;
 const med = (u, m, r = '') => `<div class="med ${m && u / m >= .8 ? 'wa' : ''}"><span>${mil(u)} de ${mil(m)}${r}</span><i><s style="width:${m ? Math.min(100, u / m * 100) : 0}%"></s></i></div>`;
 const usaAx = x => x.at && nvDe(x, 'axia') === 2;
-const cab = (h, p, ac = '') => `<header class="eqcab"><div><h1>${h}</h1><p>${p}</p></div>${ac ? `<div class="acoes">${ac}</div>` : ''}</header><div class="abas" role="group" aria-label="Equipe">${ABAS.map(([k, n]) => bt('', 'equipe', k, n + (k === 'pedidos' && E.d?.pedidos.length ? ` <i>${E.d.pedidos.length}</i>` : ''), `aria-pressed="${aba() === k}"`)).join('')}</div>`;
+const cab = (h, p, ac = '') => `<header class="eqcab"><div><h1>${h}</h1><p>${p}</p></div>${ac ? `<div class="acoes">${ac}</div>` : ''}</header><div class="abas" role="group" aria-label="Equipe">${abas().map(([k, n]) => bt('', 'equipe', k, n + (k === 'pedidos' && E.d?.pedidos.length ? ` <i>${E.d.pedidos.length}</i>` : ''), `aria-pressed="${aba() === k}"`)).join('')}</div>`;
 
 /* pessoas */
 const telaPessoas = () => {
@@ -263,6 +295,7 @@ const telaPessoa = x => {
   ${x.at ? '' : `<p class="avq wa">${ic('cadeado')}<span>${n} não entra no Axis. As vendas e os lançamentos continuam com o nome ${'de ' + n}.</span></p>`}${t ? `<p class="avq">${ic('cadeado')}<span>${esc(t)}</span></p>` : ''}
   ${t ? '' : `<div class="ata2"><span>Atalhos</span>${bt('b s', 'eqata', 'valores', 'Esconder todos os valores')}${bt('b s', 'eqata', 'vendas', 'Impedir vendas')}${bt('b s', 'eqata', 'zerar', 'Voltar tudo ao padrão')}</div>`}
   ${areas.map(k => `<section class="gr"><h2>${ic(ICO[k] || 'cadeado')}${esc(k)}</h2>${E.d.permissoes.filter(q => q.area === k).map(q => linha(x, r, q, t)).join('')}</section>`).join('')}
+  ${apPessoa(x)}
   ${eu && x.consultas && x.consultas.conta + x.consultas.venda ? `<p class="mut">Hoje ${n} abriu ${n1(x.consultas.conta, 'conta de cliente', 'contas de clientes')} e ${n1(x.consultas.venda, 'venda', 'vendas')} de colegas, uma por uma.</p>` : ''}
   ${mu.length ? `<div class="eqbar" role="region" aria-label="Mudanças a salvar"><strong>${n1(mu.length, 'mudança', 'mudanças')}</strong><ul>${mu.slice(0, 3).map(([a, de, pa]) => `<li><b>${esc(a)}</b>: de ${esc(de)} para ${esc(pa)}</li>`).join('')}${mu.length > 3 ? `<li>e mais ${mu.length - 3}</li>` : ''}</ul>${bt('d', 'eqdesf', '', 'Descartar')}${bt('b', 'eqsalva', '', E.oc ? 'Salvando' : 'Salvar', E.oc ? 'disabled' : '')}</div>` : ''}`;
 };
@@ -302,15 +335,59 @@ const telaAxia = () => {
   }).join('')}</tbody></table><p class="mut">O dia vira à meia-noite e a semana, na segunda-feira. O valor em reais é uma estimativa. CPF, telefone e endereço nunca vão para a Axia.</p>`;
 };
 
+/* aparelhos: por onde cada pessoa entra */
+const lista3 = l => l.length > 1 ? l.slice(0, -1).join(', ') + ' e ' + l.at(-1) : l[0] || '';
+const VIA = { registro: 'Já entrava por aqui antes da trava', codigo: 'Entrou com o código do celular', loja: 'Entra porque o aparelho é da loja', convite: 'Primeiro aparelho, logo depois do convite', emergencia: 'Usou o código de emergência' };
+const sitAp = (g, a) => a.barrado ? ['p0', 'x', 'Aparelho bloqueado'] : { sempre: ['p1', 'check', 'Entra sempre'], dia: ['pp', 'relogio', 'Só hoje'], espera: ['pp', 'relogio', 'Esperando, número ' + g.numero], recusado: ['p0', 'x', 'Recusado'], venceu: ['p0', 'menos', 'Valia só por um dia'] }[g.sit] || ['p0', 'menos', 'Sem liberação'];
+const efAp = (g, a) => { const [c, i, n] = sitAp(g, a); return `<span class="ef ${c}">${ic(i)}<span>${n}</span></span>`; };
+const deAp = g => g.via === 'admin' && g.por ? `${{ recusado: 'Recusou' }[g.sit] || 'Liberou'}: ${g.por}` : VIA[g.via] || '';
+const marcaAp = a => { const t = [a.ap && a.tipo, a.loja && 'da loja', a.barrado && 'bloqueado', a.aqui && 'você está neste'].filter(Boolean).join(', '); return t && t[0].toUpperCase() + t.slice(1); };
+const vistoAp = (g, t = 'Entrou ') => g.visto ? t + dia(g.visto) + (g.fora ? ', fora da rede da loja' : '') : 'Ainda não entrou';
+const apPessoa = x => {
+  if (!temAp || !E.ap) return ''; const l = E.ap.aparelhos.flatMap(a => (a.g || []).filter(g => g.u === x.u).map(g => [a, g]));
+  return `<section class="gr"><h2>${ic('tela')}Aparelhos</h2>${l.map(([a, g]) => `<div class="pm"><div>${bt('lkp', 'eqap', a.id, esc(a.n))}<small>${esc([marcaAp(a), vistoAp(g)].filter(Boolean).join('. '))}</small></div>${efAp(g, a)}${bt('b s', 'eqap', a.id, 'Abrir')}</div>`).join('') || `<p class="mut">Nenhum aparelho anotado ainda. ${E.ap.trava ? 'Na próxima entrada, vai esperar liberação.' : 'Ele aparece aqui na próxima entrada.'}</p>`}</section>`;
+};
+const telaAparelhos = () => {
+  const p = E.ap, a = acc(), dm = a.dono || a.master, r = p?.rede; if (!p) return `${cab('Aparelhos', 'Buscando os aparelhos.')}`;
+  const av = (h, wa) => `<p class="avq ${wa ? 'wa' : ''}">${ic('info')}<span>${h}</span></p>`, en = p.entradas, me = E.apm ? en : en.slice(0, 8);
+  return `${cab(p.trava ? 'Só entra por aparelho liberado' : 'Aparelhos que entram no Axis', p.trava ? 'Em aparelho novo, a senha certa não basta: precisa do código do celular ou da liberação de um admin.' : 'Por enquanto o Axis só anota. Ninguém é barrado até o admin master ligar a trava.')}
+  <div class="mst"><div><span><b>Trava de aparelho novo</b><small>${p.trava ? 'Ligada' : 'Só anotando'}, desde ${dia(p.desde)}.${a.master ? '' : ' Quem liga e desliga é o admin master.'}</small></span>${a.master ? bt('lig', 'eqtrava', '', '', `role="switch" aria-checked="${p.trava}" aria-label="Trava de aparelho novo"`) : ''}</div>
+  <div><span><b>Rede da loja</b><small>${!r.lista.length ? 'Nenhuma rede marcada.' : r.loja ? 'Você está na rede da loja.' : 'Você está fora da rede da loja.'} Entrar de outro lugar não é barrado: gera um aviso para os admins.</small></span>${dm ? bt('b', 'eqrede', '', r.lista.length ? 'Ver redes' : 'Marcar esta rede') : ''}</div></div>
+  ${a.master && !p.fator ? av(`${p.trava ? 'Sem as duas etapas, você não consegue entrar por um aparelho novo.' : 'Para ligar a trava, configure antes as duas etapas na sua conta. É o código do celular que abre um aparelho novo para você.'} ${bt('lk', 'ax2f', '', 'Configurar agora')}`, 1) : ''}
+  ${p.sem.length ? av(`Ainda sem aparelho liberado: <b>${esc(lista3(p.sem))}</b>. ${p.trava ? 'Na próxima entrada, a pessoa espera a liberação de um admin.' : 'Se a trava for ligada agora, a próxima entrada espera a liberação de um admin.'}`) : ''}
+  ${p.aparelhos.length ? `<table class="apl"><thead><tr><th>Aparelho</th><th>Quem entra por ele</th><th>Última entrada</th></tr></thead><tbody>${p.aparelhos.map(x => `<tr data-a="eqap" data-v="${x.id}"><td><span class="pes"><i class="apic">${ic(x.barrado ? 'cadeado' : 'tela')}</i><span>${bt('lkp', 'eqap', x.id, esc(x.n))}<small>${esc(marcaAp(x))}</small></span></span></td>
+    <td>${(x.g || []).map(g => `<div class="apg"><span>${esc(g.n)}</span>${g.sit === 'sempre' && !x.barrado ? '' : efAp(g, x)}</div>`).join('') || '<span class="mut">Ninguém</span>'}</td><td class="mut">${x.g?.length ? vistoAp(x.g[0], '') : ''}</td></tr>`).join('')}</tbody></table>` : `<div class="vz">${ic('tela')}<b>Nenhum aparelho anotado</b><span>Cada aparelho aparece aqui na primeira entrada.</span></div>`}
+  ${en.length ? `<section class="gr ape"><h2>${ic('relogio')}Últimas entradas</h2><table class="hiq"><thead><tr><th>Quando</th><th>Quem</th><th>Aparelho</th><th>Atenção</th></tr></thead><tbody>${me.map(x => { const w = [x.fora && 'Fora da rede da loja', x.tarde && 'Fora do horário comum'].filter(Boolean).join('. '); return `<tr><td class="mut">${dia(x.em)}</td><td><b>${esc(x.n)}</b></td><td>${esc(x.a)}</td><td data-l="Atenção" class="${w ? '' : 'vzz'}">${w ? `<span class="ef pp">${ic('alerta')}<span>${w}</span></span>` : ''}</td></tr>`; }).join('')}</tbody></table>${en.length > me.length ? `<p>${bt('b', 'eqapm', '', 'Ver mais entradas')}</p>` : ''}</section>` : ''}`;
+};
+// a janela de um aparelho: nome, quem entra por ele e o que dá para fazer
+const decideAp = (g, como, ok) => faz(() => API.rpc('aparelho_decidir', { id: +g, como }), ok);
+const LIB = { dia: n => `${n} entra por este aparelho até o fim do dia.`, sempre: n => `${n} já pode entrar por este aparelho.`, tirar: n => `${n} vai precisar de liberação para voltar a este aparelho.` };
+const janAp = id => {
+  const a = E.ap?.aparelhos.find(x => x.id === +id); if (!a) return; const eu = acc(), dm = eu.dono || eu.master, x = (k, v, h) => `<button class="b" type="button" data-k="${k}" data-v="${v}">${h}</button>`;
+  const d = conta('', a.n, `${[a.ap && a.tipo + '.', a.aqui && 'É o aparelho que você está usando agora.', a.loja && 'É da loja: qualquer pessoa da equipe entra por ele.'].filter(Boolean).map((t, i) => (i ? ' ' : '<p class="mut">') + esc(t)).join('') + (a.ap || a.aqui || a.loja ? '</p>' : '')}
+  ${(a.g || []).map(g => `<div class="apj"><div><b>${esc(g.n)}</b><small>${esc([deAp(g), vistoAp(g)].filter(Boolean).join('. '))}</small></div>${efAp(g, a)}${g.trava ? `<small class="apt">${esc(g.trava)}</small>` : g.eu ? a.aqui ? '' : `<div class="lin um">${x('tirar', g.id, 'Tirar')}</div>` : a.barrado ? '' : `<div class="lin">${/sempre|dia/.test(g.sit) ? x('tirar', g.id, 'Tirar') + (g.sit === 'dia' ? x('sempre', g.id, 'Liberar sempre') : x('nao', g.id, 'Recusar')) : x('dia', g.id, 'Só hoje') + x('sempre', g.id, 'Liberar sempre') + (g.sit === 'espera' ? x('nao', g.id, 'Recusar') : '')}</div>`}</div>`).join('') || '<p>Ninguém entra por este aparelho.</p>'}
+  <label>Nome do aparelho<input class="c" name="nome" maxlength="40" autocomplete="off" value="${asp(a.ap || '')}" placeholder="Exemplo: Balcão 1"></label>
+  ${dm ? `<div class="lin ${a.barrado || a.aqui ? 'um' : ''}">${a.barrado ? x('desbarrar', a.id, 'Desbloquear aparelho') : x(a.loja ? 'pessoal' : 'loja', a.id, a.loja ? 'Não é mais da loja' : 'É da loja') + (a.aqui ? '' : x('barrar', a.id, 'Bloquear aparelho'))}</div>` : ''}`, 'Guardar nome', f => { if (f.nome.value.trim() === (a.ap || '')) return; return API.rpc('aparelho_mudar', { id: a.id, como: 'nome', nome: f.nome.value }); }, '', 'gr1');
+  const muda = (como, ok) => faz(() => API.rpc('aparelho_mudar', { id: a.id, como, nome: null }), ok);
+  d.addEventListener('click', e => {
+    const b = e.target.closest('[data-k]'); if (!b) return; const k = b.dataset.k, g = (a.g || []).find(y => y.id === +b.dataset.v); d.close();
+    if (k === 'nao') naoAp(g.id, g.n); else if (LIB[k]) decideAp(g.id, k, LIB[k](g.eu ? 'Você' : prim(g.n)));
+    else if (k === 'loja') conta('', 'Este aparelho é da loja?', '<p>Marque só o computador que fica dentro da loja e que várias pessoas usam. Qualquer pessoa da equipe passa a entrar por ele sem esperar liberação.</p>', 'É da loja', () => API.rpc('aparelho_mudar', { id: a.id, como: 'loja', nome: null }), 'Marcado como da loja.');
+    else if (k === 'barrar') conta('', 'Bloquear este aparelho?', `<p>Use se ele foi roubado, vendido ou trocado. ${a.g?.length ? `${esc(lista3(a.g.map(g => prim(g.n))))} não ${a.g.length > 1 ? 'entram' : 'entra'} mais por ele.` : ''} Dá para desbloquear depois.</p>`, 'Bloquear', () => API.rpc('aparelho_mudar', { id: a.id, como: 'barrar', nome: null }), 'Aparelho bloqueado. Ninguém entra por ele.');
+    else muda(k, k === 'pessoal' ? 'O aparelho deixou de ser da loja.' : 'Aparelho desbloqueado.');
+  });
+};
+const naoAp = (id, n) => conta('', 'Recusar este aparelho?', `<fieldset class="esc"><legend>Fale com ${esc(prim(n))} antes</legend><label><input type="radio" name="k" value="recusar" checked><span><b>Só recusar</b><small>É a pessoa, mas ela não deve entrar por este aparelho</small></span></label><label><input type="radio" name="k" value="bloquear"><span><b>Recusar e bloquear a conta</b><small>Não é a pessoa: alguém descobriu a senha dela</small></span></label></fieldset><p class="mut"><small>Se bloquear, a conta fica fechada até você desbloquear. Depois, mande um link de senha nova.</small></p>`, 'Recusar', f => API.rpc('aparelho_decidir', { id: +id, como: f.k.value }), 'Aparelho recusado.');
+
 /* pedidos e histórico */
-const pedeO = k => { const q = E.d?.permissoes.find(x => x.id === k.perm)?.nome || 'uma permissão'; return k.t === 'token' ? `pede mais ${mil(k.d.tokens)} tokens da Axia, só para hoje` : k.t === 'acesso' ? `pede acesso para ${esc(k.d.nome)}, como ${(PF[k.d.perfil] || '').replace(/^[AF]/, c => c.toLowerCase())}` : `pede “${esc(q)}”${k.d?.ate ? ' até ' + X.dm(k.d.ate) : ''}`; };
-const telaPedidos = () => { const l = E.d.pedidos; return `${cab(l.length ? n1(l.length, 'pedido esperando resposta', 'pedidos esperando resposta') : 'Nenhum pedido esperando', 'Quem pede não aprova o próprio pedido.')}${l.map(k => `<div class="pd">${X.ava(k.n)}<div><p><b>${esc(k.n)}</b> ${pedeO(k)}</p><p class="mut">${k.mo ? `“${esc(k.mo)}” ` : ''}<small>${dia(k.em)}</small></p></div><div class="acoes">${k.trava ? `<small>${esc(k.trava)}</small>` : bt('b', 'eqnega', k.id, 'Recusar', E.oc ? 'disabled' : '') + bt('b go', 'eqaceita', k.id, k.t === 'token' ? 'Liberar hoje' : k.t === 'acesso' ? 'Criar acesso' : 'Liberar', E.oc ? 'disabled' : '')}</div></div>`).join('') || `<div class="vz">${ic('check')}<b>Tudo respondido</b><span>Os pedidos da equipe aparecem aqui, no sino e no Início.</span></div>`}`; };
+const pedeO = k => { const q = E.d?.permissoes.find(x => x.id === k.perm)?.nome || 'uma permissão'; return k.t === 'token' ? `pede mais ${mil(k.d.tokens)} tokens da Axia, só para hoje` : k.t === 'aparelho' ? `quer entrar por um aparelho novo: ${esc(k.d.nome)}${k.d.fora ? ', fora da rede da loja' : ''}` : k.t === 'acesso' ? `pede acesso para ${esc(k.d.nome)}, como ${(PF[k.d.perfil] || '').replace(/^[AF]/, c => c.toLowerCase())}` : `pede “${esc(q)}”${k.d?.ate ? ' até ' + X.dm(k.d.ate) : ''}`; };
+const telaPedidos = () => { const l = E.d.pedidos; return `${cab(l.length ? n1(l.length, 'pedido esperando resposta', 'pedidos esperando resposta') : 'Nenhum pedido esperando', 'Quem pede não aprova o próprio pedido.')}${l.map(k => `<div class="pd">${X.ava(k.n)}<div><p><b>${esc(k.n)}</b> ${pedeO(k)}</p>${k.t === 'aparelho' ? `<p>Pergunte o número que aparece na tela da pessoa. Tem que ser <b class="eqn2">${esc(k.d.numero)}</b></p>` : ''}<p class="mut">${k.mo ? `“${esc(k.mo)}” ` : ''}<small>${dia(k.em)}</small></p></div><div class="acoes">${k.trava ? `<small>${esc(k.trava)}</small>` : k.t === 'aparelho' ? [['b', 'eqapnao', 'Recusar'], ['b', 'eqapdia', 'Só hoje'], ['b go', 'eqapsim', 'Sempre']].map(([c, i, n]) => bt(c, i, k.id, n, E.oc ? 'disabled' : '')).join('') : bt('b', 'eqnega', k.id, 'Recusar', E.oc ? 'disabled' : '') + bt('b go', 'eqaceita', k.id, k.t === 'token' ? 'Liberar hoje' : k.t === 'acesso' ? 'Criar acesso' : 'Liberar', E.oc ? 'disabled' : '')}</div></div>`).join('') || `<div class="vz">${ic('check')}<b>Tudo respondido</b><span>Os pedidos da equipe aparecem aqui, no sino e no Início.</span></div>`}`; };
 const telaHist = () => `${cab('Quem mudou o quê', 'Nada é apagado: cada mudança fica com autor, dia e hora.')}<div class="filt"><select class="c" id="eqhq" data-i="eqhq" aria-label="Pessoa">${[['', 'Todas as pessoas'], ...E.d.pessoas.map(p => [p.u, p.n])].map(([k, n]) => `<option value="${k}" ${E.hq === k ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select></div>
   ${!E.h ? '<p class="mut" role="status">Buscando o histórico.</p>' : E.h.length ? `<table class="hiq"><thead><tr><th>Quando</th><th>Em quem</th><th>O que</th><th>Era</th><th>Ficou</th><th>Quem mudou</th></tr></thead><tbody>${E.h.map(h => `<tr><td class="mut">${dia(h.em)}</td><td><b>${esc(h.a || '')}</b></td><td>${esc(h.i)}</td><td data-l="Era" class="${h.de ? '' : 'vzz'}">${esc(h.de || '')}</td><td data-l="Ficou">${esc(h.pa || '')}</td><td data-l="Quem mudou">${esc(h.q || '')}</td></tr>`).join('')}</tbody></table>${E.hfim ? '' : `<p>${bt('b', 'eqhmais', '', 'Ver mais antigos')}</p>`}` : `<div class="vz">${ic('relogio')}<b>Nenhuma mudança ainda</b><span>As mudanças de acesso aparecem aqui.</span></div>`}`;
 
 const equipeH = () => {
   if (!E.d) return `<div class="eq"><h1>Equipe</h1>${E.er ? `<p class="avq wa">${ic('info')}<span>${esc(E.er)}</span></p><p>${bt('b', 'eqle', '', 'Tentar de novo')}</p>` : '<p class="mut" role="status">Buscando a equipe.</p>'}</div>`;
-  const k = S().qa || 'pessoas', x = aberta(); return `<div class="eq">${x ? telaPessoa(x) : { perfis: telaPerfis, axia: telaAxia, pedidos: telaPedidos, historico: telaHist }[k]?.() || telaPessoas()}</div>`;
+  const k = S().qa || 'pessoas', x = aberta(); return `<div class="eq">${x ? telaPessoa(x) : ({ perfis: telaPerfis, aparelhos: temAp && telaAparelhos, axia: telaAxia, pedidos: telaPedidos, historico: telaHist }[k] || telaPessoas)()}</div>`;
 };
 // quem entra e ainda não tem uma área: RH, até a parte dele existir
 const meuH = () => { const rh = acc()?.perfil === 'rh', h = new Date().getHours(); return `<div class="eq meu"><h1>${h < 12 ? 'Bom dia' : h < 18 ? 'Boa tarde' : 'Boa noite'}, ${esc(prim(X.EU().nome))}</h1><p>${rh ? 'A área do RH, com escala, férias e documentos, ainda está sendo construída. Por enquanto, você já pode pedir acesso para uma pessoa nova.' : 'O seu acesso ainda não tem nenhuma parte liberada. Peça a um admin da loja o que você precisa usar.'}</p><p class="acoes">${bt('b go', rh ? 'axpessoa' : 'axpede', '', rh ? 'Pedir acesso para uma pessoa' : 'Pedir um acesso')}${bt('b', rh ? 'axpede' : 'aut', '', rh ? 'Pedir um acesso para mim' : 'Abrir a Ajuda')}</p></div>`; };
@@ -348,7 +425,7 @@ const verComo = async u => {
   catch (e) { X.avisa(e.message); }
 };
 const sairComo = () => { if (!AX.como) return; const s = S(), g = G.d; AX.como = null; G.d = null; $('#comof')?.remove(); delete document.documentElement.dataset.como; X.fechar(); X.aplica(g); arruma(); Object.assign(s, { m: G.m, tela: G.tela, qa: G.qa, v: G.v, cc: G.cc }); X.zeraVolta(); X.tudo(); };
-const LEITURA = /^(abrir|carregar|cliente_conta|cliente_ficha|venda_ver|avisos|acesso_estado|ia_cota|equipe_(abrir|historico|ver_como))$/;
+const LEITURA = /^(abrir|carregar|cliente_conta|cliente_ficha|venda_ver|avisos|acesso_estado|aparelho_lista|ia_cota|equipe_(abrir|historico|ver_como))$/;
 
 const acoes = () => {
   Object.assign(A, {
@@ -363,7 +440,7 @@ const acoes = () => {
     eqbloq(v) { const x = quem(v), n = prim(x.n); if (!x.at) { faz(() => API.rpc('equipe_bloquear', { usuario: v, bloquear: false }), `${n} pode entrar de novo, com o mesmo acesso de antes.`); return 1; } conta(v, `Bloquear ${n}?`, `<p>${esc(n)} sai do Axis em até um minuto e não entra mais, até você desbloquear. O acesso e o histórico ficam guardados.</p>`, 'Bloquear', () => API.rpc('equipe_bloquear', { usuario: v, bloquear: true }), `${n} não entra mais no Axis.`); return 1; },
     eqexc(v) { const x = quem(v), n = prim(x.n); conta(v, `Excluir ${x.n}?`, `<p>O acesso acaba e não volta. As vendas, os lançamentos e o histórico continuam com o nome da pessoa.</p><p>Se for só por um tempo, prefira bloquear.</p><label>Para confirmar, escreva ${esc(n)}<input class="c" name="ok" autocomplete="off"></label>`, 'Excluir', async f => { if (sem(f.ok.value.trim()) !== sem(n)) throw new Error(`Escreva ${n} para confirmar.`); await API.funcao('usuarios', { acao: 'excluir', usuario: v }); S().qa = 'pessoas'; }, `O acesso de ${n} foi excluído.`); return 1; },
     eqposto() { const l = E.d.pessoas.filter(p => p.dono && p.at && !p.master); if (!l.length) return X.avisa('Escolha antes quem vai receber: a pessoa precisa ser admin com a marca de dono.'), 1; conta('', 'Passar o posto de admin master', `<p>Existe um só. Ao passar, você continua admin e dono, mas só o novo master muda os donos.</p><label>Quem recebe<select class="c" name="q">${l.map(p => `<option value="${p.u}">${esc(p.n)}</option>`).join('')}</select></label><label>Para confirmar, escreva PASSAR<input class="c" name="ok" autocomplete="off"></label>`, 'Passar o posto', async f => { if (sem(f.ok.value.trim()) !== 'passar') throw new Error('Escreva PASSAR para confirmar.'); await API.rpc('equipe_master', { usuario: f.q.value }); setTimeout(() => X.recarregar().catch(() => { })); }, 'Posto passado.'); return 1; },
-    eqemer() { jan('Código de emergência', '<p>Serve para um dono assumir o posto de master se você perder o acesso. Imprima ou anote, e deixe com um dono, fora do computador. Só vale uma vez, e um código novo cancela o anterior.</p>', 'Criar o código', async () => { const c = await API.rpc('emergencia_gerar', {}); le(); setTimeout(() => { const d = jan('Guarde este código agora', `<p class="eqcod">${esc(c)}</p><p>Ele não aparece de novo. Para usar: um dono entra no Axis, abre Equipe, Perfis, e toca em Usar código de emergência.</p><div class="lin um"><button class="b go" type="button" data-p>Imprimir</button></div>`); $('[data-p]', d).onclick = () => { d.classList.add('imp'); document.documentElement.dataset.impcod = '1'; print(); delete document.documentElement.dataset.impcod; }; }); }); return 1; },
+    eqemer() { jan('Código de emergência', `<p>Serve para um dono assumir o posto de master se você perder o acesso${temAp ? ', e para entrar por um aparelho novo quando ninguém puder liberar' : ''}. Imprima ou anote, e deixe com um dono, fora do computador. Só vale uma vez, e um código novo cancela o anterior.</p>`, 'Criar o código', async () => { const c = await API.rpc('emergencia_gerar', {}); le(); setTimeout(() => { const d = jan('Guarde este código agora', `<p class="eqcod">${esc(c)}</p><p>Ele não aparece de novo. Para usar: um dono entra no Axis, abre Equipe, Perfis, e toca em Usar código de emergência.</p><div class="lin um"><button class="b go" type="button" data-p>Imprimir</button></div>`); $('[data-p]', d).onclick = () => { d.classList.add('imp'); document.documentElement.dataset.impcod = '1'; print(); delete document.documentElement.dataset.impcod; }; }); }); return 1; },
     eqassume() { conta('', 'Assumir como admin master', '<p>Use só se o admin master perdeu o acesso. Ele continua admin e dono, e todos os admins são avisados.</p><label>Código de emergência<input class="c" name="c" autocomplete="off" autocapitalize="characters" placeholder="XXXXX-XXXXX-XXXXX-XXXXX-XXXXX"></label>', 'Assumir o posto', async f => { const r = await API.rpc('emergencia_usar', { codigo: f.c.value }); if (!r.ok) throw new Error(r.txt); setTimeout(() => X.recarregar().catch(() => { })); }, 'Você agora é o admin master.'); return 1; },
     eq2f() { const on = E.d.regras.fatores; if (on) { conta('', 'Deixar as duas etapas opcionais?', '<p>Os admins voltam a entrar só com a senha, se quiserem. Quem já configurou continua usando.</p>', 'Deixar opcional', () => API.rpc('equipe_dois_fatores', { exigir: false }), 'As duas etapas agora são opcionais.'); return 1; } conta('', 'Exigir duas etapas de todos os admins?', '<p>Quem ainda não configurou vai precisar fazer isso na próxima vez que abrir o Axis. Configure primeiro a sua, no menu da sua conta.</p>', 'Exigir', () => API.rpc('equipe_dois_fatores', { exigir: true }), 'Agora todo admin entra com duas etapas.'); return 1; },
     eqconv(v) { const c = E.d.convites.find(x => x.id === +v); if (!c) return; const d = jan('Convite de Usuário', `<p><b>${esc(c.n)}</b></p><p>${PF[c.p]}${c.dono ? ' e dono' : ''}, ${esc(c.e)}. Criado por ${esc(c.por)}, ${dia(c.em)}. ${c.venceu ? 'O link venceu.' : `O link vale até ${dia(c.vence)}.`}</p><div class="lin um"><button class="b" type="button" data-x><span class="cr">Cancelar o convite</span></button></div>`, 'Fazer outro link', async () => { const r = await API.rpc('equipe_convite_refazer', { id: +v }); le(); setTimeout(() => mostraLink(r, c.n, true, c.e)); }); $('[data-x]', d).onclick = () => { d.close(); faz(() => API.rpc('equipe_convite_cancelar', { id: +v }), 'Convite cancelado. O link não funciona mais.'); }; return 1; },
@@ -372,10 +449,21 @@ const acoes = () => {
     eqaxl(v) { const x = quem(v), on = !usaAx(x); if (on && nivel('axia') < 2) return X.avisa('Você não pode liberar a Axia, porque o seu acesso também não tem.'), 1; faz(() => ligaAx(x, on), on ? `${prim(x.n)} já pode usar a Axia.` : `${prim(x.n)} não usa mais a Axia.`); return 1; },
     eqnega(v) { faz(() => API.rpc('acesso_decidir', { id: +v, aprovar: false, ate: null }), 'Pedido recusado.'); return 1; },
     eqaceita(v) { const k = E.d.pedidos.find(x => x.id === +v); if (!k) return; faz(() => API.rpc('acesso_decidir', { id: +v, aprovar: true, ate: k.d?.ate || null }), k.t === 'acesso' ? '' : `Liberado para ${prim(k.n)}.`).then(r => { if (r?.codigo) mostraLink(r, k.d.nome, true, k.d.email); }); return 1; },
-    vbusca(v) { vbusca(v); return 1; }, ax2sai() { largar?.(); return 1; },
+    eqap(v) { janAp(v); return 1; }, eqapm() { E.apm = true; },
+    eqapnao(v) { const k = E.d.pedidos.find(x => x.id === +v); if (k) naoAp(k.d.aparelho, k.n); return 1; }, eqapdia(v) { const k = E.d.pedidos.find(x => x.id === +v); if (k) decideAp(k.d.aparelho, 'dia', LIB.dia(prim(k.n))); return 1; }, eqapsim(v) { const k = E.d.pedidos.find(x => x.id === +v); if (k) decideAp(k.d.aparelho, 'sempre', LIB.sempre(prim(k.n))); return 1; },
+    eqtrava() {
+      const p = E.ap; if (p.trava) { conta('', 'Desligar a trava?', '<p>Qualquer aparelho volta a entrar só com a senha, e o Axis continua anotando. Quem foi recusado continua de fora.</p>', 'Desligar', () => API.rpc('aparelho_trava', { ligar: false }), 'Trava desligada. O Axis só anota.'); return 1; }
+      if (!p.fator) { X.avisa('Configure antes as duas etapas na sua conta, no menu da sua letra.'); return 1; }
+      conta('', 'Ligar a trava?', `<p>A partir de agora, aparelho novo só entra com o código do celular ou com a liberação de um admin. Quem já está liberado na lista continua entrando.</p>${p.sem.length ? `<p>Vão esperar liberação na próxima entrada: <b>${esc(lista3(p.sem))}</b>.</p>` : ''}<p class="mut">Confira a lista antes. Se houver um aparelho que você não reconhece, recuse primeiro.</p>`, 'Ligar a trava', () => API.rpc('aparelho_trava', { ligar: true }), 'Trava ligada.'); return 1;
+    },
+    eqrede() {
+      const r = E.ap.rede, d = conta('', 'Redes da loja', `<p>Marque quando estiver dentro da loja, na internet dela. ${r.loja ? 'A rede em que você está já é uma rede da loja.' : `A rede em que você está agora${r.ip ? ` (${esc(r.ip)})` : ''} ainda não está marcada.`}</p>${r.lista.map(x => `<div class="apj"><div><b>${esc(x.rede)}</b><small>Marcada por ${esc(x.por)}, ${dia(x.em)}</small></div><button class="b" type="button" data-k="${x.id}">Tirar</button></div>`).join('')}<p class="mut"><small>Serve só para avisar. Se a internet da loja mudar de endereço, marque de novo.</small></p>`, r.loja ? '' : 'Marcar esta rede', () => API.rpc('aparelho_rede', { tirar: null }), 'Rede da loja marcada.');
+      d.addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (!b) return; d.close(); faz(() => API.rpc('aparelho_rede', { tirar: +b.dataset.k }), 'Rede tirada da lista.'); }); return 1;
+    },
+    vbusca(v) { vbusca(v); return 1; }, ax2emer() { emer?.(); return 1; }, ax2sai() { largar?.(); return 1; },
     async ax2f() {
       X.fpop(); let l; try { l = await API.fator.lista(); if (l.length) return void jan('Confirmação em duas etapas', '<p><b>Está ligada.</b> Ao entrar, o Axis pede a senha e o código do aplicativo do celular.</p><p>Vai trocar de celular? Peça a outro admin para zerar as duas etapas na sua ficha, em Equipe.</p>');
-        const f = await API.fator.novo(); jan('Ligar as duas etapas', `<p>Com isto, saber a sua senha não basta para entrar.</p><ol class="eqpas"><li>Instale no celular o Google Authenticator ou outro aplicativo de códigos.</li><li>No aplicativo, toque em adicionar e aponte para o desenho.</li><li>Digite os 6 números que aparecerem.</li></ol><img class="eqqr" alt="Desenho para ler com o aplicativo de códigos" src="${qr(f)}"><p class="mut eqch">Sem câmera? Digite no aplicativo: <b>${esc(chave(f.totp.secret))}</b></p><label>Código<input class="c" name="eqcod" ${COD}></label>`, 'Ligar', async e => { await API.fator.confirma(f.id, codigo({ elements: e })); if (acc()) acc().fator = true; X.avisa('Duas etapas ligadas.'); }); }
+        const f = await API.fator.novo(); jan('Ligar as duas etapas', `<p>Com isto, saber a sua senha não basta para entrar.</p><ol class="eqpas"><li>Instale no celular o Google Authenticator ou outro aplicativo de códigos.</li><li>No aplicativo, toque em adicionar e aponte para o desenho.</li><li>Digite os 6 números que aparecerem.</li></ol><img class="eqqr" alt="Desenho para ler com o aplicativo de códigos" src="${qr(f)}"><p class="mut eqch">Sem câmera? Digite no aplicativo: <b>${esc(chave(f.totp.secret))}</b></p><label>Código<input class="c" name="eqcod" ${COD}></label>`, 'Ligar', async e => { await API.fator.confirma(f.id, codigo({ elements: e })); if (acc()) acc().fator = true; if (temAp) await dizAp().catch(() => { }); if (S().tela === 'equipe') le(); X.avisa('Duas etapas ligadas.'); }); }
       catch (e) { X.avisa(e.message); }
     },
     axpede() {
@@ -393,17 +481,17 @@ const pedeMais = ok => jan('Pedir mais uso da Axia', `<p>Vale só para hoje. Um 
 
 /* ---------- o que aparece fora da Equipe ---------- */
 const pedidos = () => acc() && X.chefe() ? acc().pedidos || 0 : 0;
-const pedidosH = () => { const n = pedidos(); return n ? [{ g: 'wa', i: 'clientes', t: n1(n, 'pedido da equipe', 'pedidos da equipe'), s: 'Acesso ou uso da Axia', v: '', x: 'Alguém pediu uma liberação e espera a sua resposta.', b: bt('b', 'equipe', 'pedidos', 'Ver pedidos'), ir: ['equipe', 'pedidos'] }] : []; };
+const pedidosH = () => { const n = pedidos(); return n ? [{ g: 'wa', i: 'clientes', t: n1(n, 'pedido da equipe', 'pedidos da equipe'), s: 'Acesso, aparelho ou Axia', v: '', x: 'Alguém pediu uma liberação e espera a sua resposta.', b: bt('b', 'equipe', 'pedidos', 'Ver pedidos'), ir: ['equipe', 'pedidos'] }] : []; };
 let AVI = [];
-const avisosEq = () => [pedidos() ? ['clientes', n1(pedidos(), 'pedido da equipe', 'pedidos da equipe'), 'Acesso ou uso da Axia', 'equipe', 'pedidos'] : null, ...AVI.slice(-3).map(a => ['cadeado', a.txt, dia(a.em), 'equipe', 'historico'])].filter(Boolean);
+const avisosEq = () => [pedidos() ? ['clientes', n1(pedidos(), 'pedido da equipe', 'pedidos da equipe'), 'Acesso, aparelho ou Axia', 'equipe', 'pedidos'] : null, ...AVI.slice(-3).map(a => ['cadeado', a.txt, dia(a.em), 'equipe', 'historico'])].filter(Boolean);
 const menuEq = it => {
   if (AX.como) return `<hr>${it('comosai', 'volta', 'Sair desta visão', 'Voltar para o seu acesso')}`; const adm = X.chefe();
   return `<hr>${adm ? `<p class="eug">Equipe</p>${it('equipe', 'clientes', 'Equipe e acessos', 'Quem entra e o que pode fazer')}${pode('dono') && X.temCred() ? it('axlimites', 'livro', 'Limites de crédito de todos') : ''}` : it('axpede', 'manda', 'Pedir um acesso', 'Vai para um admin da loja')}${API.fator ? it('ax2f', 'cadeado', 'Entrar com duas etapas', acc().fator ? 'Ligada' : 'Desligada') : ''}`;
 };
 const agoraEq = k => {
   const adm = E.d; if (!adm && !E.lendo && !E.er) le();
-  const l = { pessoas: ['Pessoas', [['Adicionar pessoa', 'cria um convite', '', 'eqadd', ''], ...(adm?.pessoas || []).filter(p => !p.eu).slice(0, 4).map(p => [p.n, PF[p.p] + (p.at ? '' : ', bloqueado'), '', 'equipe', 'p:' + p.u])]], perfis: ['Perfis', [['O que cada um já vem podendo', 'Admin, Atendente, Financeiro e RH', '', 'equipe', 'perfis']]], axia: ['Axia', [['Limites por pessoa', 'por dia e por semana', '', 'equipe', 'axia']]],
-    pedidos: ['Pedidos', pedidos() ? [[n1(pedidos(), 'pedido esperando', 'pedidos esperando'), 'acesso ou uso da Axia', '', 'equipe', 'pedidos']] : [['Nenhum pedido esperando', 'tudo respondido', '', 'equipe', 'pedidos']]], historico: ['Histórico', [['Quem mudou o quê', 'com autor, dia e hora', '', 'equipe', 'historico']]] }; return l[k];
+  const l = { pessoas: ['Pessoas', [['Adicionar pessoa', 'cria um convite', '', 'eqadd', ''], ...(adm?.pessoas || []).filter(p => !p.eu).slice(0, 4).map(p => [p.n, PF[p.p] + (p.at ? '' : ', bloqueado'), '', 'equipe', 'p:' + p.u])]], perfis: ['Perfis', [['O que cada um já vem podendo', 'Admin, Atendente, Financeiro e RH', '', 'equipe', 'perfis']]], aparelhos: ['Aparelhos', [[E.ap?.trava ? 'Trava ligada' : 'Só anotando', n1(E.ap?.aparelhos.length || 0, 'aparelho na lista', 'aparelhos na lista'), '', 'equipe', 'aparelhos']]], axia: ['Axia', [['Limites por pessoa', 'por dia e por semana', '', 'equipe', 'axia']]],
+    pedidos: ['Pedidos', pedidos() ? [[n1(pedidos(), 'pedido esperando', 'pedidos esperando'), 'acesso, aparelho ou Axia', '', 'equipe', 'pedidos']] : [['Nenhum pedido esperando', 'tudo respondido', '', 'equipe', 'pedidos']]], historico: ['Histórico', [['Quem mudou o quê', 'com autor, dia e hora', '', 'equipe', 'historico']]] }; return l[k];
 };
 const nomeEq = () => { const x = aberta(); return x ? x.n : ABAS.find(a => a[0] === (S().qa || 'pessoas'))?.[1]; };
 
@@ -414,10 +502,10 @@ const olha = async () => {
   try {
     const r = await API.rpc('acesso_estado', {}), u = a.usuario; if (acc()?.usuario !== u || AX.como) return;
     const vi = ouve(), novos = []; const v1 = (id, c) => { const k = u.slice(0, 8) + id; if (vi.includes(k)) return; novos.push(k); AX.avisos.poe({ id: 'q' + id, ...c }); };
-    for (const x of r.respostas) v1('r' + x.id, { k: x.ok ? 'ok' : 'cr', t: x.ok ? 'Pedido liberado' : 'Pedido recusado', s: `${x.q} ${x.ok ? 'liberou' : 'não liberou'}: ${x.t === 'token' ? 'mais uso da Axia por hoje' : x.t === 'acesso' ? 'acesso para ' + x.nome : x.nome}.` });
-    AVI = r.avisos || []; for (const x of AVI) v1('a' + x.id, { k: '', t: 'Mudança nos acessos', s: x.txt });
+    for (const x of r.respostas) v1('r' + x.id, { k: x.ok ? 'ok' : 'cr', t: x.ok ? 'Pedido liberado' : 'Pedido recusado', s: `${x.q} ${x.ok ? 'liberou' : 'não liberou'}: ${x.t === 'token' ? 'mais uso da Axia por hoje' : x.t === 'acesso' ? 'acesso para ' + x.nome : x.t === 'aparelho' ? 'a entrada por ' + x.nome : x.nome}.` });
+    AVI = r.avisos || []; for (const x of AVI) v1('a' + x.id, { k: '', i: 'cadeado', t: 'Mudança nos acessos', s: x.txt });
     if (novos.length) try { localStorage.setItem(VI, JSON.stringify([...vi, ...novos].slice(-80))); } catch { }
-    const mais = X.chefe() && r.pedidos > (a.pedidos || 0); if (mais) AX.avisos.poe({ id: 'qp', k: '', t: 'Pedido da equipe', s: `${n1(r.pedidos, 'pedido espera', 'pedidos esperam')} a sua resposta.`, ir: 'pedidos' });
+    const mais = X.chefe() && r.pedidos > (a.pedidos || 0); if (mais) AX.avisos.poe({ id: 'qp', k: '', i: 'clientes', t: 'Pedido da equipe', s: `${n1(r.pedidos, 'pedido espera', 'pedidos esperam')} a sua resposta.`, ir: 'pedidos' });
     if (r.marca !== a.marca) { const antes = JSON.stringify([a.n, a.perfil]); await X.recarregar(); if (acc() && JSON.stringify([acc().n, acc().perfil]) !== antes) X.avisa('O seu acesso mudou. A tela já está atualizada.'); }
     else if (r.pedidos !== a.pedidos) { a.pedidos = r.pedidos; if (S().tela === 'equipe') le(); else X.tudo(); }
   } catch { } finally { olhando = false; }
@@ -426,12 +514,12 @@ const olha = async () => {
 return {
   liga(x) {
     X = x; ({ A, I, API, AX, ic, esc } = x);
-    const EQ = [['equipe', 'pessoas', 'Pessoas', 'clientes', '', 1], ['equipe', 'perfis', 'Perfis', 'cadeado', '', 1], ['equipe', 'axia', 'Axia', 'ia', '', 1], ['equipe', 'pedidos', 'Pedidos', 'sino', '', 1], ['equipe', 'historico', 'Histórico', 'relogio', '', 1]];
+    const EQ = [['equipe', 'pessoas', 'Pessoas', 'clientes', '', 1], ['equipe', 'perfis', 'Perfis', 'cadeado', '', 1], ['equipe', 'aparelhos', 'Aparelhos', 'tela', '', 1], ['equipe', 'axia', 'Axia', 'ia', '', 1], ['equipe', 'pedidos', 'Pedidos', 'sino', '', 1], ['equipe', 'historico', 'Histórico', 'relogio', '', 1]];
     const nav = x.NAV.map(g => [...g]), menu = Object.entries(x.MENU); nav.splice(nav.findIndex(g => g[0] === 'Outros'), 0, ['Equipe', '', EQ]); menu.splice(menu.findIndex(m => m[0] === 'Utilidades'), 0, ['Equipe', [...EQ.map(m => [m[2], 'equipe', m[1]]), ['Adicionar pessoa', 'eqadd']]]); x.IM.Equipe = 'clientes';
     O = { nav, navb: x.NAVB.map(g => [...g]), menu, rg: x.RG.map(([g, l]) => [g, [...l]]) };
     // vendo como outra pessoa, nada é gravado, venha de onde vier
     for (const n of ['rpc', 'funcao', 'resposta']) { const r0 = API[n]; API[n] = function (f, ...r) { return AX.como && !(n === 'rpc' && LEITURA.test(f)) ? Promise.reject(new Error(`Você está só olhando como ${prim(AX.como.n)}. Saia desta visão para fazer isto.`)) : r0.call(this, f, ...r); }; }
-    Object.assign(AX, { pode, so, podeIr, podeEnt, senha: SENHA, podeFicha: a => !acc() || pode(FICHA[a.t] || 'livre'), limpa, custos, semCusto, modos, casa, vale, arruma, completa, semVenda, entra, convite, fora: foraJa, equipeH, meuH, nomeEq, abaEq: aba, agoraEq, menuEq, pedidos, pedidosH, avisosEq, pedeMais });
+    Object.assign(AX, { pode, so, podeIr, podeEnt, senha: SENHA, podeFicha: a => !acc() || pode(FICHA[a.t] || 'livre'), limpa, custos, semCusto, modos, casa, vale, arruma, completa, semVenda, entra, convite, fora: foraJa, travou, equipeH, meuH, nomeEq, abaEq: aba, agoraEq, menuEq, pedidos, pedidosH, avisosEq, pedeMais });
     acoes(); setInterval(olha, 45e3); document.addEventListener('visibilitychange', () => { if (!document.hidden) olha(); });
     if (location.hostname === 'localhost') window.AXIS_E = { E, dados: () => X.dados(), pode, podeIr, casa, modos, olha, le, REL, MOD, ACT, O };
   },
