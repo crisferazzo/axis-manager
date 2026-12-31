@@ -24,6 +24,7 @@ window.AXIS_API ??= (() => {
       const e = new Error(j?.message || j?.error_description || j?.msg || j?.erro || j?.error || 'O servidor recusou o pedido.');
       e.status = r.status;
       e.hint = j?.hint || '';
+      e.codigo = j?.error_code || '';
       throw e;
     }
     return j;
@@ -78,7 +79,13 @@ window.AXIS_API ??= (() => {
       }
     },
     // só a senha de quem está com a sessão aberta
-    trocarSenha: senha => comSessao('/auth/v1/user', { password: senha }, 'PUT'),
+    async trocarSenha(senha) {
+      try { return await comSessao('/auth/v1/user', { password: senha }, 'PUT'); }
+      catch (e) {
+        const t = { weak_password: 'Esta senha é fácil demais. Misture letras maiúsculas e minúsculas, números e um caractere especial.', same_password: 'Escolha uma senha diferente da atual.', reauthentication_needed: 'Por segurança, saia do Axis, entre de novo e troque a senha em seguida.' }[e.codigo];
+        throw t ? new Error(t) : e;
+      }
+    },
     rpc: (nome, args) => comSessao('/rest/v1/rpc/' + nome, args),
     funcao: (nome, corpo) => comSessao('/functions/v1/' + nome, corpo),
     // resposta crua, para ler aos poucos (assistente)
