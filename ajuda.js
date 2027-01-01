@@ -1407,14 +1407,19 @@ const GUIAS=String.raw`# vender|venda|Vender para um cliente|Do primeiro produto
 > *Aperte F7 para abrir a venda. O cursor já começa no cliente.|[data-a=ir][data-v=venda]
 > Escreva parte do nome e aperte Enter. Para vender sem nome, aperte só Enter.|#vcl,#main [data-a=cli]
 > Escreva parte do nome do produto e aperte Enter. As setas andam na lista.|#ent
-> Escreva a quantidade e aperte Enter. O produto entra na venda e o cursor volta para o próximo.|#vqt,#ent
+> Escreva a quantidade ou mude com as setas para cima e para baixo. Aperte Enter: o produto entra na venda e o cursor volta para o próximo.|#vqt,#ent
 > Acabou? Com o campo do produto vazio, aperte Enter para receber.|#ent
 > Aperte o número da forma: 1 é dinheiro, 2 é Pix. Em dinheiro, escreva quanto recebeu e veja o troco.|#dc [data-a=pg]
 > Aperte Enter para concluir e Enter de novo para começar outra venda.|#dc [data-a=concluir]
 ! Não lembro das teclas|Olhe a linha logo acima do total. Ela mostra o que cada tecla faz naquela hora.
 ! Quero voltar|Esc volta um passo. A venda continua na tela.
 ! O cliente não tem cadastro|Escreva o nome dele e escolha Cadastrar na lista. Só o nome é obrigatório, e a venda continua no mesmo lugar.
-! Errei a quantidade|Com o produto vazio, aperte a seta para cima. Mude o número e aperte Enter. Com zero, o item sai da venda.
+! Errei a quantidade|Com o produto vazio, aperte a seta para cima para entrar no último item. Ali, as setas para cima e para baixo mudam a quantidade, e você também pode escrever o número. Aperte Enter para voltar. Com zero, o item sai da venda.
+! Quero dar desconto em um produto|Na quantidade, aperte a seta para a direita. Escreva o desconto ou use as setas: para cima dá mais 0,5%, para baixo tira 0,5%. Aperte Enter.
+! Escolhi o produto errado|Na quantidade, aperte a seta para a esquerda. O nome volta marcado: escreva outro por cima ou aperte a seta para baixo e veja os parecidos. Se os dois são vendidos na mesma unidade, a quantidade que você escreveu continua.
+! Quero voltar para outro campo|Use as setas para os lados. Exemplo: da quantidade, a seta para a esquerda vai para o produto, e mais uma vai para o cliente.
+! Quero corrigir só um pedaço do nome|Aperte End. O cursor vai para o fim do texto, e as setas passam a andar letra por letra.
+! Quero mudar outro item da venda|Dentro de um item, aperte Page Up ou Page Down.
 ! Quero dividir o pagamento|Escolha a primeira forma, aperte a seta para cima e escreva quanto vai nela. Depois escolha a outra.
 ! Quero trocar o vendedor ou a condição|Aperte F9. As setas mudam a escolha e Enter passa para o próximo campo.
 # fiado|venda|Vender fiado (a prazo)|O cliente leva agora e paga depois.|É a caderneta de antigamente, só que o sistema soma e avisa quem atrasou.|ir|venda||vender
