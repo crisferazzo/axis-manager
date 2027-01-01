@@ -831,6 +831,7 @@ meu|Minha escala e férias|Mostra os dias em que você trabalha e as suas féria
 fin|Financeiro|Junta as contas a pagar, o que os clientes devem e o saldo dos bancos em um lugar só.|É o caderno de contas da loja, com a conta já feita.|previsao|Controle bancário
 fin.resumo|Visão do dinheiro|Mostra quanto dinheiro a loja vai ter nos próximos dias e avisa se vai faltar.|É como olhar a previsão do tempo antes de sair de casa.|previsao|
 fin.cobranca|Cobrança|Mostra quem está com a conta atrasada, em ordem de quem cobrar primeiro.|É a caderneta do fiado, aberta na página de quem atrasou.|cobrar|Duplicatas a receber
+zap|Conversas|Aqui aparece o que os clientes escrevem no WhatsApp da loja, e a equipe responde. Também é onde se registra quem autorizou os lembretes.|É como o caderno de recados do balcão, só que cada cliente tem a sua página.||
 fin.bancos|Contas bancárias|Mostra o saldo de cada banco e do cofre, com tudo o que entrou e saiu.|É o extrato do banco, só que anotado pela loja.|contasbanco|Controle bancário
 rh|RH|Cuida da equipe: quem está na loja, escala, fichas, férias e folha do mês.|É o armário de pastas dos funcionários.|fichafunc|Funcionários
 rh.hoje|Hoje na loja|Mostra quem trabalha hoje, em que horário, e os prazos que estão chegando.|É o quadro de horários da parede, sempre em dia.|ausencia|

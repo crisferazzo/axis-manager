@@ -28,7 +28,7 @@ const MOD = lista([
   ['contas', 'dup dap for tdu plc cdc cco ccl cxg chq adi bol'], ['receber2', 'dup dar tdu'], ['caixa', 'acx'], ['credito', 'liv'], ['livre', 'rec com']]);
 const temFin = () => !!acc() && 'fin' in acc(), temRh = () => !!acc() && acc().n?.ficha != null;
 const AFIN = v => temFin() && pode({ cobranca: 'receber2', bancos: 'saldo2' }[v] || 'contas|receber2|saldo2'), ARH = () => temRh() && pode('ficha2');
-const TELA = { fin: () => AFIN(''), rh: ARH, painel: 'admin|tvendas2|receber2|contas', venda: 'vender', conta: 'receber|caixa', caixa: 'caixa', estoque: 'estoque', nota: 'estoque', pagar: 'contas', fiscal: 'admin', equipe: 'admin', dev: 'vender', rel: () => O.rg.some(([, l]) => l.some(podeRel)) };
+const TELA = { fin: () => AFIN(''), zap: 'receber2', rh: ARH, painel: 'admin|tvendas2|receber2|contas', venda: 'vender', conta: 'receber|caixa', caixa: 'caixa', estoque: 'estoque', nota: 'estoque', pagar: 'contas', fiscal: 'admin', equipe: 'admin', dev: 'vender', rel: () => O.rg.some(([, l]) => l.some(podeRel)) };
 const FIC = { c: 'vender|receber|caixa', p: 'vender|estoque|admin', v: 'vender|tvendas' };
 const deQual = k => k === 'c' ? 'vender' : k === 'p' ? 'estoque' : 'vender', doMod = k => /^cf[gl]$/.test(k) ? 'dono' : MOD[k] || 'admin';
 const podeRel = k => pode(REL[k] || 'admin');
