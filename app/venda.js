@@ -3,7 +3,7 @@
    No celular a venda é a de sempre: nada daqui aparece. index.html chama liga() antes de trancar as ações. */
 window.AXIS_VENDA = (() => {
 'use strict';
-let X, A, I, pend = null, lst = null, ix = 0, dado = null, vista = null, aberto = 0;
+let X, A, I, pend = null, lst = null, ix = 0, dado = null, vista = null, aberto = 0, guarda = null, ini = '', adiado = null, relo = 0;
 const PC = matchMedia('(min-width:960px)'), FINO = matchMedia('(pointer:fine)');
 const $ = id => document.getElementById(id), $1 = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const S = () => X.S(), V = () => X.S().v, D = () => X.D(), K = k => `<kbd>${k}</kbd>`, soma = (l, f) => l.reduce((t, x) => t + f(x), 0);
@@ -62,13 +62,15 @@ const linhaP = w => p => ({ a: 'esc', v: p.c, h: X.marca(p.n, w), d: `${X.num(X.
 const procura = t => { const q = X.ent(t)[1], l = X.acha(q), n = /^\s*\d+\s*$/.test(q) && X.P().find(p => p.c === +q && p.at !== false); return n ? [n, ...l.filter(p => p !== n)].slice(0, 8) : l; };
 const listaP = t => abre('ent', '', procura(t).map(linhaP(palavras(X.ent(t)[1]))));
 const sugere = () => { const c = X.cl(V().cli), l = costuma(c.c); abre('ent', l.length ? `${c.n.split(' ')[0]} costuma levar` : 'Mais vendidos', (l.length ? l : vendidos()).map(linhaP([]))); };
-const larga = () => { pend = null; const e = $('ent'); if (e) e.value = ''; mostraConta(); };
+// guarda: a quantidade e o desconto já escritos, enquanto a pessoa volta e troca o produto
+const larga = () => { pend = guarda = null; const e = $('ent'); if (e) e.value = ''; mostraConta(); };
 const escolhe = p => {
-  const t = $('ent').value, m = t.match(/^\s*(-?[\d.,]+)\s*\*/), [q, r] = X.ent(t); fecha();
+  const a = vale(), k = a ? { ...a, u: X.pd(a.p).u } : guarda?.v === V() ? guarda : null, t = a && $('ent').value === X.pd(a.p).n ? '' : $('ent').value, m = t.match(/^\s*(-?[\d.,]+)\s*\*/), [q, r] = X.ent(t); fecha();
   if (m && !(X.ler(m[1]) > 0)) { X.avisa('Digite uma quantidade maior que zero.'); return foca('ent'); }
   // 10*cimento, leitor de código e etiqueta da balança já dizem a quantidade
   if (r !== t || /^\s*\d{13}\s*$/.test(t)) return lanca(p.c, q);
-  pend = { v: V(), p: p.c, q: '1', d: '0' }; $('ent').value = p.n; for (const [i, x] of [['vqt', '1'], ['vdc', '0']]) { $(i).disabled = false; $(i).value = x; } mostraConta(); foca('vqt');
+  // a quantidade só continua valendo em outro produto da mesma unidade
+  pend = { v: V(), p: p.c, q: k?.u === p.u && k.q || '1', d: k?.d || '0', t: t || a?.t || '' }; guarda = null; $('ent').value = p.n; for (const [i, x] of [['vqt', pend.q], ['vdc', pend.d]]) { $(i).disabled = false; $(i).value = x; } mostraConta(); foca('vqt');
 };
 const lanca = (c, q, d = 0) => {
   if (!(q > 0) || q > X.QMX) { X.avisa(q > 0 ? `Confira a quantidade: ${X.qtd(q)} é demais para uma venda.` : 'Digite uma quantidade maior que zero.'); foca(pend ? 'vqt' : 'ent'); return false; }
@@ -83,6 +85,29 @@ const conta = () => {
 };
 const mostraConta = () => { const e = $('vconta'); if (e) e.innerHTML = conta(); if (!vale()) for (const i of ['vqt', 'vdc']) if ($(i)) { $(i).disabled = true; $(i).value = ''; } };
 const tira = n => { if (!V().itens[n]) return; A.tira(n); X.tudo(); const l = V().itens.length; foca(l ? 'q' + Math.min(n, l - 1) : 'ent'); };
+
+/* ---------- as setas: para os lados trocam de campo, para cima e para baixo mudam o número ---------- */
+const NUM = /^(vqt|vdc|desc|dr|p\d|(q|d|pr)\d+)$/, PASSO = /^(vqt|vdc|desc|(q|d)\d+)$/, CAMPO = /^(vcl|vend|cond|oper|desc|entd|ent|vqt|vdc|dr|(q|d|pr)\d+)$/;
+const dirLado = e => e.shiftKey ? 0 : { ArrowLeft: -1, ArrowRight: 1 }[e.key] || 0;
+// em texto, a seta anda nas letras e só sai do campo na ponta ou com tudo marcado; em número, sai direto
+const ponta = (t, d) => { try { if (t.matches('select:open')) return false; } catch { } return !t.matches('input:not([type=checkbox])') || NUM.test(t.id) || t.selectionStart === 0 && t.selectionEnd === t.value.length || (d < 0 ? t.selectionEnd === 0 : t.selectionStart === t.value.length); };
+const vizinho = (l, t, d) => { l = l.filter(x => x && !x.disabled); const i = l.indexOf(t); return i < 0 ? null : l[i + d]; };
+const ordem = () => [...['vcl', 'vend', 'cond', 'oper', 'desc', 'entd', 'ent', 'vqt', 'vdc'].map($), ...$$('#main .vd td input.c'), $('dr')];
+const lado = (t, d) => { const e = t.id === 'ent' && d < 0 ? $('vcl') : vizinho(ordem(), t, d); if (foca(e) && e.id === 'ent' && !vale() && e.value.trim()) listaP(e.value); };
+const zerado = n => { if (!V().itens[n] || V().itens[n].q > 0) return false; A.tira(n); X.tudo(); foca('ent'); return true; };
+// quantidade: de um em um, ou de caixa em caixa. Desconto: de 0,5 em 0,5. Grava pelo mesmo caminho de quem digita
+// com a seta apertada, o número corre no campo e a tela se refaz uma vez só, ao soltar
+const aplica = t => { const f = document.activeElement === t; t.dispatchEvent(new Event('input', { bubbles: true })); if (f) foca(t.id); };
+const solta = () => { const t = adiado; if (!t) return; clearTimeout(relo); adiado = null; if (t.isConnected) aplica(t); };
+const passo = (t, s, seg) => {
+  const id = t.id, m = id.match(/^q(\d+)$/), p = id === 'vqt' ? X.pd(pend.p) : m ? X.pd(V().itens[m[1]].p) : null, a = Math.max(0, X.ler(t.value) || 0), r = x => Math.round(x * 1e3) / 1e3;
+  let n = p ? p.cx ? r(Math.max(1, Math.round(X.aj(p, a) / p.cx) + s) * p.cx) : r(a + s) : Math.min(100, Math.max(0, r(a + s * .5)));
+  if (p && n <= 0) n = a || 1;
+  if (p && n > X.QMX) return;
+  const x = X.qtd(n); if (x === t.value) return t.select();
+  t.value = x; if (!seg || /^v/.test(id)) return aplica(t);
+  t.select(); adiado = t; clearTimeout(relo); relo = setTimeout(solta, 150);
+};
 
 /* ---------- receber ---------- */
 const pago = () => soma(V().pays, p => p.x), falta = () => X.tot(V()).t - pago(), formas = () => $$('#dc .pgs [data-a=pg]'), botao = () => $1('#dc .lin>.b.go');
@@ -107,8 +132,9 @@ const sai = id => { V().pays = []; X.fechar(); X.tudo(); foca(id); };
 /* ---------- as teclas ---------- */
 const FEITO = /^(feito|pedido)$/;
 function tecla(e) {
+  if (!e.repeat) solta();
   const k = e.key, t = e.target, id = t.id || '', d = D(); if (!X || !pc() || e.isComposing || e.ctrlKey || e.metaKey || e.altKey || $('pal')?.open || t.closest?.('#ia')) return;
-  const vai = f => { e.preventDefault(); e.stopImmediatePropagation(); X.semDica(); f(); };
+  const vai = f => { e.preventDefault(); e.stopImmediatePropagation(); X.semDica(); f(); }; if (!e.repeat) ini = id; // ini: onde a tecla foi apertada
   if (k === 'F2' && !d && !$1('dialog[open]') && S().m === 'b' && S().tela !== 'venda' && X.AX.pode('vender')) return vai(() => { if (e.repeat) return; S().tela = 'venda'; X.tudo(); foca('vcl'); });
   if (!aqui() || [...document.querySelectorAll('dialog[open]')].some(x => x.id !== 'dlg')) return;
   if (d) return FEITO.test(d.t) ? teclaFeito(e, k, t, vai) : d.t === 'fim' ? teclaFim(e, k, t, id, vai) : undefined;
@@ -117,8 +143,16 @@ function tecla(e) {
   if (k === 'F9') return vai(() => { fecha(); foca('vend'); });
   if (k === 'F11') return vai(receber);
   if (k === 'F5') return vai(() => { fecha(); const n = /^(q|d|pr)\d+$/.test(id) ? +t.dataset.v : S().sel; tira(n); });
-  if (dado) return teclaNovo(k, id, vai);
+  if (dado) return teclaNovo(e, k, t, id, vai);
   const v = t.value ?? '', tx = String(v).trim(), so = !e.shiftKey, sobe = k === 'ArrowUp' ? -1 : k === 'ArrowDown' ? 1 : 0;
+  const dir = dirLado(e), mesmoP = vale() && tx === X.pd(pend.p).n;
+  if (dir && CAMPO.test(id)) {
+    // nome escrito e ainda não escolhido: quem decide é o Enter, a seta não sai do campo
+    if (!ponta(t, dir) || id === 'vcl' && dir < 0 || dir > 0 && tx && (id === 'vcl' && tx !== X.cl(V().cli).n || id === 'ent' && !mesmoP)) return;
+    return vai(() => { if (!e.repeat && !(/^q\d/.test(id) && zerado(+id.slice(1)))) lado(t, dir); });
+  }
+  // segurar a seta muda o número sem parar, mas só no campo em que ela foi apertada
+  if (sobe && so && PASSO.test(id)) return vai(() => { if (!e.repeat || ini === id) passo(t, -sobe, e.repeat); });
   if (id === 'vcl') {
     const mesmo = tx === X.cl(V().cli).n, ab = aberta('vcl');
     if (sobe) return vai(() => ab ? anda(sobe) : listaC(''));
@@ -128,11 +162,11 @@ function tecla(e) {
   }
   if (id === 'ent') {
     const ab = aberta('ent');
-    if (sobe) return vai(() => { if (ab) anda(sobe); else if (tx) return; else if (sobe > 0) sugere(); else if (V().itens.length) foca('q' + (V().itens.length - 1)); });
+    if (sobe) return vai(() => { if (ab) anda(sobe); else if (tx) { if (sobe < 0) return; mesmoP ? pend.t ? listaP(pend.t) : sugere() : listaP(v); } else if (sobe > 0) sugere(); else if (V().itens.length) foca('q' + (V().itens.length - 1)); });
     if (k === 'Escape') return vai(() => { fecha(); larga(); dica(); });
     if (k === 'Enter' || k === 'Tab' && so && tx) return vai(() => {
       if (ab && lst.l[ix]) return escolhe(lst.l[ix].p);
-      if (vale() && tx === X.pd(pend.p).n) return foca('vqt');
+      if (mesmoP) return foca('vqt');
       if (!tx) return V().itens.length ? receber() : X.avisa('Digite o nome do produto. Com a seta para baixo aparecem sugestões.');
       const l = procura(v); if (l.length === 1) return escolhe(l[0]);
       X.avisa(`Nada encontrado para "${X.ent(tx)[1].trim().slice(0, 40)}". Confira o código ou o nome.`); t.select();
@@ -142,8 +176,8 @@ function tecla(e) {
   if (id === 'vqt' || id === 'vdc') { if (k === 'Enter') return vai(lancaP); if (k === 'Escape') return vai(() => { larga(); foca('ent'); }); return; }
   const m = id.match(/^(q|d|pr)(\d+)$/);
   if (m) {
-    const n = +m[2]; if (sobe) return vai(() => { if (!foca(m[1] + (n + sobe)) && sobe > 0) foca('ent'); });
-    if (k === 'Enter' || k === 'Escape') return vai(() => { if (V().itens[n] && !(V().itens[n].q > 0)) { A.tira(n); X.tudo(); } foca('ent'); });
+    const n = +m[2], pula = { PageUp: -1, PageDown: 1 }[k] || sobe; if (pula) return vai(() => { if (!zerado(n) && !foca(m[1] + (n + pula)) && pula > 0) foca('ent'); });
+    if (k === 'Enter' || k === 'Escape') return vai(() => { zerado(n) || foca('ent'); });
     return;
   }
   if (/^(vend|cond|oper|desc|entd|dr)$/.test(id)) {
@@ -152,7 +186,8 @@ function tecla(e) {
     if (k === 'Escape') return vai(() => foca('ent'));
   }
 }
-function teclaNovo(k, id, vai) {
+function teclaNovo(e, k, t, id, vai) {
+  const dir = dirLado(e); if (dir && /^vn[ntd]$/.test(id) && ponta(t, dir)) return vai(() => { if (!e.repeat) foca(vizinho(['vnn', 'vnt', 'vnd'].map($), t, dir)); });
   if (k === 'Escape') return vai(() => { fecha(); volta(); foca('vcl'); });
   if (k === 'Enter' && /^vn[ntd]$/.test(id)) return vai(() => id === 'vnn' ? foca($('vnn').value.trim() ? 'vnt' : 'vnn') : id === 'vnt' ? foca('vnd') : grava());
 }
@@ -167,6 +202,8 @@ function teclaFim(e, k, t, id, vai) {
     if (k === 'Escape') return vai(() => sai('ent'));
     return;
   }
+  const dir = dirLado(e);
+  if (dir && (g || /^(p\d|chv\w+|vob|vmf)$/.test(id)) && ponta(t, dir)) return vai(() => { if (e.repeat) return; const x = vizinho([...$$('#dc :is(input,select).c'), botao()], t, dir); x ? foca(x) : dir < 0 && vaiF(V().pays[0]?.t); });
   if (g) {
     if (/^[1-7]$/.test(k) && um) return vai(() => forma(X.FP[k - 1][0]));
     if (k === 'ArrowUp' && V().pays.length) return vai(() => foca('p' + (V().pays.length - 1)));
@@ -207,11 +244,11 @@ function dizer() {
     : /^p\d/.test(id) ? [['Enter', V().pays[id[1]]?.t === 'di' ? 'conferir o troco' : 'aceitar o valor'], ['Esc', 'trocar a forma']] : [['Enter', 'continuar'], ['Esc', 'trocar a forma']];
   else if (dado) l = [['Enter', id === 'vnd' ? 'cadastrar e continuar' : 'próximo'], ['Esc', 'desistir']];
   else if (id === 'vcl') l = !aberta('vcl') && tx !== X.cl(V().cli).n && tx ? [['Esc', 'voltar para ' + X.esc(X.cl(V().cli).n)]] : aberta('vcl') ? [['Enter', 'escolher'], ['↑ ↓', 'andar na lista'], ['Esc', 'fechar a lista']] : [['Enter', V().cli === 1000 ? 'vender sem nome' : 'continuar'], ['↓', 'quem comprou há pouco'], ['F9', X.S().m === 'g' ? 'vendedor, condição e operação' : 'vendedor e desconto']];
-  else if (id === 'ent') l = aberta('ent') ? [['Enter', 'escolher'], ['↑ ↓', 'andar na lista'], ['10*', 'na frente do nome já lança 10']] : vale() && tx ? [['Enter', 'ir para a quantidade'], ['Esc', 'desistir do produto']] : [...(it ? [['Enter', 'receber'], ['↑', 'mexer nos itens']] : []), ['↓', costuma(V().cli).length ? 'o que o cliente costuma levar' : 'mais vendidos'], ['F2', 'trocar o cliente']];
-  else if (id === 'vqt') l = [['Enter', 'lançar'], ['Tab', 'dar desconto'], ['Esc', 'desistir do produto']];
-  else if (id === 'vdc') l = [['Enter', 'lançar'], ['Esc', 'desistir do produto']];
-  else if (/^(q|d|pr)\d/.test(id)) l = [['↑ ↓', 'outro item'], ['F5', 'tirar da venda'], ['Enter', 'voltar ao produto']];
-  else if (NOMES[id]) l = [...(a.matches('select') ? [['↑ ↓', 'mudar']] : []), ['Enter', 'próximo'], ['Esc', 'voltar ao produto']];
+  else if (id === 'ent') l = aberta('ent') ? [['Enter', 'escolher'], ['↑ ↓', 'andar na lista'], ['10*', 'na frente do nome já lança 10']] : vale() && tx ? [['Enter', 'ir para a quantidade'], ['↓', 'outros parecidos'], ['←', 'cliente'], ['Esc', 'desistir do produto']] : [...(it ? [['Enter', 'receber'], ['↑', 'mexer nos itens']] : []), ['↓', costuma(V().cli).length ? 'o que o cliente costuma levar' : 'mais vendidos'], ['←', 'cliente']];
+  else if (id === 'vqt') l = [['Enter', 'lançar'], ['↑ ↓', 'mudar a quantidade'], ['←', 'trocar o produto'], ['→', 'dar desconto'], ['Esc', 'desistir']];
+  else if (id === 'vdc') l = [['Enter', 'lançar'], ['↑ ↓', 'mudar 0,5%'], ['←', 'quantidade'], ['Esc', 'desistir do produto']];
+  else if (/^(q|d|pr)\d/.test(id)) l = [['↑ ↓', id[0] === 'p' ? 'outro item' : id[0] === 'q' ? 'mudar a quantidade' : 'mudar 0,5%'], ...(S().m === 'g' ? [['← →', 'outro campo'], ...(it > 1 && id[0] !== 'p' ? [['PgUp PgDn', 'outro item']] : [])] : it > 1 ? [['← →', 'outro item']] : []), ['F5', 'tirar da venda'], ['Enter', 'voltar ao produto']];
+  else if (NOMES[id]) l = [id === 'entd' ? ['Espaço', 'marcar'] : ['↑ ↓', id === 'desc' ? 'mudar 0,5%' : 'mudar'], ['← →', 'outro campo'], ['Enter', 'próximo'], ['Esc', 'voltar ao produto']];
   else l = [['F2', 'cliente'], ...(it ? [['F11', 'receber']] : [])];
   return l.map(([k, x]) => `<span>${K(k)}${x}</span>`).join('');
 }
@@ -229,7 +266,7 @@ const campo = {
 let tela = '', vAnt = null, devo = false; // devo: a venda trocou com uma janela aberta, e o cursor vai para o lugar assim que ela fechar
 const pronta = () => {
   const t = S().tela, v = V(), nova = t !== tela || v !== vAnt; tela = t; vAnt = v; if (!aqui()) { devo = false; if (lst || dado) lst = dado = null; return; }
-  if (nova) { if (pend && pend.v !== v) larga(); volta(); }
+  if (nova) { if ((pend || guarda) && (pend || guarda).v !== v) larga(); volta(); }
   if (nova) devo = true;
   if (S().ia) devo = false;
   if (devo && FINO.matches && !D() && !$1('dialog[open]')) { devo = false; const a = document.activeElement; if (!a || a === document.body || a.closest('.topo,.lateral,#menu,#pop') || a.id === 'ent' || a.id === 'vcl') comeca(); }
@@ -245,18 +282,19 @@ function liga(x) {
   A.vgrava = () => { grava(); return 1; };
   // pelo mouse e pelo F11, o produto que ainda está na quantidade entra na venda antes de receber
   const fim0 = A.fim; A.fim = (...a) => { if (aqui() && !D() && vale() && !lancaP()) return 1; return fim0(...a); };
-  const esc0 = A.esc; A.esc = v => { const r = esc0(v); if (aqui()) { pend = null; lst = null; const i = V().itens[S().sel]; if (i) vista = { v: V(), t: `Na venda: ${X.qtd(i.q)} ${X.pd(i.p).u} de ${X.pd(i.p).n}` }; mostraConta(); } return r; };
-  const ent0 = I.ent; I.ent = (e, v) => { if (!aqui()) return ent0(e, v); if (pend) { pend = null; mostraConta(); } listaP(e.value); dica(); return 1; };
+  const esc0 = A.esc; A.esc = v => { if (aqui() && (vale() || guarda?.v === V())) { escolhe(X.pd(+v)); return 1; } const r = esc0(v); if (aqui()) { pend = null; lst = null; const i = V().itens[S().sel]; if (i) vista = { v: V(), t: `Na venda: ${X.qtd(i.q)} ${X.pd(i.p).u} de ${X.pd(i.p).n}` }; mostraConta(); } return r; };
+  const ent0 = I.ent; I.ent = (e, v) => { if (!aqui()) return ent0(e, v); if (pend) { guarda = { v: pend.v, q: pend.q, d: pend.d, u: X.pd(pend.p).u }; pend = null; mostraConta(); } listaP(e.value); dica(); return 1; };
   I.vcl = e => { e.value.trim() ? listaC(e.value) : fecha(); dica(); return 1; };
   I.vqt = e => { if (vale()) pend.q = e.value; mostraConta(); return 1; }; I.vdc = e => { if (vale()) pend.d = e.value; mostraConta(); return 1; };
   X.AX.vt = { pc, campo, comeca, pronta, abriu, campoAberto: () => lst || dado ? $(lst?.campo || 'vcl') : null };
-  addEventListener('keydown', tecla, true);
+  addEventListener('keydown', tecla, true); for (const n of ['keyup', 'pointerdown']) addEventListener(n, solta, true);
   $('dlg').addEventListener('close', fechou);
   document.addEventListener('focusin', e => {
     const t = e.target; if (!aqui()) return;
-    if (t.id === 'vcl') t.select();
+    if (t.id === 'vcl' && t.value === X.cl(V().cli).n) t.select(); // nome pela metade fica como está: voltar de outra janela não apaga
     if (lst && t.id !== lst.campo && !t.closest('#pop')) fecha();
     if (dado && !t.closest('#pop')) fecha();
+    if (guarda && t.id !== 'ent' && !t.closest('#pop') && !$('ent').value.trim()) larga(); // apagou o nome e foi embora: desistiu do produto
     if (t.id !== 'vcl' && !t.closest('#pop') && !dado) volta();
     dica();
   });
