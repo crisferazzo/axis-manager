@@ -259,7 +259,7 @@ const seta = '<svg viewBox="0 0 24 24" aria-hidden="true" class="ic"><path d="M6
 const campo = {
   cliente: (c, av) => `<label>Cliente<span class="c esc vcl">${av}<input id="vcl" data-i="vcl" type="text" role="combobox" aria-autocomplete="list" aria-controls="pop" autocomplete="off" spellcheck="false" placeholder="${X.AX.pode?.('admin') ? 'Nome, telefone ou código' : 'Nome ou código'}" value="${X.esc(c.n)}"><button type="button" data-a="cli" id="bcli" tabindex="-1" aria-label="Ver a lista de clientes">${seta}</button></span></label>`,
   produto: ent => { const p = vale(); return `<div class="vlan">${ent}<label>Quantidade<input class="c" id="vqt" data-i="vqt" inputmode="decimal" autocomplete="off" value="${p ? X.esc(p.q) : ''}" ${p ? '' : 'disabled'}></label><label>Desconto %<input class="c" id="vdc" data-i="vdc" inputmode="decimal" autocomplete="off" value="${p ? X.esc(p.d) : ''}" ${p ? '' : 'disabled'}></label></div><p class="vconta" id="vconta" aria-live="polite">${conta()}</p>`; },
-  pe: () => `<div class="vdica" id="vdica" aria-hidden="true">${dizer()}</div>`, pej: () => `<div class="vdica" id="vdicad" aria-hidden="true">${dizer()}</div>`,
+  pe: barra => `<div class="vpe">${barra}<div class="vdica" id="vdica" aria-hidden="true">${dizer()}</div></div>`, pej: () => `<div class="vdica" id="vdicad" aria-hidden="true">${dizer()}</div>`,
   forma: (i, a, n) => `${K(i + 1)}${n}${!V().pays.length && ultima(V().cli) === a ? '<small>última vez</small>' : ''}`
 };
 // ao entrar na venda, ou quando ela é trocada, o cursor já fica no lugar certo
