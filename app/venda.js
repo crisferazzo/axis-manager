@@ -247,7 +247,7 @@ function dizer() {
   else if (id === 'ent') l = aberta('ent') ? [['Enter', 'escolher'], ['↑ ↓', 'andar na lista'], ['10*', 'na frente do nome já lança 10']] : vale() && tx ? [['Enter', 'ir para a quantidade'], ['↓', 'outros parecidos'], ['←', 'cliente'], ['Esc', 'desistir do produto']] : [...(it ? [['Enter', 'receber'], ['↑', 'mexer nos itens']] : []), ['↓', costuma(V().cli).length ? 'o que o cliente costuma levar' : 'mais vendidos'], ['←', 'cliente']];
   else if (id === 'vqt') l = [['Enter', 'lançar'], ['↑ ↓', 'mudar a quantidade'], ['←', 'trocar o produto'], ['→', 'dar desconto'], ['Esc', 'desistir']];
   else if (id === 'vdc') l = [['Enter', 'lançar'], ['↑ ↓', 'mudar 0,5%'], ['←', 'quantidade'], ['Esc', 'desistir do produto']];
-  else if (/^(q|d|pr)\d/.test(id)) l = [['↑ ↓', id[0] === 'p' ? 'outro item' : id[0] === 'q' ? 'mudar a quantidade' : 'mudar 0,5%'], ...(S().m === 'g' ? [['← →', 'outro campo'], ...(it > 1 && id[0] !== 'p' ? [['PgUp PgDn', 'outro item']] : [])] : it > 1 ? [['← →', 'outro item']] : []), ['F5', 'tirar da venda'], ['Enter', 'voltar ao produto']];
+  else if (/^(q|d|pr)\d/.test(id)) l = [['↑ ↓', id[0] === 'p' ? 'outro item' : id[0] === 'q' ? 'mudar a quantidade' : 'mudar 0,5%'], ...(S().m === 'g' ? [['← →', 'outro campo'], ...(it > 1 && id[0] !== 'p' ? [['PgUp PgDn', 'outro item']] : [])] : it > 1 ? [['← →', 'outro item']] : []), ['Enter', 'voltar ao produto']];
   else if (NOMES[id]) l = [id === 'entd' ? ['Espaço', 'marcar'] : ['↑ ↓', id === 'desc' ? 'mudar 0,5%' : 'mudar'], ['← →', 'outro campo'], ['Enter', 'próximo'], ['Esc', 'voltar ao produto']];
   else l = [['F2', 'cliente'], ...(it ? [['F11', 'receber']] : [])];
   return l.map(([k, x]) => `<span>${K(k)}${x}</span>`).join('');
