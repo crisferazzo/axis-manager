@@ -1178,7 +1178,7 @@ mod|Abre esta parte do sistema.
 nfv|Prepara a nota fiscal de uma venda. Ainda depende de ligar a nota com o contador.
 vhj|Mostra as vendas feitas, para corrigir, cancelar ou devolver.
 vver|Mostra o que foi vendido nesta venda.
-corr|Abre uma venda pronta para corrigir um erro. A versão antiga fica guardada.
+corr|Abre uma venda pronta para corrigir um erro, mesmo se ela for de outro dia. A versão antiga fica guardada.
 cvd|Cancela a venda inteira. O produto volta para o estoque.
 dev|Registra os produtos que o cliente trouxe de volta desta venda.
 dvn|Começa uma devolução. Você escolhe a venda e o que voltou.
@@ -1444,13 +1444,17 @@ const GUIAS=String.raw`# vender|venda|Vender para um cliente|Do primeiro produto
 > Escolha o motivo e toque em Abrir para corrigir.
 > Mude o que estava errado e encerre de novo.|#main [data-a=fim]
 ! E se eu desistir no meio?|A venda antiga continua valendo até você concluir a correção.
-! Não aparece o botão|A venda pode já ter devolução ou parcela paga. Nesse caso, use a devolução.
+! A venda é de outro dia|Corrija do mesmo jeito, até 90 dias depois. Ela continua no dia em que foi feita, e só a diferença entra no caixa e no estoque de hoje. O caixa daquele dia não muda.
+! Um exemplo de outro dia|Na segunda você vendeu 12 sacos, mas o cliente levou 10. Na quarta você corrige: 2 sacos voltam hoje para o estoque, e o valor deles sai hoje do caixa.
+! Apareceu "Pedir liberação"|Quem só vende não muda sozinho uma venda de outro dia. Peça, e alguém com permissão aprova. Até lá, vale a venda como estava.
+! O botão está apagado|O motivo aparece embaixo dele. Se já houve devolução ou parcela paga, ou se passou do prazo, use a devolução.
 # cancelar|venda|Cancelar uma venda inteira|O cliente desistiu ou a venda foi feita duas vezes.|A venda não some: fica riscada na lista, com seu nome e o motivo.|vhj|
 > Abra Vendas feitas e toque na venda.|[data-a=vhj]
 > Toque em Cancelar venda.|#dc [data-a=cvd]
 > Leia o que vai acontecer: o que volta para o estoque e quanto devolver ao cliente.
 > Escolha o motivo e toque em Cancelar venda.
 > Devolva o dinheiro ao cliente, se ele já tinha pagado.
+! A venda é de outro dia|Cancele do mesmo jeito, até 90 dias depois. O dinheiro sai do caixa de hoje, e o caixa daquele dia não muda.
 # devolver|venda|O cliente trouxe mercadoria de volta|Devolver tudo ou só uma parte.|Levou 5 sacos, usou 4 e devolveu 1.|vhj|||vender
 > Abra Vendas feitas e toque na venda em que ele comprou.|[data-a=vhj]
 > Toque em Devolver itens.|#dc [data-a=dev]
