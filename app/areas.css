@@ -65,16 +65,82 @@
 .eqar .flt tr{display:grid;gap:2px;padding:12px 0;border-bottom:1px solid var(--linha)}.eqar .flt td{padding:0}.eqar .flt td.r{text-align:left}.eqar .flt td[data-l]:not(:empty)::before{content:attr(data-l)": ";color:var(--suave)}}
 @media(max-width:380px){.eqar .tno{font-size:calc(12px*var(--tam,1))}}
 
-/* Conversas do WhatsApp */
-.eqar .zap{display:grid;grid-template-columns:minmax(240px,340px) 1fr;gap:18px;align-items:start}
-.eqar .zlista button{display:flex;justify-content:space-between;gap:12px;width:100%;min-height:58px;padding:10px 12px;border:0;border-radius:calc(12px*var(--can,1));background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
-.eqar .zlista button:hover,.eqar .zlista button[aria-current]{background:var(--papel);box-shadow:inset 0 0 0 1px var(--linha)}
-.eqar .zlista button>span{display:grid;gap:3px;min-width:0}.eqar .zlista small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;opacity:.72}
-.eqar .zq{justify-items:end;flex:none}.eqar .zq i{min-width:22px;padding:1px 6px;border-radius:99px;background:var(--ac);color:light-dark(#fff,#111);font-style:normal;font-size:12px;font-weight:650;text-align:center}
-.eqar .zconv{display:flex;flex-direction:column;gap:12px;min-width:0;padding:16px;border:1px solid var(--linha);border-radius:calc(18px*var(--can,1))}
-.eqar .ztop{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.eqar .ztop>div{display:grid;flex:1;min-width:0}.eqar .zvolta{display:none}
-.eqar .zmsgs{display:flex;flex-direction:column;gap:8px;max-height:52vh;overflow:auto;padding:4px 0}
-.eqar .zmsgs li{max-width:78%;padding:9px 12px;border:1px solid var(--linha);border-radius:calc(14px*var(--can,1))}.eqar .zmsgs p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}.eqar .zmsgs small{opacity:.68}
-.eqar .zmsgs .zin{align-self:flex-start}.eqar .zmsgs .zout{align-self:flex-end;background:var(--papel)}.eqar .zmsgs .zerro{border-style:dashed}
-.eqar .zresp{display:flex;gap:10px;align-items:flex-end}.eqar .zresp textarea{flex:1;min-width:0}
-@media (max-width:760px){.eqar .zap{grid-template-columns:1fr}.eqar .zap:not(.aberta) .zconv,.eqar .zap.aberta .zlista{display:none}.eqar .zvolta{display:inline}}
+/* Conversas do WhatsApp: as cores e o desenho seguem o WhatsApp, para a pessoa saber que está nele */
+.zw,#zfb{--wv:light-dark(#008069,#202c33);--wfundo:light-dark(#efeae2,#0b141a);--wpainel:light-dark(#fff,#111b21);--wfaixa:light-dark(#f0f2f5,#202c33);--went:light-dark(#fff,#202c33);--wsai:light-dark(#d9fdd3,#005c4b);--wtx:light-dark(#111b21,#e9edef);--wmt:light-dark(#667781,#8696a0);--wln:light-dark(#e9edef,#222d34);--wverde:#25d366}
+.zw{color:var(--wtx);background:var(--wpainel);text-align:left}
+.zw ul{list-style:none;margin:0;padding:0}
+.zw.cheia{display:grid;grid-template-columns:minmax(270px,360px) minmax(0,1fr);height:max(420px,calc(100dvh - 270px));border:1px solid var(--wln);border-radius:12px;overflow:hidden}
+.walado{display:flex;flex-direction:column;min-height:0;border-right:1px solid var(--wln)}
+.watopo{display:flex;align-items:center;gap:10px;min-height:56px;padding:0 16px;background:var(--wv);color:#fff}.watopo svg{width:24px;height:24px}
+.wabusca{padding:8px 10px}.wabusca input{width:100%;border:0;border-radius:8px;padding:8px 12px;background:var(--wfaixa);color:inherit;font:inherit}
+.walista{overflow:auto;flex:1;min-height:0}
+.waln{display:flex;align-items:center;gap:12px;width:100%;padding:9px 12px;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.waln:hover,.waln[aria-current]{background:var(--wfaixa)}
+.waav{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%;background:hsl(var(--h) 42% 45%);color:#fff;font-weight:600;font-size:14px}
+.wamio{display:grid;gap:3px;flex:1;min-width:0;border-bottom:1px solid var(--wln);padding-bottom:8px;margin-bottom:-9px}
+.wal1,.wal2{display:flex;justify-content:space-between;align-items:center;gap:8px;min-width:0}
+.wal1 b,.wal2 small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.wal1 b{font-weight:500}.wal1 small,.wal2 small{color:var(--wmt);font-size:12.5px}
+.waln.nova .wal1 small{color:light-dark(#1fa855,#25d366);font-weight:600}.waln.nova .wal2 small{color:var(--wtx)}
+.wabd,#zfb i{display:grid;place-items:center;min-width:20px;height:20px;padding:0 5px;border-radius:99px;background:var(--wverde);color:#0b141a;font-style:normal;font-size:12px;font-weight:700}
+.wapalco,.zw.mini{display:flex;flex-direction:column;min-width:0;min-height:0}
+.wacab{display:flex;align-items:center;gap:10px;min-height:56px;padding:6px 12px;background:var(--wv);color:#fff}.wacab>svg{width:26px;height:26px}
+.wacab>div{display:grid;flex:1;min-width:0}.wacab b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:550}.wacab small{font-size:12px;color:#ffffffd9;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wacab .waav{width:38px;height:38px}
+.waic{flex:none;border:0;background:none;color:inherit;font:inherit;font-size:13px;min-width:34px;min-height:34px;border-radius:17px;padding:0 8px;cursor:pointer}.waic:hover{background:#ffffff22}
+.wavolta{display:none}
+.wafundo{flex:1;min-height:0;overflow:auto;background-color:var(--wfundo);background-image:radial-gradient(light-dark(#00000009,#ffffff08) 1.5px,transparent 1.6px);background-size:18px 18px;padding:10px 7%}
+.wamsgs{display:flex;flex-direction:column;gap:3px}
+.wab{position:relative;max-width:78%;padding:6px 9px 5px;border-radius:8px;box-shadow:0 1px 1px #0b141a22;font-size:14.2px;line-height:1.38}
+.wab.ent{align-self:flex-start;background:var(--went)}.wab.sai{align-self:flex-end;background:var(--wsai)}
+.wab.ent+.wab.sai,.wab.sai+.wab.ent{margin-top:8px}
+.wadia+.wab.ent,.wab.sai+.wab.ent,.wab.ent:first-child{border-top-left-radius:0}.wadia+.wab.sai,.wab.ent+.wab.sai,.wab.sai:first-child{border-top-right-radius:0}
+.wab em{display:block;font-style:normal;font-size:12px;font-weight:600;color:light-dark(#008069,#53bdeb)}
+.wab p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}.wab small{display:flex;justify-content:flex-end;gap:4px;font-size:11px;color:var(--wmt)}
+.wab.ruim{outline:1px dashed #c0392b}.zw .warz,.zhist .warz{color:light-dark(#b3261e,#ff8a80)}
+.watk{font-style:normal;letter-spacing:-3px;padding-right:3px}.watk.lida{color:#53bdeb}.watk.falhou{color:#c0392b}
+.wadia{align-self:center;margin:8px 0;padding:4px 10px;border-radius:7px;background:var(--went);color:var(--wmt);font-size:12px;text-transform:uppercase}
+.wanota{align-self:center;padding:14px;color:var(--wmt);font-size:13px;text-align:center}
+.wacomp{display:flex;align-items:flex-end;gap:8px;padding:8px 10px;background:var(--wfaixa)}
+.wacomp textarea{flex:1;min-width:0;resize:none;field-sizing:content;max-height:110px;min-height:42px;border:0;border-radius:21px;padding:11px 16px;background:var(--went);color:inherit;font:inherit;line-height:20px}
+.waenv{display:grid;place-items:center;flex:none;width:42px;height:42px;border:0;border-radius:50%;background:#00a884;color:#fff;cursor:pointer}.waenv svg{width:20px;height:20px}
+.wafecha{margin:0;padding:12px 16px;background:var(--wfaixa);color:var(--wmt);font-size:13px;text-align:center}
+.wavazio{display:grid;flex:1;place-content:center;justify-items:center;gap:8px;background:var(--wfaixa);color:var(--wmt)}.wavazio svg{width:56px;height:56px;color:#00a884}.wavazio b{color:var(--wtx);font-weight:500;font-size:20px}
+.wast{display:inline-flex;align-items:center;gap:7px;flex:none;border:1px solid currentColor;border-radius:99px;padding:5px 11px;background:none;color:inherit;font:inherit;font-size:13px;cursor:pointer}
+.wast i{width:9px;height:9px;border-radius:50%;background:#9aa0a6}.wast[aria-checked=true] i{background:var(--wverde);box-shadow:0 0 0 3px #25d36644}
+#zfb{position:fixed;inset:auto 20px 88px auto;margin:0;width:56px;height:56px;border:0;padding:0;border-radius:50%;background:#25d366;color:#fff;box-shadow:var(--som3);cursor:pointer;overflow:visible}
+#zfb:popover-open{display:grid;place-items:center}#zfb svg{width:32px;height:32px}
+#zfb i{position:absolute;top:-4px;right:-4px;background:#e5484d;color:#fff}
+#zfp{position:fixed;inset:auto 88px 20px auto;margin:0;width:370px;height:min(600px,calc(100dvh - 110px));padding:0;border:0;border-radius:14px;overflow:hidden;box-shadow:0 12px 48px #0005;background:none}
+#zfp:popover-open{display:grid}#zfp .zw.mini{height:100%;min-height:0}#zfp .walista{background:light-dark(#fff,#111b21)}#zfp .wafundo{padding:10px 12px}#zfp .wab{max-width:88%}
+@media(max-width:959px){#zfb{bottom:152px;right:14px}}
+html[data-tela=venda] #zfb{bottom:216px}
+@media(max-width:699px){#zfp{inset:auto 8px 8px 8px;width:auto;height:min(640px,calc(100dvh - 70px))}}
+body:has(#iab[aria-expanded=true]) :is(#zfb,#zfp),:root[data-fora] :is(#zfb,#zfp){display:none!important}
+@media print{#zfb,#zfp{display:none!important}}
+@media(max-width:760px){.zw.cheia{grid-template-columns:1fr;height:max(380px,calc(100dvh - 300px))}.zw.cheia:not(.aberta) .wapalco,.zw.cheia.aberta .walado{display:none}.wavolta{display:inline-block}.wafundo{padding:10px}}
+/* Lembretes automáticos */
+.eqar .zoff{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 16px;border:1px solid #d9a441;border-radius:calc(14px*var(--can,1));background:#d9a4411a}.eqar .zoff svg{width:20px;height:20px;flex:none}.eqar .zoff span{flex:1;min-width:200px}
+.eqar .zkpi{margin:14px 0 6px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.eqar .zkpi>div{display:grid;gap:3px;align-content:start;padding:14px 16px;border:1px solid var(--linha);border-radius:calc(16px*var(--can,1));background:var(--papel)}
+.eqar .zkpi small,.eqar .zkpi span{font-size:13px;opacity:.72}.eqar .zkpi strong{font-size:calc(28px*var(--tam,1));font-weight:600;letter-spacing:-.02em}.eqar .zkpi .lk{justify-self:start}
+.eqar .zrg{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.eqar .zrgi{position:relative;display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:start}
+.eqar .zrgi:not(.mais)::after{content:"";position:absolute;left:25px;top:52px;bottom:-14px;width:2px;background:var(--linha)}
+.eqar .zmarco{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;font-weight:650;border:2px solid currentColor;color:var(--ac);background:var(--papel)}.eqar .zmarco svg{width:20px;height:20px}
+.eqar .zrgi.depois .zmarco{color:light-dark(#b3261e,#ff8a80)}.eqar .zrgi.nodia .zmarco{color:light-dark(#9a6700,#e3b341)}
+.eqar .zcart{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:18px;padding:14px 16px;border:1px solid var(--linha);border-radius:calc(16px*var(--can,1));background:var(--papel)}
+.eqar .zinfo{display:grid;gap:5px;align-content:start}.eqar .zinfo h3,.eqar .zinfo p{margin:0}.eqar .zbts{display:flex;align-items:center;gap:16px;margin-top:6px}
+.eqar .zrgi.off .zinfo h3,.eqar .zrgi.off .zamo,.eqar .zrgi.off .zmarco{opacity:.45}
+.eqar .zrgi.mais{align-items:center}.eqar .zrgi.mais .b{justify-self:start}.eqar .zrgi.mais .zmarco{border-style:dashed}
+.zamo{border-radius:10px;overflow:hidden}.zamo .wamsgs{padding:10px;background:var(--wfundo)}.zamo .wab{max-width:100%;font-size:13px}
+.zsw{position:relative;flex:none;width:42px;height:24px;border:0;border-radius:99px;padding:0;background:light-dark(#c4ccd0,#3d4a50);cursor:pointer}.zsw i{position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:left .16s}.zsw[aria-checked=true]{background:#00a884}.zsw[aria-checked=true] i{left:21px}
+.eqar .zdia header{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}.eqar .zdia h3{margin:0 0 6px}.eqar .zdia+.zdia{margin-top:22px}
+.eqar .zdia ul,.eqar .zhist,.eqar .zajs{list-style:none;margin:0;padding:0}
+.eqar .zdia li{display:grid;grid-template-columns:auto minmax(0,1fr) auto minmax(150px,auto);gap:14px;align-items:center;padding:10px 0;border-top:1px solid var(--linha)}.eqar .zdia li div{display:grid}.eqar .zdia li>span:last-child{display:flex;gap:10px;justify-content:flex-end;align-items:center;flex-wrap:wrap}.eqar .zdia small{opacity:.72}.eqar .zdia li.sem .waav{filter:grayscale(1);opacity:.6}
+.eqar .zch{font-style:normal;font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;background:light-dark(#e6ebec,#26343a);white-space:nowrap}.eqar .zch:is(.vai,.entregue,.enviada){background:#00a88422;color:light-dark(#006b54,#5fe0c0)}.eqar .zch.lida{background:#53bdeb2b;color:light-dark(#0b6a94,#8bd6f7)}.eqar .zch.falta{background:#d9a44129;color:light-dark(#7a5200,#eac56b)}.eqar .zch.falhou{background:#c0392b22;color:light-dark(#b3261e,#ff8a80)}
+.eqar .zhist button{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;width:100%;padding:11px 0;border:0;border-top:1px solid var(--linha);background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}.eqar .zhist button>span{display:grid;gap:3px;min-width:0}.eqar .zhist small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;opacity:.72}.eqar .zq{justify-items:end}
+.eqar .zajs li{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 0;border-top:1px solid var(--linha)}.eqar .zajs div{display:grid;gap:3px}.eqar .zajs small{opacity:.72}
+.eqar .zmods{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+@media(max-width:860px){.eqar .zkpi{grid-template-columns:1fr 1fr}.eqar .zcart{grid-template-columns:minmax(0,1fr)}.eqar .zdia li{grid-template-columns:auto minmax(0,1fr) auto}.eqar .zdia li>span:last-child{grid-column:2/-1;justify-content:flex-start}}
+/* na própria tela de conversas o botão flutuante cobriria o de enviar */
+html[data-tela=zap] :is(#zfb,#zfp){display:none!important}
+body:has(#zfb:popover-open) #main{padding-bottom:164px}

@@ -28,7 +28,7 @@ const MOD = lista([
   ['contas', 'dup dap for tdu plc cdc cco ccl cxg chq adi bol'], ['receber2', 'dup dar tdu'], ['caixa', 'acx'], ['credito', 'liv'], ['livre', 'rec com']]);
 const temFin = () => !!acc() && 'fin' in acc(), temRh = () => !!acc() && acc().n?.ficha != null;
 const AFIN = v => temFin() && pode({ cobranca: 'receber2', bancos: 'saldo2' }[v] || 'contas|receber2|saldo2'), ARH = () => temRh() && pode('ficha2');
-const TELA = { fin: () => AFIN(''), zap: 'receber2', rh: ARH, painel: 'admin|tvendas2|receber2|contas', venda: 'vender', conta: 'receber|caixa', caixa: 'caixa', estoque: 'estoque', nota: 'estoque', pagar: 'contas', fiscal: 'admin', equipe: 'admin', dev: 'vender', rel: () => O.rg.some(([, l]) => l.some(podeRel)) };
+const TELA = { fin: () => AFIN(''), zap: 'receber2', zapauto: 'admin', rh: ARH, painel: 'admin|tvendas2|receber2|contas', venda: 'vender', conta: 'receber|caixa', caixa: 'caixa', estoque: 'estoque', nota: 'estoque', pagar: 'contas', fiscal: 'admin', equipe: 'admin', dev: 'vender', rel: () => O.rg.some(([, l]) => l.some(podeRel)) };
 const FIC = { c: 'vender|receber|caixa', p: 'vender|estoque|admin', v: 'vender|tvendas' };
 const deQual = k => k === 'c' ? 'vender' : k === 'p' ? 'estoque' : 'vender', doMod = k => /^cf[gl]$/.test(k) ? 'dono' : MOD[k] || 'admin';
 const podeRel = k => pode(REL[k] || 'admin');
@@ -494,7 +494,7 @@ let AVI = [];
 const avisosEq = () => [aprovar() ? ['dinheiro', n1(aprovar(), 'pagamento para aprovar', 'pagamentos para aprovar'), 'Acima do limite de quem paga', 'fin', 'resumo'] : null, pedidos() ? ['clientes', n1(pedidos(), 'pedido da equipe', 'pedidos da equipe'), 'Acesso, aparelho ou Axia', 'equipe', 'pedidos'] : null, ...AVI.slice(-3).map(a => ['cadeado', a.txt, dia(a.em), 'equipe', 'historico'])].filter(Boolean);
 const menuEq = it => {
   if (AX.como) return `<hr>${it('comosai', 'volta', 'Sair desta visão', 'Voltar para o seu acesso')}`; const adm = X.chefe();
-  return `<hr>${temRh() && !ARH() ? it('meu', 'data', 'Minha escala e férias', 'Os seus dias na loja') : ''}${adm ? `<p class="eug">Equipe</p>${it('equipe', 'clientes', 'Equipe e acessos', 'Quem entra e o que pode fazer')}${pode('dono') && X.temCred() ? it('axlimites', 'livro', 'Limites de crédito de todos') : ''}` : it('axpede', 'manda', 'Pedir um acesso', 'Vai para um admin da loja')}${API.fator ? it('ax2f', 'cadeado', 'Entrar com duas etapas', acc().fator ? 'Ligada' : 'Desligada') : ''}`;
+  return `<hr>${AX.zapMenu?.(it) || ''}${temRh() && !ARH() ? it('meu', 'data', 'Minha escala e férias', 'Os seus dias na loja') : ''}${adm ? `<p class="eug">Equipe</p>${it('equipe', 'clientes', 'Equipe e acessos', 'Quem entra e o que pode fazer')}${pode('dono') && X.temCred() ? it('axlimites', 'livro', 'Limites de crédito de todos') : ''}` : it('axpede', 'manda', 'Pedir um acesso', 'Vai para um admin da loja')}${API.fator ? it('ax2f', 'cadeado', 'Entrar com duas etapas', acc().fator ? 'Ligada' : 'Desligada') : ''}`;
 };
 const agoraEq = k => {
   const adm = E.d; if (!adm && !E.lendo && !E.er) le();
