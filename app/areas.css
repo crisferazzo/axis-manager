@@ -144,3 +144,4 @@ body:has(#iab[aria-expanded=true]) :is(#zfb,#zfp),:root[data-fora] :is(#zfb,#zfp
 /* na própria tela de conversas o botão flutuante cobriria o de enviar */
 html[data-tela=zap] :is(#zfb,#zfp){display:none!important}
 body:has(#zfb:popover-open) #main{padding-bottom:164px}
+body:has(#pop[style*=block]) #zfb{display:none!important}
