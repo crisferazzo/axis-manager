@@ -18,6 +18,11 @@ const quando = t => dia(t) === 'Hoje' ? hm(new Date(t)) : dia(t);
 const iso = s => { const [a, m, d] = s.split('-'); return new Date(a, m - 1, d); };
 
 const ZAP = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2a9.9 9.9 0 0 0-8.5 14.98L2 22l5.16-1.5A9.9 9.9 0 1 0 12.04 2Zm0 18.1a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-3.06.9.92-2.98-.2-.31a8.2 8.2 0 1 1 6.82 3.71Zm4.5-6.14c-.25-.12-1.46-.72-1.68-.8-.23-.08-.39-.12-.55.12-.17.25-.64.8-.78.97-.15.17-.29.18-.54.06a6.7 6.7 0 0 1-3.34-2.92c-.25-.43.25-.4.72-1.34.08-.17.04-.31-.02-.43-.06-.13-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47a.9.9 0 0 0-.66.31c-.22.25-.86.84-.86 2.05s.88 2.38 1 2.55c.13.16 1.74 2.65 4.2 3.72 1.57.68 2.18.74 2.97.62.48-.07 1.46-.6 1.67-1.18.2-.57.2-1.07.14-1.17-.06-.11-.22-.17-.47-.29Z"/></svg>';
+const svg = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+const IC = { volta: svg('M19 12H5m6-6-6 6 6 6'), amplia: svg('M14 4h6v6M20 4l-7 7M10 20H4v-6m0 6 7-7'), fecha: svg('M6 6l12 12M18 6 6 18'),
+  autoriza: svg('M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8m10-3v6m3-3h-6'), relogio: svg('M12 7v5l3 2m6-2a9 9 0 1 1-18 0 9 9 0 0 1 18 0'), lupa: svg('m21 21-4.3-4.3M18 11a7 7 0 1 1-14 0 7 7 0 0 1 14 0'),
+  envia: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 20.5 21.5 12 3 3.5v6.6L15 12 3 13.9z"/></svg>' };
+const icb = (a, v, i, n, x = '') => `<button type="button" class="waic" data-a="${a}" data-v="${v}" aria-label="${n}" data-dica="${n}" ${x}>${IC[i]}</button>`;
 const TEXTO = {
   lembrete_vencimento: v => `Olá, ${v[0]}. Aqui é da ${v[1]}. Sua conta de ${v[2]} vence em ${v[3]}. Se já pagou, desconsidere.`,
   aviso_atraso: v => `Olá, ${v[0]}. Consta em aberto ${v[1]}, vencido em ${v[2]}. Podemos ajudar? Responda por aqui.`,
@@ -29,15 +34,17 @@ const tique = s => `<i class="watk ${s}" title="${SIT[s] || s}" aria-label="${SI
 const avatar = n => { const p = String(n).split(' ').filter(Boolean), i = /^\D/.test(n) ? ((p[0]?.[0] || '') + (p.length > 1 ? p[p.length - 1][0] : '')).toUpperCase() : '#'; let h = 0; for (const c of String(n)) h = (h * 31 + c.charCodeAt(0)) % 360; return `<span class="waav" style="--h:${h}" aria-hidden="true">${esc(i)}</span>`; };
 
 /* ---------- peças iguais na tela cheia e na janela pequena ---------- */
-const linha = (c, a, atual) => `<li><button type="button" class="waln${c.nl ? ' nova' : ''}" data-a="${a}" data-v="${c.id}"${atual ? ' aria-current="true"' : ''}>${avatar(c.n)}<span class="wamio"><span class="wal1"><b>${esc(c.n)}</b><small>${quando(c.em)}</small></span><span class="wal2"><small>${esc(c.ult || (c.aut ? 'Autorizou os avisos' : ''))}</small>${c.nl ? `<i class="wabd" aria-label="${c.nl} sem ler">${c.nl}</i>` : ''}</span></span></button></li>`;
-const baloes = msgs => { let ant = ''; return msgs.map(m => { const d = dia(m.em), sep = d !== ant ? `<li class="wadia">${d}</li>` : ''; ant = d; const sai = m.d !== 'e';
-  return `${sep}<li class="wab ${sai ? 'sai' : 'ent'}${m.s === 'falhou' ? ' ruim' : ''}">${sai && m.q && m.q !== 'automático' ? `<em>${m.q === 'régua' ? 'Lembrete automático' : esc(m.q)}</em>` : sai ? '<em>Resposta automática</em>' : ''}<p>${esc(corpo(m))}</p><small>${hm(new Date(m.em))}${sai ? tique(m.s) : ''}</small>${m.s === 'falhou' || m.s === 'cancelada' ? `<small class="warz">${SIT[m.s]}: ${esc(m.erro || '')}</small>` : ''}</li>`; }).join('') || '<li class="wanota">Nenhuma mensagem ainda.</li>'; };
-const fio = (c, id, campo, voltar, extra) => {
-  if (!c || c.id !== id) return '<div class="wafundo"><p class="wanota" role="status">Carregando…</p></div>';
-  const ligado = Z.d?.ligado, pode = c.janela && ligado;
-  return `<header class="wacab">${voltar}${avatar(c.n)}<div><b>${esc(c.n)}</b><small>${esc(c.fone)} · ${c.saiu ? 'pediu para não receber avisos' : c.aut ? 'autorizou os avisos' : 'sem autorização para avisos'}</small></div>${extra}</header>
-  <div class="wafundo"><ul class="wamsgs">${baloes(c.msgs)}</ul></div>
-  ${pode ? `<div class="wacomp"><textarea id="${campo}" rows="1" maxlength="1000" aria-label="Resposta" placeholder="Digite uma mensagem">${esc(Z.rasc[c.id] || '')}</textarea><button type="button" class="waenv" data-a="zapenvia" data-v="${c.id}" data-campo="${campo}" aria-label="Enviar"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 20.5 21.5 12 3 3.500v6.6L15 12 3 13.900z"/></svg></button></div>`
+const linha = (c, a, atual, i = 0) => `<li style="--i:${Math.min(i, 8)}"><button type="button" class="waln${c.nl ? ' nova' : ''}" data-a="${a}" data-v="${c.id}"${atual ? ' aria-current="true"' : ''}>${avatar(c.n)}<span class="wamio"><span class="wal1"><b>${esc(c.n)}</b><small>${quando(c.em)}</small></span><span class="wal2"><small>${esc(c.ult || (c.aut ? 'Autorizou os avisos' : ''))}</small>${c.nl ? `<i class="wabd" aria-label="${c.nl} sem ler">${c.nl}</i>` : ''}</span></span></button></li>`;
+const visto = {};   // última mensagem já mostrada de cada conversa: só a que chega depois entra animada
+const baloes = (msgs, conv) => { let ant = ''; const ja = visto[conv]; visto[conv] = Math.max(ja || 0, ...msgs.map(m => m.id));
+  return msgs.map(m => { const d = dia(m.em), sep = d !== ant ? `<li class="wadia">${d}</li>` : ''; ant = d; const sai = m.d !== 'e';
+    return `${sep}<li class="wab ${sai ? 'sai' : 'ent'}${m.s === 'falhou' ? ' ruim' : ''}${ja !== undefined && m.id > ja ? ' novo' : ''}">${sai && m.q && m.q !== 'automático' ? `<em>${m.q === 'régua' ? 'Lembrete automático' : esc(m.q)}</em>` : sai ? '<em>Resposta automática</em>' : ''}<p>${esc(corpo(m))}</p><small>${hm(new Date(m.em))}${sai ? tique(m.s) : ''}</small>${m.s === 'falhou' || m.s === 'cancelada' ? `<small class="warz">${SIT[m.s]}: ${esc(m.erro || '')}</small>` : ''}</li>`; }).join('') || '<li class="wanota">Nenhuma mensagem ainda.</li>'; };
+const fio = (c, id, campo, voltar, extra, curto) => {
+  if (!c || c.id !== id) return `<div class="wacab">${voltar}<div class="wanome"><b>Abrindo…</b></div>${extra}</div><div class="wafundo"><p class="wanota" role="status">Carregando…</p></div>`;
+  const ligado = Z.d?.ligado, pode = c.janela && ligado, sit = c.saiu ? 'não quer avisos' : c.aut ? 'avisos autorizados' : 'sem autorização';
+  return `<div class="wacab">${voltar}${avatar(c.n)}<div class="wanome"><b>${esc(c.n)}</b><small>${curto ? sit[0].toUpperCase() + sit.slice(1) : `${esc(c.fone)} · ${sit}`}</small></div>${extra}</div>
+  <div class="wafundo"><ul class="wamsgs">${baloes(c.msgs, c.id)}</ul></div>
+  ${pode ? `<div class="wacomp"><textarea id="${campo}" rows="1" maxlength="1000" aria-label="Resposta" placeholder="Digite uma mensagem">${esc(Z.rasc[c.id] || '')}</textarea><button type="button" class="waenv" data-a="zapenvia" data-v="${c.id}" data-campo="${campo}" aria-label="Enviar">${IC.envia}</button></div>`
     : `<p class="wafecha">${!ligado ? 'O WhatsApp está desligado.' : 'O cliente não escreve há mais de 24 horas. O WhatsApp só deixa responder depois que ele mandar uma mensagem.'}</p>`}`;
 };
 const chaveStatus = () => { const e = E.d; return e ? `<button type="button" class="wast" role="switch" aria-checked="${!!e.disponivel}" data-a="zapdisp"><i></i>${e.disponivel ? 'Disponível' : 'Ausente'}</button>` : ''; };
@@ -66,10 +73,13 @@ const tela = () => {
   if (!tem()) return '<div class="eq eqar"><p class="mut">Seu acesso não permite ver as conversas.</p></div>';
   dono0(); if (!Z.d && !Z.er && !Z.lendo) le();
   const d = Z.d, q = Z.q.trim().toLowerCase(), lista = (d?.conversas || []).filter(c => !q || c.n.toLowerCase().includes(q));
-  return `<div class="eq eqar"><header class="eqcab"><div><h1>Conversas</h1><p>O WhatsApp da loja, dentro do Axis. ${d && !d.ligado ? 'Está desligado: nada é enviado.' : ''}</p></div>${d ? `<div class="acoes">${chaveStatus()}${bt('b', 'zapautoriza', '', 'Registrar autorização')}${adm() ? bt('b', 'ir', 'zapauto', 'Lembretes automáticos') : ''}</div>` : ''}</header>
-  ${Z.er ? `<div class="vz">${ic('info')}<b>Não consegui abrir</b><span>${esc(Z.er)} ${bt('lk', 'zaple', '', 'Tentar de novo')}</span></div>` : !d ? '<p class="mut" role="status">Carregando…</p>'
-    : `<div class="zw cheia${Z.id ? ' aberta' : ''}"><aside class="walado"><div class="watopo">${ZAP}<b>WhatsApp</b></div><div class="wabusca"><input id="zapq" type="search" aria-label="Procurar conversa" placeholder="Pesquisar conversa" value="${esc(Z.q)}"></div><ul class="walista">${lista.map(c => linha(c, 'zapabre', c.id === Z.id)).join('') || '<li class="wanota">Nenhuma conversa.</li>'}</ul></aside>
-    <section class="wapalco">${Z.id ? fio(Z.c, Z.id, 'zaptx', bt('waic wavolta', 'zapfecha', '', '←', 'aria-label="Voltar"'), Z.c?.aut ? bt('waic', 'zappara', Z.id, 'Parar avisos') : '') : `<div class="wavazio">${ZAP}<b>WhatsApp da loja</b><span>Escolha uma conversa ao lado.</span></div>`}</section></div>`}</div>`;
+  const troca = Z.id && Z.vista !== Z.id; if (!Z.id || (Z.c && Z.c.id === Z.id)) Z.vista = Z.id;
+  return `<div class="eq eqar zc zw${Z.id ? ' aberta' : ''}"><aside class="walado">
+    <div class="watopo"><span class="wamarca">${ZAP}</span><h1>Conversas</h1><span class="waesp"></span>${d ? `${icb('zapautoriza', '', 'autoriza', 'Registrar autorização')}${adm() ? icb('ir', 'zapauto', 'relogio', 'Lembretes automáticos') : ''}` : ''}</div>
+    ${d ? `<div class="wabarra"><label class="wabusca">${IC.lupa}<input id="zapq" type="search" aria-label="Procurar conversa" placeholder="Pesquisar" value="${esc(Z.q)}"></label>${chaveStatus()}</div>` : ''}
+    ${d && !d.ligado ? '<p class="waaviso">Envio desligado: nada é enviado.</p>' : ''}
+    <ul class="walista">${Z.er ? `<li class="wanota">${esc(Z.er)} ${bt('lk', 'zaple', '', 'Tentar de novo')}</li>` : !d ? '<li class="wanota">Carregando…</li>' : lista.map(c => linha(c, 'zapabre', c.id === Z.id)).join('') || '<li class="wanota">Nenhuma conversa.</li>'}</ul></aside>
+    <section class="wapalco${troca ? ' troca' : ''}">${Z.id ? fio(Z.c, Z.id, 'zaptx', icb('zapfecha', '', 'volta', 'Voltar', 'data-volta'), Z.c?.aut ? bt('lk waparar', 'zappara', Z.id, 'Parar avisos') : '') : `<div class="wavazio">${ZAP}<b>WhatsApp da loja</b><span>Escolha uma conversa para ler e responder.</span></div>`}</section></div>`;
 };
 
 /* ---------- botão flutuante e mensageria compacta ---------- */
@@ -80,23 +90,28 @@ document.body.append(fb, fp);
 const visivel = () => !!(E.d && E.d.disponivel && E.d.aberto && E.d.ligado && tem() && E.quem === dono() && !document.documentElement.hasAttribute('data-fora'));
 const botao = () => {
   const v = visivel(), n = E.d?.nl || 0;
-  fb.innerHTML = ZAP + (n ? `<i>${n > 99 ? '99+' : n}</i>` : ''); fb.setAttribute('aria-label', n ? `WhatsApp, ${n} sem ler` : 'WhatsApp');
+  if (fb.dataset.n !== String(n)) { fb.dataset.n = n; fb.innerHTML = ZAP + (n ? `<i>${n > 99 ? '99+' : n}</i>` : ''); } fb.setAttribute('aria-label', n ? `WhatsApp, ${n} sem ler` : 'WhatsApp');
   fb.setAttribute('aria-expanded', P.aberto);
   if (v !== fb.matches(':popover-open')) v ? fb.showPopover() : fb.hidePopover();
   if (!v) P.aberto = false;
   painel();
 };
 const painel = () => {
-  if (!P.aberto) { if (fp.matches(':popover-open')) fp.hidePopover(); P.html = ''; return; }
+  if (!P.aberto) { if (fp.matches(':popover-open')) fp.hidePopover(); P.html = ''; P.vista = undefined; return; }
   const l = (Z.d?.conversas || []).filter(c => c.ent).sort((a, b) => new Date(b.ent) - new Date(a.ent));
-  const h = P.id ? `<div class="zw mini">${fio(P.c, P.id, 'zaptf', '<button type="button" class="waic" data-a="zapminivolta" aria-label="Voltar para a lista">←</button>', `<button type="button" class="waic" data-a="zapcheia" data-v="${P.id}" aria-label="Abrir na tela cheia">⤢</button><button type="button" class="waic" data-a="zapmini" aria-label="Fechar">✕</button>`)}</div>`
-    : `<div class="zw mini"><header class="wacab">${ZAP}<div><b>WhatsApp</b><small>Quem escreveu por último</small></div>${chaveStatus()}<button type="button" class="waic" data-a="zapmini" aria-label="Fechar">✕</button></header><ul class="walista">${l.map(c => linha(c, 'zapminiabre', false)).join('') || `<li class="wanota">${Z.er ? esc(Z.er) : Z.d ? 'Nenhum cliente escreveu ainda.' : 'Carregando…'}</li>`}</ul></div>`;
+  // a animação acompanha o caminho: abrindo, entrando na conversa ou voltando para a lista
+  const pronto = P.id ? P.c?.id === P.id : !!Z.d, passo = P.vista === undefined ? 'abre' : P.vista !== P.id ? (P.id ? 'vai' : 'volta') : '';
+  const h = P.id ? `<div class="zw zmini">${fio(P.c, P.id, 'zaptf', icb('zapminivolta', '', 'volta', 'Voltar para a lista'), icb('zapcheia', P.id, 'amplia', 'Abrir na tela cheia') + icb('zapmini', '', 'fecha', 'Fechar'), true)}</div>`
+    : `<div class="zw zmini"><div class="wacab"><span class="wamarca">${ZAP}</span><div class="wanome"><b>WhatsApp</b><small>Quem escreveu por último</small></div>${chaveStatus()}${icb('zapmini', '', 'fecha', 'Fechar')}</div><ul class="walista">${l.map((c, i) => linha(c, 'zapminiabre', false, i)).join('') || `<li class="wanota">${Z.er ? esc(Z.er) : Z.d ? 'Nenhum cliente escreveu ainda.' : 'Carregando…'}</li>`}</ul></div>`;
   if (!fp.matches(':popover-open')) fp.showPopover();
-  if (h === P.html) return;
-  const a = document.activeElement, foco = fp.contains(a) && a.id === 'zaptf' ? a.selectionStart : null, u0 = fp.querySelector('.wafundo'), fim = !u0 || u0.scrollHeight - u0.scrollTop - u0.clientHeight < 40, y = u0?.scrollTop;
+  if (h === P.html && !passo) return;
+  if (h === P.html) { P.vista = P.id; return; }
+  const a = document.activeElement, foco = fp.contains(a) && a.id === 'zaptf' ? a.selectionStart : null, u0 = fp.querySelector('.wafundo'), fim = !u0 || passo || u0.scrollHeight - u0.scrollTop - u0.clientHeight < 40, y = u0?.scrollTop;
   fp.innerHTML = h; P.html = h;
+  if (passo) fp.firstElementChild.classList.add(passo);
+  if (pronto || P.vista === undefined) P.vista = P.id;
   const u = fp.querySelector('.wafundo'); if (u) u.scrollTop = fim ? u.scrollHeight : y;
-  if (foco !== null) { const t = fp.querySelector('#zaptf'); t?.focus(); t?.setSelectionRange(foco, foco); }
+  if (foco !== null || (passo === 'vai' && matchMedia('(pointer:fine)').matches)) { const t = fp.querySelector('#zaptf'); t?.focus({ preventScroll: true }); if (foco !== null) t?.setSelectionRange(foco, foco); }
 };
 const abreMini = id => { dono0(); P.aberto = true; P.id = +id || 0; P.c = null; X.fpop?.(); botao(); denovo().then(() => { const u = fp.querySelector('.wafundo'); if (u) u.scrollTop = u.scrollHeight; }); };
 const fimTela = () => setTimeout(() => { const u = $('.zw.cheia .wafundo'); if (u) u.scrollTop = u.scrollHeight; }, 30);
