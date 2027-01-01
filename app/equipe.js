@@ -45,7 +45,7 @@ const podeIr = (a, v = '') => { if (!acc() || !O) return !/^(fin|rh)$/.test(a); 
 const so = (l, i = 1) => l.filter(x => !x || podeIr(x[i], x[i + 1] ?? ''));
 const ENT = { clientes: FIC.c, produtos: FIC.p, vendas: FIC.v, itens_venda: 'tvendas2', parcelas_receber: 'receber2', contas_pagar: 'contas', movimentos_estoque: 'estoque', caixa: 'caixa|tvendas2', notas_entrada: 'estoque', devolucoes: FIC.v, liberacoes: 'credito|vender' };
 const podeEnt = k => !acc() || (/^mod:/.test(k) ? podeIr('mod', k.slice(4).split('_')[0]) : pode(ENT[k] || 'admin'));
-const FICHA = { v: 'vender', c: 'vender', r: 'caixa', e: 'estoque', x: 'caixa', p: 'contas', n: 'contas' };
+const FICHA = { v: 'vender', c: 'vender', r: 'caixa', e: 'estoque', x: 'caixa', p: 'contas', n: 'contas', l: 'credito', z: 'cancelar', d: 'vender', m: 'admin' };
 const NAO = 'O seu acesso não faz isto. Peça a um admin da loja.';
 
 /* ---------- por onde a pessoa entra ---------- */
@@ -111,19 +111,21 @@ const busca1 = async c => {
   try { const r = await API.rpc('cliente_conta', { codigo: c }); X.aplica(junta(X.dados(), r)); arruma(); } catch (e) { fora.add(c); X.avisa(e.message); }
   finally { S().cb = 0; X.tudo(); }
 };
+// a Axia usa a mesma porta quando a pessoa fala de um cliente cuja conta não veio junto
+const traConta = async c => { if (!escondida(X.dados(), c) || !pode('receber|caixa')) return; try { X.aplica(junta(X.dados(), await API.rpc('cliente_conta', { codigo: c }))); arruma(); } catch (e) { fora.add(c); } };
 const carrega = t => { const s = S(), c = t === 'conta' ? s.cc === quer && quer : s.v.cli; if (c && !fora.has(c) && !s.cb && escondida(X.dados(), c)) setTimeout(() => busca1(c)); };
 // a atualização da tela traz as contas escondidas de novo: as que estão em uso voltam junto
 const completa = async d => {
   if (!d?.acesso) return d; const antes = X.dados()?.eu.nome === d.eu.nome; fora = new Set(); if (!antes) { quer = 0; return d; }
-  for (const c of new Set([S().tela === 'conta' ? quer : 0, S().v.cli])) if (escondida(d, c)) try { junta(d, await API.rpc('cliente_conta', { codigo: c })); } catch { }
+  for (const c of new Set([S().tela === 'conta' ? quer : 0, S().v.cli, ...(AX.naConversa?.() || [])])) if (escondida(d, c)) try { junta(d, await API.rpc('cliente_conta', { codigo: c })); } catch { }
   return d;
 };
 const semVenda = f => { const n = String(f).trim().replace(/\./g, ''); return acc() && /^\d{1,9}$/.test(n) ? `<tr><td colspan="6" class="mut">Esta venda não está na sua lista. ${bt('lk', 'vbusca', n, `Procurar a venda ${esc(n)}`)}` : ''; };
-const vbusca = async v => {
-  try { const r = await API.rpc('venda_ver', { numero: +v }), d = X.dados(), n = r.venda.n; d.vendas = d.vendas.filter(x => x.n !== n).concat(r.venda).sort((a, b) => b.n - a.n); if (r.futura) d.futuras = [...d.futuras || [], n];
-    d.devolucoes = d.devolucoes.filter(x => x.v !== n).concat(r.devolucoes || []); d.entregas = (d.entregas || []).filter(x => x.v !== n).concat(r.entregas || []); X.aplica(d); arruma(); X.abrirV(n); X.tudo(); }
-  catch (e) { X.avisa(e.message); }
+const traVenda = async v => {
+  const r = await API.rpc('venda_ver', { numero: +v }), d = X.dados(), n = r.venda.n; d.vendas = d.vendas.filter(x => x.n !== n).concat(r.venda).sort((a, b) => b.n - a.n); if (r.futura) d.futuras = [...d.futuras || [], n];
+  d.devolucoes = d.devolucoes.filter(x => x.v !== n).concat(r.devolucoes || []); d.entregas = (d.entregas || []).filter(x => x.v !== n).concat(r.entregas || []); X.aplica(d); arruma(); return n;
 };
+const vbusca = async v => { try { X.abrirV(await traVenda(v)); X.tudo(); } catch (e) { X.avisa(e.message); } };
 
 /* ---------- senha forte: a mesma regra vale aqui, na função usuarios e nas opções de senha do Supabase ---------- */
 const SEN = [['8 caracteres ou mais', /^[^]{8,}$/], ['letra maiúscula', /[A-Z]/], ['letra minúscula', /[a-z]/], ['número', /[0-9]/], ['caractere especial, como ! @ # $', /[!@#$%^&*()_+\-=[\]{};'\\:"|<>?,./`~]/]];
@@ -526,7 +528,7 @@ return {
     O = { nav, navb: x.NAVB.map(g => [...g]), menu, rg: x.RG.map(([g, l]) => [g, [...l]]) };
     // vendo como outra pessoa, nada é gravado, venha de onde vier
     for (const n of ['rpc', 'funcao', 'resposta']) { const r0 = API[n]; API[n] = function (f, ...r) { return AX.como && !(n === 'rpc' && LEITURA.test(f)) ? Promise.reject(new Error(`Você está só olhando como ${prim(AX.como.n)}. Saia desta visão para fazer isto.`)) : r0.call(this, f, ...r); }; }
-    Object.assign(AX, { pecas: { jan, bt, asp }, temRh, pode, so, podeIr, podeEnt, senha: SENHA, podeFicha: a => !acc() || pode(FICHA[a.t] || 'livre'), limpa, custos, semCusto, modos, casa, vale, arruma, completa, semVenda, entra, convite, fora: foraJa, travou, equipeH, meuH, nomeEq, abaEq: aba, agoraEq, menuEq, pedidos, pedidosH, avisosEq, pedeMais });
+    Object.assign(AX, { pecas: { jan, bt, asp }, temRh, pode, so, podeIr, podeEnt, senha: SENHA, traConta, traVenda, podeFicha: a => a.t === 'o' ? !!AX.podeAcao?.(a.k) : a.t === 'c' && a.k === 'p' ? pode('estoque') : pode(FICHA[a.t] || 'livre'), limpa, custos, semCusto, modos, casa, vale, arruma, completa, semVenda, entra, convite, fora: foraJa, travou, equipeH, meuH, nomeEq, abaEq: aba, agoraEq, menuEq, pedidos, pedidosH, avisosEq, pedeMais });
     acoes(); A.meu = () => { X.fpop(); X.fechar(); S().tela = 'meu'; $('#main').scrollTop = 0; }; setInterval(olha, 45e3); document.addEventListener('visibilitychange', () => { if (!document.hidden) olha(); });
     if (location.hostname === 'localhost') window.AXIS_E = { E, dados: () => X.dados(), pode, podeIr, casa, modos, olha, le, REL, MOD, ACT, O };
   },

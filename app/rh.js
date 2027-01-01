@@ -1,5 +1,5 @@
 /* Área de RH: quem está na loja hoje, escala da semana, fichas, férias e folha do mês, e "Minha escala", que cada um vê de si.
-   Os dados vêm só quando a área abre (rh_abrir) e não passam pela Axia. Salário e atestado só aparecem quando a pessoa pede,
+   Os dados vêm só quando a área abre (rh_abrir) ou quando a pessoa pede algo de RH na conversa, e nunca vão para o Google. Salário e atestado só aparecem quando a pessoa pede,
    e o servidor anota quem olhou. */
 window.AXIS_RH = (() => {
 'use strict';
@@ -233,7 +233,7 @@ return {
   liga(x) {
     X = x; ({ A, I, API, AX, ic, esc } = x); ({ jan, bt, asp } = AX.pecas); acoes();
     addEventListener('beforeunload', e => { if (Object.keys(R.muda).length && !AX.indo) e.preventDefault(); });
-    Object.assign(AX, { rhH: tela, rhAba: aba, rhNome: () => { const p = aberta(); return [ABAS.find(a => a[0] === aba())[1], ...(p ? [p.n] : [])]; }, minhaH: minha,
+    Object.assign(AX, { rhD: () => R.k === chave() ? R.d : null, rhLe: async de_novo => { if (tem() && AX.pode('ficha2')) { if (de_novo) { R.fich = {}; R.folha = {}; } if (de_novo || !R.d || R.k !== chave()) { if (R.lendo) await R.lendo; await le(); } } return R.d; }, rhH: tela, rhAba: aba, rhNome: () => { const p = aberta(); return [ABAS.find(a => a[0] === aba())[1], ...(p ? [p.n] : [])]; }, minhaH: minha,
       agoraRh: k => { const d = R.d; if (!d) { if (!R.er && !R.lendo) le(); return [ABAS.find(a => a[0] === k)[1], [[{ hoje: 'Quem está na loja', escala: 'Turnos da semana', pessoas: 'Fichas e admissão', ferias: 'Prazos e datas', folha: 'Conferir e enviar' }[k], '', '', 'rh', k]]]; }
         return { hoje: () => ['Prazos e avisos', avisos().slice(0, 4).map(a => [a.t, a.s.replace(/<[^>]*>/g, ''), d5(a.dia), 'rh', 'hoje', a.w ? 'wa' : '']), 'Nenhum prazo perto.'], escala: () => ['Esta semana', [[d.semanas.some(w => w.s === seg(hoje())) ? 'Publicada' : 'Ainda não publicada', n1(problemas(seg(hoje())).length, 'aviso', 'avisos'), '', 'rh', 'escala']]], pessoas: () => ['Funcionários', [['Adicionar funcionário', 'cria a ficha', '', 'rhnovo', ''], ...ativos().slice(0, 3).map(p => [p.n, p.cg, '', 'rh', 'p:' + p.id])]], ferias: () => ['Férias', ativos().flatMap(p => (p.per || []).filter(e => e.ok).map(e => [p, e])).sort((a, b) => a[1].lim < b[1].lim ? -1 : 1).slice(0, 4).map(([p, e]) => [p.n, 'tirar até ' + dm(e.lim), (e.dir - e.us) + ' dias', 'rhfer', p.id, e.lim < X.mais(hoje(), 90) ? 'cr' : '']), 'Ninguém com dias para tirar.'], folha: () => { const f = d.folhas.find(f => f.m === mesFolha()); return ['Folha de ' + mesN(mesFolha()), [[!f || f.st === 'aberta' ? `${f?.cf || 0} de 5 conferidos` : f.st === 'enviada' ? 'Falta informar o total' : 'Fechada', '', '', 'rh', 'folha']]]; } }[k](); } });
     if (location.hostname === 'localhost') window.AXIS_R = { R, le, avisos, problemas, noDia, arquivo, seg };
